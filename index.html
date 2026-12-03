@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Central de Animações</title>
+<style>
+:root{color-scheme:dark;--bg:#10131d;--card:#1a2030;--line:#30394e;--text:#edf1fa;--muted:#aab4c8;--accent:#ffad42}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif}
+header,main,footer{max-width:1050px;margin:auto;padding:24px}
+header{padding-top:48px}h1{font-size:clamp(30px,6vw,48px);line-height:1.05;margin:0 0 12px}
+p{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:24px}
+a.card{display:block;padding:20px;background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--text);text-decoration:none;transition:.15s}
+a.card:hover{border-color:var(--accent);transform:translateY(-2px)}.card b{display:block;font-size:18px;margin-bottom:6px}.card small{color:var(--muted)}
+.tag{display:inline-block;color:var(--accent);font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+footer{font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <span class="tag">Hub de projetos</span>
+  <h1>Central de Animações</h1>
+  <p>Um ponto de entrada para motores, séries, bibliotecas visuais e materiais de produção.</p>
+</header>
+<main>
+  <h2>Projetos</h2>
+  <section class="grid">
+    <a class="card" href="https://github.com/gabrieljunio-hash/motor3d-viral"><span class="tag">Motor</span><b>Motor 3D Viral</b><small>Motor 3D e referência de animação.</small></a>
+    <a class="card" href="https://github.com/gabrieljunio-hash/serie_planta-madrugada"><span class="tag">Série</span><b>O Plantão da Madrugada</b><small>Suspense e horror em episódios verticais.</small></a>
+    <a class="card" href="https://github.com/gabrieljunio-hash/serie_jesus-ingles"><span class="tag">Série 2D</span><b>You Were There</b><small>Animação 2D baseada nos Evangelhos.</small></a>
+    <a class="card" href="https://github.com/gabrieljunio-hash/Serie_motor-aventura"><span class="tag">Série</span><b>Motor Aventura</b><small>Projeto de animação de aventura.</small></a>
+    <a class="card" href="https://github.com/gabrieljunio-hash/serie_colonia-perdida"><span class="tag">Série</span><b>Colônia Perdida</b><small>Projeto de série animada.</small></a>
+    <a class="card" href="https://github.com/gabrieljunio-hash/analises-videos-virais"><span class="tag">Referência</span><b>Análises de Vídeos Virais</b><small>Materiais de análise e referências.</small></a>
+  </section>
+  <p>Os botões abrem os repositórios originais. A migração dos arquivos para esta central será feita preservando cada projeto separado.</p>
+</main>
+<footer>Central de Animações · Projetos originais preservados</footer>
+</body>
+</html>
