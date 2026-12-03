@@ -4,28 +4,25 @@ Repositório central para motores, séries, ferramentas, bibliotecas visuais, ro
 
 ## Painel
 
-Abra o [index.html](index.html) para acessar os projetos e ferramentas.
+Abra o [index.html](index.html) para acessar projetos, arquivos extraídos e auditorias.
 
-## Organização
+## Estrutura dos arquivos extraídos
 
-```
-index.html
-README.md
-ferramentas/
-  editor-de-curvas.html
-  geracao-de-video/
-    pasta-video-geracao.zip
-motores/
-  uma-vida-de-cada-vez/
-    motor-uma-vida-de-cada-vez.zip
-series/
-  motor-aventura/
-    pacote-base.zip
-  plantao-da-madrugada/
-    episodios/
-      ep02/fontes.zip
-      ep04/pacote-pronto.zip
-``
+- `extraidos/ferramentas/geracao-de-video/` — motor genérico de montagem por clipes gerados, regras, modelos e prompts.
+- `extraidos/motores/uma-vida-de-cada-vez/` — motor 2D, cenas, personagens, roteiros, vozes e ferramentas.
+- `extraidos/series/motor-aventura/` — motor 2D Canvas, sons e documentação.
+- `extraidos/series/plantao-da-madrugada/episodios/ep02/fontes/` — código, dados e tempos do episódio 2.
+- `extraidos/series/plantao-da-madrugada/pacote-pronto/` — motores, episódios, roteiros, vozes e capas do Plantão.
+
+## Ferramentas gerais
+
+- `ferramentas/editor-de-curvas.html` — editor de curvas/easing.
+- `auditoria/` — inventário, duplicatas exatas e análise de funções sobrepostas.
+- `scripts/extrair_pacotes.py` — extrator seguro; ignora arquivos auxiliares e evita cópias idênticas.
+
+## Pacotes originais
+
+Os ZIPs continuam guardados nas pastas de origem como cópia de segurança. Os arquivos internos já foram extraídos para as pastas acima.
 
 ## Projetos originais
 
@@ -42,9 +39,7 @@ series/
 2. Cada série mantém seus próprios personagens, cenários, roteiros e regras.
 3. Motores reutilizáveis ficam separados das séries.
 4. Ferramentas gerais ficam em `ferramentas/`.
-5. Pacotes de episódios ficam dentro da pasta da série e do episódio correspondente.
-6. Arquivos compactados foram organizados sem alterar seu conteúdo.
+5. Não apagar versões diferentes sem verificar se são históricas, específicas de episódio ou substituíveis.
+6. Arquivos de mesma função devem ter uma fonte principal documentada; cópias portáteis/históricas ficam identificadas.
 
-## Observação
-
-Os pacotes ZIP estão armazenados na estrutura correspondente, mas ainda precisam ser inspecionados e extraídos para integrar seus arquivos internos ao painel.
+Consulte [auditoria/duplicatas-funcionais.md](auditoria/duplicatas-funcionais.md) antes de remover ou substituir qualquer material.
