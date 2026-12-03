@@ -1,0 +1,25 @@
+Leia o CLAUDE.md desta pasta e siga as regras.
+
+=== OBRIGATÓRIO (preencha estes 5) ===
+Ideia: [1 frase — ex.: "por que sentimos que estamos caindo quando vamos dormir" ou "o porteiro sobe a escada, mas o elevador também está subindo"]
+Modo: [CURIOSIDADE ou SUSPENSE]
+Duração: [20 s (episódio-teste) ou 60–90 s (episódio)]
+Voz: [meu áudio narracao.mp3 (coloque em trabalho/) / ElevenLabs / edge-tts]
+Série: ["nova" ou o nome da pasta em series/]
+
+=== OPCIONAL (apague a linha se não se aplica) ===
+Episódio: [número ou nome; se vazio, o Claude cria um nome]
+Personagens: [descrição curta de quem aparece, se for série nova; se a série existe, o Claude lê personagens/]
+Referências: [folhas de personagem/movimento anexadas em trabalho/referencias/]
+Ferramentas de geração: [só se NÃO estiverem em modelos/config_ferramentas.md: imagem ___ | vídeo ___ | API ou manual]
+Observações: [tom, cores, algo que não pode faltar ou não pode aparecer]
+
+=== NÃO preencha ===
+Roteiro, tabela de cenas, prompts e câmera: o Claude propõe e você aprova.
+
+Etapas (o Claude para e espera você em cada uma):
+1. Roteiro narrado.
+2. Plano de cenas: tabela com cena, início, duração, contexto resumido e câmera. Você aprova ou muda por número.
+3. Folha de personagem.
+4. Cena-teste de ~5 s.
+5. Só quando eu escrever "criar o vídeo": narração, geração das cenas, conferência e montagem em saida/.

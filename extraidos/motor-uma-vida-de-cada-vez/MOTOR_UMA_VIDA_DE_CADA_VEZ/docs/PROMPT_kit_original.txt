@@ -1,0 +1,14 @@
+Leia o CLAUDE.md desta pasta e siga as regras.
+
+Minha ideia: [ESCREVA SUA IDEIA AQUI EM 1 FRASE — ex.: "um motorista de ônibus preso numa rodoviária de madrugada percebe que o cachorro que entrou não é um cachorro"]
+
+Duração: [20 segundos no primeiro teste / até 3 minutos no episódio]
+Voz: [ElevenLabs / edge-tts grátis / meu áudio narracao.mp3]
+
+Faça assim:
+1. Escreva o roteiro narrado em segunda pessoa ("você abre a porta..."), frases curtas, gancho forte na 1ª frase e um final que deixa a pessoa querendo o próximo.
+2. Me mostre o roteiro + uma tabela "frase → o que aparece na tela (plano, movimento de câmera, luz, som)". Espere eu aprovar.
+3. Desenhe o(s) personagem(ns) em peças (personagem.js) e me mostre 3 poses num quadro só antes de animar.
+4. Gere a narração e pegue o tempo de cada palavra.
+5. Anime cena por cena com o acabamento completo do CLAUDE.md (contorno, sombra em dois tons, luz de recorte, raios, profundidade, grão), câmera andando, dissolves, sons de objeto e silêncio antes do susto.
+6. Faça a folha de conferência, corrija o que estiver errado e só então renderize o vídeo em 1080x1920 na pasta saida/.

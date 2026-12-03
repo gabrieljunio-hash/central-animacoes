@@ -1,0 +1,50 @@
+{
+  "motor_versao": "1.1",
+  "titulo": "",
+  "serie": "",
+  "episodio": "",
+  "modo": "curiosidade",
+  "tipo": "teste",
+  "formato": { "largura": 1080, "altura": 1920, "fps": 30 },
+  "audio": {
+    "narracao": "",
+    "palavras": "",
+    "musica": "",
+    "musica_db": -14,
+    "sfx": [],
+    "silencios": []
+  },
+  "legenda": {
+    "ligada": true,
+    "fonte": "Montserrat ExtraBold",
+    "cor_destaque": "#FF8A00",
+    "y": 1300,
+    "tamanho": 92,
+    "palavras_chave": []
+  },
+  "acabamento": { "grao": true, "vinheta": true },
+  "cenas": [
+    {
+      "id": "C01",
+      "status": "proposta",
+      "contexto": "Close do rosto inteiro do personagem, gancho com a pergunta",
+      "frase": "",
+      "duracao": 2.0,
+      "enquadramento": "close",
+      "camera": "push-in",
+      "transicao": "suave",
+      "arquivo": ""
+    },
+    {
+      "id": "C02",
+      "status": "proposta",
+      "contexto": "Plano médio do personagem no local-âncora, objeto-chave brilhando",
+      "frase": "",
+      "duracao": 2.0,
+      "enquadramento": "medio",
+      "camera": "pull-out",
+      "transicao": "suave",
+      "arquivo": ""
+    }
+  ]
+}

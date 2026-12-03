@@ -1,0 +1,12 @@
+{
+  "_nota": "Fonte numérica do comando 'validar'. Espelha regras/01, 03, 05 e 06: se mudar um número lá, mude aqui.",
+  "duracao_cena": [1.5, 2.5],
+  "duracao_cena_longa_max": 7.0,
+  "cortes_secos_max_fracao": 0.25,
+  "flashes": [2, 6],
+  "tremidas_max": 5,
+  "push_in_fracao": [0.35, 0.75],
+  "episodio_total_s": [60, 90],
+  "narracao_diferenca_max_s": 0.6,
+  "silencio_max_s": 1.0
+}

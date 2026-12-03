@@ -1,0 +1,32 @@
+O PLANTAO DA MADRUGADA — IDEIAS TECNICAS DA ULTIMA CONVERSA
+
+Este arquivo registra somente as ideias recentes de organizacao no GitHub e producao de falas. Nao inclui nem altera o comando mestre de criacao de episodios.
+
+1. GITHUB / ORGANIZACAO
+- Usar GitHub para guardar arquivos leves e fontes do projeto, com organizacao clara.
+- Separar roteiros, documentos de continuidade, scripts e assets em pastas.
+- Considerar automacoes futuras com GitHub Actions quando forem viaveis.
+- Evitar guardar renders finais pesados no repositorio; avaliar artefatos ou armazenamento externo.
+
+2. FALAS EM LOTE COM ELEVENLABS API
+- Planejar um fluxo que envie varias falas de uma vez, usando a API do ElevenLabs e respeitando os limites do plano gratuito.
+- Cada frase deve virar um arquivo de audio individual.
+- Nomear e numerar arquivos automaticamente; organizar por episodio e personagem.
+- Manter consistencia de voz por personagem.
+- Permitir tags de emocao/interpretacao compatíveis com o modelo usado.
+- Prever exportacao/baixar os arquivos em lote, idealmente em ZIP.
+- Antes de implementar, verificar limites atuais da API, modelos disponiveis e consumo de creditos.
+
+3. INTERRUPCOES E RITMO DE TERROR
+- Incluir marcacao para falas interrompidas, por exemplo: frase cortada por ruido, susto, outra voz ou acontecimento.
+- O corte deve ser intencional e preservado na edicao; nao completar automaticamente a frase quando o roteiro indica interrupcao.
+- Falas e arquivos devem encaixar sem silencio artificial entre eles.
+- Nao remover pausas dramaticas intencionais, respiracoes ou silencio usado para suspense.
+- Para TikTok, priorizar ritmo, ganchos, interrupcoes, cortes abruptos e acontecimentos sonoros que mantenham a curiosidade.
+
+4. FORMATO DE ENTRADA — EXEMPLO DE IDEIA (AINDA NAO IMPLEMENTADO)
+[DAVI][nervoso] Eu ouvi alguem no corredor...
+[DAVI][interrompido por batida forte] Quem esta ai?!
+[VOZ][sussurrando] Davi...
+
+Este exemplo e apenas uma referencia de formato, nao um comando mestre nem uma especificacao tecnica fechada.

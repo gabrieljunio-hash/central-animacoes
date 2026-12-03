@@ -1,0 +1,178 @@
+Crie o terceiro episódio da minissérie de terror psicológico "O Plantão da Madrugada
+
+DURAÇÃO: aproximadamente 120 segundos.
+
+ATMOSFERA:
+Terror psicológico, suspense crescente, hospital abandonado, iluminação fria, corredores escuros, sombras profundas, ruídos ambientes e sensação constante de que alguém está observando o protagonista.
+
+IMPORTANTE SOBRE A CONTINUIDADE:
+Davi é um vigia noturno trabalhando em um hospital fechado há dez anos. Ele encontrou um bilhete com três regras:
+
+1. Nunca abra o elevador depois das três.
+2. Se chamarem seu nome, não responda.
+3. Nunca olhe os pacientes nos olhos.
+
+No episódio anterior, Davi encontrou um paciente misterioso no quarto quatro. O paciente perguntou: "Você consegue me ver?"
+
+Não mostrar novamente o rosto do paciente. Davi conseguiu sair do quarto e voltou para a recepção.
+
+CENA 1 — GANCHO INICIAL (0–7 SEGUNDOS)
+
+Começar com uma cena extremamente impactante.
+
+Imagem em primeira pessoa: Davi está na recepção, segurando o telefone antigo do hospital junto ao ouvido.
+
+O ambiente está completamente silencioso.
+
+Uma voz feminina, muito próxima e sussurrada, fala pelo telefone:
+
+"Filho... sou eu."
+
+Davi congela.
+
+A câmera treme levemente.
+
+A voz continua:
+
+"Por que você me deixou morrer?"
+
+Cortar imediatamente para uma tela preta.
+
+Texto rápido na tela:
+"ELA ESTÁ MORTA HÁ TRÊS ANOS."
+
+IMPORTANTE: a voz feminina vem exclusivamente do telefone. Davi não pronuncia essas palavras e não movimenta a boca.
+
+CENA 2 — RECAPITULAÇÃO E CONTINUIDADE (7–20 SEGUNDOS)
+
+Mostrar rapidamente o final do episódio anterior: os pés descalços do paciente parados diante de Davi, a lanterna piscando e o quarto ficando escuro.
+
+Narração de Davi:
+
+"Eu saí daquele quarto sem olhar para trás. Mas tinha algo muito errado naquele hospital."
+
+Mostrar Davi caminhando rapidamente pelo corredor e retornando à recepção.
+
+CENA 3 — O RÁDIO (20–42 SEGUNDOS)
+
+Davi coloca a lanterna sobre o balcão e tenta recuperar o fôlego.
+
+Mostrar um relógio antigo marcando 00:37.
+
+Um rádio antigo, desligado sobre a mesa, começa a emitir estática sozinho.
+
+Davi olha para o aparelho.
+
+Davi diz:
+
+"Que droga... agora isso?"
+
+O rádio chia por alguns segundos.
+
+Uma voz feminina surge lentamente:
+
+"Filho..."
+
+Davi fica completamente imóvel.
+
+A câmera se aproxima lentamente do rádio.
+
+CENA 4 — A VOZ DA MÃE (42–75 SEGUNDOS)
+
+A voz feminina continua falando pelo rádio.
+
+" Davi... você está aí?"
+
+Davi se aproxima lentamente do aparelho.
+
+Narração de Davi:
+
+"Eu conhecia aquela voz. Conhecia melhor do que qualquer outra."
+
+Fazer uma pequena pausa dramática.
+
+"Era minha mãe. Ela morreu há três anos."
+
+O rádio começa a chiar novamente.
+
+A voz feminina fica mais emocionada:
+
+"Filho... me ajuda. Por favor..."
+
+Davi estende lentamente a mão em direção ao rádio, mas para antes de tocá-lo.
+
+A câmera mostra sua mão tremendo.
+
+CENA 5 — A SEGUNDA REGRA (75–100 SEGUNDOS)
+
+Mostrar o bilhete sobre o balcão.
+
+Fazer um enquadramento aproximado da segunda regra:
+
+"SE CHAMAREM SEU NOME, NÃO RESPONDA."
+
+O rádio continua falando.
+
+Voz feminina:
+
+"Davi... por que você não fala comigo?"
+
+Davi começa a chorar discretamente, mas não responde.
+
+A voz feminina muda sutilmente. Por alguns instantes, parece perder a emoção e ficar artificial.
+
+O rádio desliga sozinho.
+
+Silêncio absoluto.
+
+CENA 6 — O TELEFONE (100–120 SEGUNDOS)
+
+O telefone antigo da recepção começa a tocar.
+
+Uma vez.
+
+Duas vezes.
+
+Três vezes.
+
+Davi olha para o telefone, sem se aproximar.
+
+Ele finalmente atende lentamente.
+
+Por alguns segundos, não há ninguém falando.
+
+Apenas uma respiração pesada.
+
+Uma voz desconhecida, baixa e muito próxima, sussurra:
+
+"Você quase respondeu."
+
+Davi fica paralisado.
+
+A câmera lentamente se vira para o corredor escuro atrás da recepção.
+
+Ao fundo, uma pequena luz vermelha aparece por um instante.
+
+Cortar imediatamente para preto.
+
+TEXTO FINAL:
+"ELA NÃO ERA SUA MÃE."
+
+Em seguida:
+
+"CONTINUA..."
+
+REGRAS OBRIGATÓRIAS DE GERAÇÃO:
+
+- Não inserir personagens visíveis sem necessidade.
+- A voz feminina deve ser diferente da voz de Davi e representar a mãe falecida.
+- Todas as falas do rádio devem parecer sair fisicamente do rádio, com pequenas interferências.
+- A voz do telefone deve ser diferente da voz feminina do rádio.
+- Davi não deve movimentar a boca enquanto escuta as vozes.
+- Não atribuir as falas das vozes misteriosas a Davi.
+- Não adicionar diálogos que não estejam no roteiro.
+- Não revelar ainda quem está por trás das manifestações.
+- Preservar o mesmo visual, uniforme, lanterna, bilhete e ambiente dos episódios anteriores.
+- O suspense deve crescer progressivamente, sem sustos exagerados.
+- O gancho inicial deve prender a atenção nos primeiros segundos.
+- O final precisa deixar o espectador curioso para o próximo episódio.
