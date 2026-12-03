@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cadeira de rodas · Plantão da Madrugada</title>
+<style>html,body{margin:0;height:100%;background:#232327;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { criarAmbienteMetal } from './boombox.js'; // reaproveita o ambiente de reflexo já criado
+import { criarCadeiraDeRodas } from './cadeira-de-rodas.js';
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(innerWidth, innerHeight); renderer.shadowMap.enabled = true;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1;
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x232327);
+scene.environment = criarAmbienteMetal(THREE, renderer);
+const camera = new THREE.PerspectiveCamera(36, innerWidth / innerHeight, 0.05, 100); camera.position.set(1.5, 1.15, 1.6);
+scene.add(criarCadeiraDeRodas(THREE));
+const chao = new THREE.Mesh(new THREE.CircleGeometry(2.5, 48), new THREE.MeshStandardMaterial({ color: 0x2d2d33, roughness: 1 }));
+chao.rotation.x = -Math.PI / 2; chao.receiveShadow = true; scene.add(chao);
+scene.add(new THREE.HemisphereLight(0xdfe6ff, 0x1a1a22, 0.55));
+const luz = new THREE.DirectionalLight(0xffffff, 1.4); luz.position.set(2, 3.5, 3); luz.castShadow = true; scene.add(luz);
+const rim = new THREE.DirectionalLight(0x88a0ff, 0.6); rim.position.set(-3, 2, -2); scene.add(rim);
+const ctl = new OrbitControls(camera, renderer.domElement); ctl.target.set(0, 0.55, 0); ctl.enableDamping = true; ctl.autoRotate = true; ctl.autoRotateSpeed = 1.0;
+addEventListener('resize', () => { renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); });
+(function loop() { requestAnimationFrame(loop); ctl.update(); renderer.render(scene, camera); })();
+</script></body></html>
