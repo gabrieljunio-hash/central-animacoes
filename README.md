@@ -1,34 +1,50 @@
 # Central de Animações
 
-Repositório central para reunir motores, séries, bibliotecas visuais, roteiros e regras de produção.
+Repositório central para motores, séries, ferramentas, bibliotecas visuais, roteiros e materiais de produção.
 
-## Projetos
+## Painel
 
-| Projeto | Conteúdo | Repositório de origem |
-|---|---|---|
-| Motor 3D Viral | Motor de animação 3D e referência visual | [motor3d-viral](https://github.com/gabrieljunio-hash/motor3d-viral) |
-| O Plantão da Madrugada | Série de suspense/horror | [serie_planta-madrugada](https://github.com/gabrieljunio-hash/serie_planta-madrugada) |
-| You Were There / Jesus em Inglês | Série 2D baseada nos Evangelhos | [serie_jesus-ingles](https://github.com/gabrieljunio-hash/serie_jesus-ingles) |
-| Motor Aventura | Projeto de animação de aventura | [Serie_motor-aventura](https://github.com/gabrieljunio-hash/Serie_motor-aventura) |
-| Colônia Perdida | Série/projeto de animação | [serie_colonia-perdida](https://github.com/gabrieljunio-hash/serie_colonia-perdida) |
-| Análises de Vídeos Virais | Referências e análise de formatos virais | [analises-videos-virais](https://github.com/gabrieljunio-hash/analises-videos-virais) |
+Abra o [index.html](index.html) para acessar os projetos e ferramentas.
 
-## Organização planejada
+## Organização
 
-- `index.html`: painel inicial com acesso aos projetos.
-- `regras/`: regras gerais e padrões de produção.
-- `motores/`: motores reutilizáveis.
-- `series/`: arquivos de cada série, separados por projeto.
-- `assets-compartilhados/`: recursos realmente compartilhados entre projetos.
+```
+index.html
+README.md
+ferramentas/
+  editor-de-curvas.html
+  geracao-de-video/
+    pasta-video-geracao.zip
+motores/
+  uma-vida-de-cada-vez/
+    motor-uma-vida-de-cada-vez.zip
+series/
+  motor-aventura/
+    pacote-base.zip
+  plantao-da-madrugada/
+    episodios/
+      ep02/fontes.zip
+      ep04/pacote-pronto.zip
+``
+
+## Projetos originais
+
+- [Motor 3D Viral](https://github.com/gabrieljunio-hash/motor3d-viral)
+- [O Plantão da Madrugada](https://github.com/gabrieljunio-hash/serie_planta-madrugada)
+- [You Were There / Jesus em Inglês](https://github.com/gabrieljunio-hash/serie_jesus-ingles)
+- [Motor Aventura](https://github.com/gabrieljunio-hash/Serie_motor-aventura)
+- [Colônia Perdida](https://github.com/gabrieljunio-hash/serie_colonia-perdida)
+- [Análises de Vídeos Virais](https://github.com/gabrieljunio-hash/analises-videos-virais)
 
 ## Regras de preservação
 
-1. Os repositórios originais são mantidos intactos.
-2. Antes de copiar um projeto, conferir sua estrutura e dependências.
-3. Não misturar motores ou estilos diferentes sem necessidade.
-4. Manter os arquivos e regras específicas de cada série dentro da própria pasta.
-5. Atualizar este README e o painel quando novos projetos forem incorporados.
+1. Os repositórios originais permanecem intactos.
+2. Cada série mantém seus próprios personagens, cenários, roteiros e regras.
+3. Motores reutilizáveis ficam separados das séries.
+4. Ferramentas gerais ficam em `ferramentas/`.
+5. Pacotes de episódios ficam dentro da pasta da série e do episódio correspondente.
+6. Arquivos compactados foram organizados sem alterar seu conteúdo.
 
-## Situação
+## Observação
 
-A central foi criada. Os links acima apontam para os repositórios originais enquanto a migração organizada é preparada.
+Os pacotes ZIP estão armazenados na estrutura correspondente, mas ainda precisam ser inspecionados e extraídos para integrar seus arquivos internos ao painel.
