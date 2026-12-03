@@ -8,7 +8,19 @@ Gerados por código (`gerar_personagens.py`), sem imagem de banco:
 - 6 expressões por personagem, em busto;
 - close dos olhos.
 
-Textura aplicada por filtro SVG (relevo de grão) e padrões: acolchoado (gibão), lã (casaca), trama (mangas e calções), couro (botas), poros (pele) e barba por fazer.
+## Materiais
+
+Cada material tem a sua própria textura (filtro SVG por cor, ver `CLS` no script):
+
+| Material | Onde | Textura |
+|---|---|---|
+| pele | rosto, mãos | poros finos e manchas avermelhadas |
+| tecido | gibão, casaca, mangas, calções, faixa | trama de fios entrecruzados + acolchoado ou lã desenhados |
+| feltro | chapéus | fibra curta |
+| renda | gola (rufo), punhos, camisa | grão fino e claro |
+| couro | botas, cintos, bainha | rachaduras |
+| metal | botões, fivelas, pena | brilho dourado |
+| pelo | barba, bigode, sobrancelhas | fios longos |
 
 ## Expressões
 

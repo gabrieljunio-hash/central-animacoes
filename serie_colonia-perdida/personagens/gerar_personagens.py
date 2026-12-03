@@ -1,4 +1,4 @@
-import math,random
+import math,random,re
 random.seed(5)
 INK="#0E1A1A";VN="#123C3A";MAR="#2A8C84";ME="#A9D4BE";TE="#8A4B2D";PE="#F0A56B";AM="#F4A83D"
 def P(pts,fill,op=None,extra=""):
@@ -138,16 +138,37 @@ def side(k):
     else: s+=[P("84,64 86,14 122,14 124,64","#14211F"),SH("108,14 122,14 124,64 108,64",.4),P("84,48 124,48 124,58 84,58",AM),P("62,62 140,62 130,74 72,74",INK)]
     s.append(L("84,70 82,98",AM,1.8,.6))
     return s
+# Padrões (desenho do tecido) e filtros (um material para cada coisa)
 DEFS=('<defs><pattern id="quilt" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 0L12 12M12 0L0 12" stroke="#0E1A1A" stroke-width=".9" opacity=".75"/><circle cx="6" cy="6" r="1.3" fill="#F4A83D" opacity=".7"/></pattern>'
 '<pattern id="weave" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 2H4M2 0V4" stroke="#0E1A1A" stroke-width=".8" opacity=".6"/></pattern>'
 '<pattern id="wool" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6L3 0M3 6L6 0M1 3L2 2" stroke="#0E1A1A" stroke-width="1" opacity=".6"/><path d="M4 5L5 3" stroke="#F4D8A8" stroke-width=".9" opacity=".5"/></pattern>'
 '<pattern id="leather" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M1 4Q6 1 11 5T17 3M2 12Q8 9 12 13T18 11M5 17Q9 15 13 17" fill="none" stroke="#000" stroke-width="1" opacity=".75"/></pattern>'
 '<pattern id="pores" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".8" fill="#7A3A22" opacity=".7"/><circle cx="5.5" cy="5" r=".7" fill="#FFD0A0" opacity=".7"/></pattern>'
 '<pattern id="stubble" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".5" fill="#4A4338" opacity=".7"/><circle cx="3" cy="3" r=".45" fill="#4A4338" opacity=".6"/></pattern>'
-'<filter id="tex" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" seed="2" result="n"/><feDiffuseLighting in="n" lighting-color="#fff" surfaceScale="2.6" result="l"><feDistantLight azimuth="225" elevation="62"/></feDiffuseLighting><feComposite in="SourceGraphic" in2="l" operator="arithmetic" k1="1.22" k2="0" k3="0" k4="0" result="m"/><feComposite in="m" in2="SourceAlpha" operator="in"/></filter></defs>')
+'<filter id="f_skin" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4" result="n"/><feDiffuseLighting in="n" surfaceScale=".9" lighting-color="#fff" result="l"><feDistantLight azimuth="225" elevation="66"/></feDiffuseLighting><feComposite in="SourceGraphic" in2="l" operator="arithmetic" k1="1.12" result="m"/><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="9" result="b"/><feColorMatrix in="b" type="matrix" values="0 0 0 0 .78 0 0 0 0 .3 0 0 0 0 .24 0 0 0 .7 -.18" result="bl"/><feComposite in="bl" in2="SourceAlpha" operator="in" result="bc"/><feMerge><feMergeNode in="m"/><feMergeNode in="bc"/></feMerge><feComposite in2="SourceAlpha" operator="in"/></filter>'
+'<filter id="f_cloth" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9 .14" numOctaves="2" seed="3" result="w"/><feTurbulence type="fractalNoise" baseFrequency=".14 .9" numOctaves="2" seed="6" result="f"/><feComposite in="w" in2="f" operator="arithmetic" k2=".5" k3=".5" result="t"/><feDiffuseLighting in="t" surfaceScale="2.4" lighting-color="#fff" result="l"><feDistantLight azimuth="225" elevation="58"/></feDiffuseLighting><feComposite in="SourceGraphic" in2="l" operator="arithmetic" k1="1.3" result="m"/><feComposite in="m" in2="SourceAlpha" operator="in"/></filter>'
+'<filter id="f_felt" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="4" seed="2" result="n"/><feDiffuseLighting in="n" surfaceScale="1.1" lighting-color="#fff" result="l"><feDistantLight azimuth="225" elevation="62"/></feDiffuseLighting><feComposite in="SourceGraphic" in2="l" operator="arithmetic" k1="1.2" result="m"/><feComposite in="m" in2="SourceAlpha" operator="in"/></filter>'
+'<filter id="f_lace" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="1.5" numOctaves="2" seed="8" result="n"/><feDiffuseLighting in="n" surfaceScale="2.4" lighting-color="#fff" result="l"><feDistantLight azimuth="225" elevation="52"/></feDiffuseLighting><feComposite in="SourceGraphic" in2="l" operator="arithmetic" k1="1.35" result="m"/><feComposite in="m" in2="SourceAlpha" operator="in"/></filter>'
+'<filter id="f_leather" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="turbulence" baseFrequency=".16" numOctaves="3" seed="5" result="n"/><feDiffuseLighting in="n" surfaceScale="4" lighting-color="#fff" result="l"><feDistantLight azimuth="225" elevation="55"/></feDiffuseLighting><feComposite in="SourceGraphic" in2="l" operator="arithmetic" k1="1.4" result="m"/><feComposite in="m" in2="SourceAlpha" operator="in"/></filter>'
+'<filter id="f_hair" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9 .04" numOctaves="2" seed="7" result="n"/><feDiffuseLighting in="n" surfaceScale="2" lighting-color="#fff" result="l"><feDistantLight azimuth="200" elevation="58"/></feDiffuseLighting><feComposite in="SourceGraphic" in2="l" operator="arithmetic" k1="1.5" result="m"/><feComposite in="m" in2="SourceAlpha" operator="in"/></filter>'
+'<filter id="f_metal" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur in="SourceAlpha" stdDeviation="1.1" result="bl"/><feSpecularLighting in="bl" surfaceScale="4" specularConstant="1.1" specularExponent="22" lighting-color="#FFF4D0" result="sp"><feDistantLight azimuth="225" elevation="48"/></feSpecularLighting><feComposite in="sp" in2="SourceAlpha" operator="in" result="sc"/><feComposite in="SourceGraphic" in2="sc" operator="arithmetic" k2="1" k3="1" result="m"/><feComposite in="m" in2="SourceAlpha" operator="in"/></filter></defs>')
+# Qual material cada cor representa
+CLS={"skin":("#F0A56B","#E09560","#B5623F","#A8553A","#FFC08A","#FFD0A0"),"cloth":("#123C3A","#8A4B2D","#2A8C84","#6A3820","#2A1C16","#3A2418"),
+ "felt":("#14211F","#2A3A38"),"lace":("#A9D4BE",),"leather":("#0E1A1A","#1A100C"),"metal":("#F4A83D","#FFD27A"),"hair":("#2B1A12","#4A3A2E","#5A544A","#6A4A34")}
+FIL={c.lower():"f_"+k for k,v in CLS.items() for c in v}
+def material(markup):
+    def rep(m):
+        t=m.group(0)
+        f=re.search(r'fill="(#[0-9A-Fa-f]{6})"',t)
+        if not f: return t
+        c=f.group(1).lower()
+        if c=="#0e1a1a" and 'opacity=' in t: return t
+        n=FIL.get(c)
+        return t[:-2]+f' filter="url(#{n})"/>' if n else t
+    return re.sub(r'<(?:polygon|ellipse|circle|rect)\b[^>]*/>',rep,markup)
 def svg(parts,vb="0 0 200 400",w=None,h=None,extra=""):
     wh=f' width="{w}" height="{h}"' if w else ""
-    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}"{wh}{extra}>'+DEFS+'<g filter="url(#tex)">'+"".join(parts)+'</g></svg>'
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}"{wh}{extra}>'+DEFS+material("".join(parts))+'</svg>'
 def eyes(k):
     W=k=="w";skin=PE if W else "#E09560";shade="#B5623F" if W else "#A8553A"
     s=[f'<rect width="400" height="140" fill="{skin}"/>',P("200,0 400,0 400,140 214,140",shade,.5),P("0,0 60,0 0,60","#FFC08A",.3)]
