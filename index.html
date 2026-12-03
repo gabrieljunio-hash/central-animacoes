@@ -1,41 +1,71 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Central de Animações</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Biblioteca Visual | Central de Animações</title>
 <style>
-:root{color-scheme:dark;--bg:#10131d;--card:#1a2030;--line:#30394e;--text:#edf1fa;--muted:#aab4c8;--accent:#ffad42}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif}
-header,main,footer{max-width:1050px;margin:auto;padding:24px}header{padding-top:42px}
-h1{font-size:clamp(30px,6vw,48px);line-height:1.05;margin:0 0 12px}
-h2{margin:34px 0 12px}p{color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:16px}
-a.card{display:block;padding:20px;background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--text);text-decoration:none}
-a.card:hover{border-color:var(--accent)}.card b{display:block;font-size:18px;margin-bottom:6px}.card small{color:var(--muted)}
-.tag{display:inline-block;color:var(--accent);font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
-footer{font-size:13px;color:var(--muted)}
+:root{color-scheme:dark;--bg:#0b0e15;--panel:#141a26;--panel2:#1b2433;--line:#293448;--txt:#f3f5fb;--muted:#9ca9bd;--gold:#ffb84d;--blue:#83aaff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.5 system-ui, sans-serif}
+header{padding:34px 22px 22px;background:linear-gradient(135deg,#172338,#10131d 65%);border-bottom:1px solid var(--line)}
+.wrap{max-width:1200px;margin:auto}h1{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:5px 0 10px}h2{font-size:21px;margin:30px 0 12px}.muted{color:var(--muted)}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+main{max-width:1200px;margin:auto;padding:20px 22px 60px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+input,select{background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:11px;padding:12px 14px;font:inherit}input{flex:1;min-width:190px}
+.filters{display:flex;gap:8px;overflow:auto;padding:2px 0 10px}.filters button,.action{border:1px solid var(--line);background:var(--panel);color:var(--txt);border-radius:999px;padding:9px 14px;white-space:nowrap;cursor:pointer}.filters button.active,.filters button:hover,.action:hover{border-color:var(--gold);color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.card{border:1px solid var(--line);background:var(--panel);border-radius:15px;overflow:hidden;cursor:pointer;transition:.18s}.card:hover{transform:translateY(-3px);border-color:#657b9d}
+.thumb{height:210px;background:#202a3a;display:flex;align-items:center;justify-content:center;overflow:hidden}.thumb img{width:100%;height:100%;object-fit:cover}.thumb .preview{width:100%;height:100%;border:0;background:#111827;pointer-events:none}
+.placeholder{font-size:42px;color:var(--gold)}.info{padding:12px 13px}.info strong{display:block;font-size:15px}.info small{color:var(--muted)}.pill{display:inline-block;font-size:10px;color:var(--gold);border:1px solid #73552b;border-radius:99px;padding:3px 7px;margin-bottom:7px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px}.count{color:var(--muted);font-size:12px}
+.notice{padding:13px 15px;background:#151d2b;border:1px solid var(--line);border-radius:12px;color:var(--muted);margin:18px 0}
+.empty{padding:30px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px;display:none}
+footer{padding:24px;color:var(--muted);text-align:center;border-top:1px solid var(--line)}
+.modal{position:fixed;inset:0;background:#05070beF;display:none;align-items:center;justify-content:center;padding:16px;z-index:10}.modal.open{display:flex}.dialog{width:min(100%,1000px);max-height:95vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:16px}.dialog-head{display:flex;justify-content:space-between;align-items:center;padding:13px 16px;border-bottom:1px solid var(--line)}.dialog-body{padding:14px}.stage{height:min(65vh,650px);background:#080b11;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center}.stage img{max-width:100%;max-height:100%;object-fit:contain}.stage iframe{width:100%;height:100%;border:0;background:white}.dialog-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.action{text-decoration:none;display:inline-block}
+@media(max-width:540px){header{padding:26px 17px 18px}main{padding:16px 15px 45px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.thumb{height:170px}.info{padding:10px}.info strong{font-size:13px}}
 </style></head>
 <body>
-<header><span class="tag">Hub de projetos</span><h1>Central de Animações</h1>
-<p>Um ponto de entrada para motores, séries, ferramentas e materiais de produção. Cada projeto continua separado para preservar suas regras e identidade.</p></header>
+<header><div class="wrap"><span class="eyebrow">Acervo de produção</span><h1>Biblioteca Visual</h1><div class="muted">Veja o que já foi criado: capas, referências e motores que podem ser abertos e explorados.</div></div></header>
 <main>
-<h2>Séries e projetos</h2><section class="grid">
-<a class="card" href="https://github.com/gabrieljunio-hash/serie_planta-madrugada"><span class="tag">Série · Horror</span><b>O Plantão da Madrugada</b><small>Suspense, episódios e pacotes de produção.</small></a>
-<a class="card" href="https://github.com/gabrieljunio-hash/serie_jesus-ingles"><span class="tag">Série · 2D</span><b>You Were There</b><small>Animação baseada nos Evangelhos.</small></a>
-<a class="card" href="extraidos/series/motor-aventura/README.md"><span class="tag">Série · Aventura</span><b>Motor Aventura</b><small>Abrir arquivos extraídos e documentação.</small></a>
-<a class="card" href="https://github.com/gabrieljunio-hash/serie_colonia-perdida"><span class="tag">Série</span><b>Colônia Perdida</b><small>Projeto de série animada.</small></a>
-<a class="card" href="extraidos/motores/uma-vida-de-cada-vez/LEIA_PRIMEIRO.md"><span class="tag">Motor · Drama</span><b>Uma Vida de Cada Vez</b><small>Abrir instruções e arquivos extraídos do motor.</small></a>
-<a class="card" href="https://github.com/gabrieljunio-hash/motor3d-viral"><span class="tag">Motor</span><b>Motor 3D Viral</b><small>Motor 3D e referência visual.</small></a>
-<a class="card" href="https://github.com/gabrieljunio-hash/analises-videos-virais"><span class="tag">Referência</span><b>Análises de Vídeos Virais</b><small>Referências e estudos de formatos virais.</small></a>
-</section>
-<h2>Ferramentas e materiais</h2><section class="grid">
-<a class="card" href="ferramentas/editor-de-curvas.html"><span class="tag">Ferramenta</span><b>Editor de Curvas</b><small>Abrir editor de animação e interpolação.</small></a>
-<a class="card" href="extraidos/ferramentas/geracao-de-video/LEIA_PRIMEIRO.md"><span class="tag">Ferramenta</span><b>Geração de Vídeo</b><small>Abrir manual, motor, regras e modelos extraídos.</small></a>
-<a class="card" href="extraidos/series/plantao-da-madrugada/episodios/ep02/fontes/ep02.js"><span class="tag">Plantão · Episódio 2</span><b>Fontes do episódio 2</b><small>Abrir código, dados, tempos e áudio do episódio.</small></a>
-<a class="card" href="extraidos/series/plantao-da-madrugada/pacote-pronto/motor/LEIA-ME_original.md"><span class="tag">Plantão · Episódio 4</span><b>Pacote pronto do episódio 4</b><small>Abrir documentação, motores, roteiros e capas.</small></a>
-</section>
-<h2>Auditoria</h2><section class="grid"><a class="card" href="auditoria/duplicatas-funcionais.md"><span class="tag">Organização</span><b>Duplicatas e funções sobrepostas</b><small>Relatório do que é repetido, complementar ou versão antiga.</small></a><a class="card" href="auditoria/relatorio-inicial.md"><span class="tag">Inventário</span><b>Arquivos extraídos</b><small>Resumo da extração e limpeza dos pacotes.</small></a></section>
-<p>Os arquivos internos foram extraídos e organizados por projeto. Os ZIPs originais continuam guardados como cópia de segurança.</p>
-</main><footer>Central de Animações · <a href="README.md">Documentação e estrutura</a></footer>
-</body></html>
+<div class="toolbar"><input id="search" type="search" placeholder="Buscar personagem, cenário, episódio, motor..."><select id="project"><option value="all">Todos os projetos</option><option>O Plantão da Madrugada</option><option>Uma Vida de Cada Vez</option><option>Motor Aventura</option><option>Ferramentas</option></select></div>
+<nav class="filters" id="filters"><button class="active" data-cat="all">Tudo</button><button data-cat="capas">Capas</button><button data-cat="referencias">Referências</button><button data-cat="motores">Motores interativos</button><button data-cat="ferramentas">Ferramentas</button></nav>
+<div class="section-head"><h2>Acervo</h2><span class="count" id="count"></span></div>
+<section class="grid" id="grid"></section><div class="empty" id="empty">Nenhum item encontrado com esse filtro.</div>
+<div class="notice"><strong>Sobre o acervo:</strong> as imagens mostram os arquivos visuais já encontrados. Os motores HTML abrem em uma prévia interativa. Alguns projetos ainda têm materiais sem imagem de capa; eles não serão representados por imagens inventadas.</div>
+<h2>Projetos ainda sem prévia visual cadastrada</h2>
+<div class="grid">
+<div class="card" style="cursor:default"><div class="thumb"><span class="placeholder">✝</span></div><div class="info"><span class="pill">Série</span><strong>You Were There</strong><small>Arquivos no projeto original; falta cadastrar imagens de prévia.</small></div></div>
+<div class="card" style="cursor:default"><div class="thumb"><span class="placeholder">🏝</span></div><div class="info"><span class="pill">Série</span><strong>Colônia Perdida</strong><small>Projeto listado; materiais visuais ainda não indexados aqui.</small></div></div>
+<div class="card" style="cursor:default"><div class="thumb"><span class="placeholder">🎬</span></div><div class="info"><span class="pill">Referências</span><strong>Análises de Vídeos Virais</strong><small>Referências ainda sem miniaturas cadastradas.</small></div></div>
+</div>
+</main><footer>Central de Animações · Biblioteca visual navegável</footer>
+<div class="modal" id="modal"><div class="dialog"><div class="dialog-head"><strong id="modalTitle">Prévia</strong><button class="action" id="close">Fechar ✕</button></div><div class="dialog-body"><div class="stage" id="stage"></div><div class="muted" id="description" style="margin-top:10px"></div><div class="dialog-actions" id="actions"></div></div></div></div>
+<script>
+const base='extraidos/series/plantao-da-madrugada/pacote-pronto/';
+const items=[
+{title:'Capa — Episódio 1',project:'O Plantão da Madrugada',cat:'capas',type:'image',src:base+'capas/capa_plantao_ep1.png',desc:'Capa do primeiro episódio.'},
+{title:'Capa — Episódio 2',project:'O Plantão da Madrugada',cat:'capas',type:'image',src:base+'capas/capa_plantao_ep2.png',desc:'Capa do segundo episódio.'},
+{title:'Capa — Episódio 3',project:'O Plantão da Madrugada',cat:'capas',type:'image',src:base+'capas/capa_plantao_ep3.png',desc:'Capa do terceiro episódio.'},
+{title:'Capa — Episódio 4',project:'O Plantão da Madrugada',cat:'capas',type:'image',src:base+'capas/capa_plantao_ep4.png',desc:'Capa do quarto episódio.'},
+{title:'Capa — Episódio 5',project:'O Plantão da Madrugada',cat:'capas',type:'image',src:base+'capas/capa_plantao_ep5.png',desc:'Capa do quinto episódio.'},
+{title:'Capa — Episódio 6',project:'O Plantão da Madrugada',cat:'capas',type:'image',src:base+'capas/capa_plantao_ep6.png',desc:'Capa do sexto episódio.'},
+{title:'Referência de poses',project:'O Plantão da Madrugada',cat:'referencias',type:'image',src:base+'capas/referencia_poses_plantao.png',desc:'Imagem de referência de poses usada no projeto.'},
+{title:'Motor — Episódio 1',project:'O Plantão da Madrugada',cat:'motores',type:'html',src:base+'motor/motor-ep1.html',desc:'Abra e explore a animação do episódio 1.'},
+{title:'Motor — Episódio 2',project:'O Plantão da Madrugada',cat:'motores',type:'html',src:base+'motor/motor-ep2.html',desc:'Abra e explore a animação do episódio 2.'},
+{title:'Motor — Episódio 3',project:'O Plantão da Madrugada',cat:'motores',type:'html',src:base+'motor/motor-ep3.html',desc:'Abra e explore a animação do episódio 3.'},
+{title:'Motor — Episódio 4',project:'O Plantão da Madrugada',cat:'motores',type:'html',src:base+'motor/motor-ep4.html',desc:'Abra e explore a animação do episódio 4.'},
+{title:'Motor — Episódio 4 (base)',project:'O Plantão da Madrugada',cat:'motores',type:'html',src:base+'motor/motor-ep4_base.html',desc:'Versão-base preservada para comparação.'},
+{title:'Episódio 1 — Uma Vida de Cada Vez',project:'Uma Vida de Cada Vez',cat:'motores',type:'html',src:'extraidos/motores/uma-vida-de-cada-vez/web/ep01.html',desc:'Prévia navegável do episódio 1.'},
+{title:'Episódio 2 — Uma Vida de Cada Vez',project:'Uma Vida de Cada Vez',cat:'motores',type:'html',src:'extraidos/motores/uma-vida-de-cada-vez/web/ep02.html',desc:'Prévia navegável do episódio 2.'},
+{title:'Capa — Uma Vida de Cada Vez (EP1)',project:'Uma Vida de Cada Vez',cat:'motores',type:'html',src:'extraidos/motores/uma-vida-de-cada-vez/web/capa_ep01.html',desc:'Página de capa do episódio 1.'},
+{title:'Capa — Uma Vida de Cada Vez (EP2)',project:'Uma Vida de Cada Vez',cat:'motores',type:'html',src:'extraidos/motores/uma-vida-de-cada-vez/web/capa_ep02.html',desc:'Página de capa do episódio 2.'},
+{title:'Motor Aventura',project:'Motor Aventura',cat:'motores',type:'html',src:'extraidos/series/motor-aventura/motor2d/index.html',desc:'Abra o motor 2D de aventura.'},
+{title:'Editor de Curvas',project:'Ferramentas',cat:'ferramentas',type:'html',src:'ferramentas/editor-de-curvas.html',desc:'Ferramenta visual para editar curvas e movimento.'}
+];
+const grid=document.getElementById('grid'),search=document.getElementById('search'),project=document.getElementById('project'),count=document.getElementById('count'),empty=document.getElementById('empty');
+let category='all';
+function render(){let q=search.value.toLowerCase().trim();let list=items.filter(x=>(category==='all'||x.cat===category)&&(project.value==='all'||x.project===project.value)&&(!q||(x.title+' '+x.project+' '+x.desc).toLowerCase().includes(q)));grid.innerHTML=list.map((x,i)=>'<article class="card" data-index="'+items.indexOf(x)+'"><div class="thumb">'+(x.type==='image'?'<img loading="lazy" src="'+x.src+'" alt="'+x.title+'">':'<div class="preview" style="display:grid;place-items:center"><span style="font-size:42px">▶</span></div>')+'</div><div class="info"><span class="pill">'+(x.cat==='capas'?'CAPA':x.cat==='referencias'?'REFERÊNCIA':x.cat==='ferramentas'?'FERRAMENTA':'MOTOR / DEMO')+'</span><strong>'+x.title+'</strong><small>'+x.project+'</small></div></article>').join('');count.textContent=list.length+' itens';empty.style.display=list.length?'none':'block';grid.querySelectorAll('.card').forEach(el=>el.addEventListener('click',()=>openItem(items[+el.dataset.index])));}
+function openItem(x){document.getElementById('modalTitle').textContent=x.title;document.getElementById('description').textContent=x.desc||x.project;let stage=document.getElementById('stage');stage.innerHTML=x.type==='image'?'<img src="'+x.src+'" alt="'+x.title+'">':'<iframe src="'+x.src+'" allow="autoplay; fullscreen" loading="lazy"></iframe>';document.getElementById('actions').innerHTML='<a class="action" href="'+x.src+'" target="_blank" rel="noopener">Abrir em tela cheia ↗</a>';document.getElementById('modal').classList.add('open');}
+document.getElementById('close').onclick=()=>{document.getElementById('modal').classList.remove('open');document.getElementById('stage').innerHTML='';};
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')document.getElementById('close').click();});
+document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{category=b.dataset.cat;document.querySelectorAll('[data-cat]').forEach(z=>z.classList.toggle('active',z===b));render();});
+search.oninput=render;project.onchange=render;render();
+</script></body></html>
