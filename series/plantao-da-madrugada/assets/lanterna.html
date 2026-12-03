@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lanterna · Plantão da Madrugada</title>
+<style>html,body{margin:0;height:100%;background:#1c1d21;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { criarLanterna } from './lanterna.js';
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(innerWidth, innerHeight); renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x1c1d21);
+const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.1, 100); camera.position.set(1, 3, 10);
+const lanterna = criarLanterna(THREE); lanterna.position.x = -0.5; scene.add(lanterna);
+lanterna.userData.setLuz(true);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x222233, 0.9));
+const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(4, 6, 5); scene.add(key);
+const fill = new THREE.DirectionalLight(0x8899ff, 0.7); fill.position.set(-5, 2, -3); scene.add(fill);
+const chao = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshStandardMaterial({ color: 0x2a2b30, roughness: 0.9 })); chao.rotation.x = -Math.PI / 2; chao.position.y = -1.6; scene.add(chao);
+const parede = new THREE.Mesh(new THREE.PlaneGeometry(30, 14), new THREE.MeshStandardMaterial({ color: 0x3a3b40, roughness: 0.95 })); parede.rotation.y = -Math.PI / 2; parede.position.set(9, 3, 0); scene.add(parede);
+const ctl = new OrbitControls(camera, renderer.domElement); ctl.target.set(-0.4, 0, 0); ctl.enableDamping = true; ctl.maxPolarAngle = Math.PI * 0.52;
+// toque rápido liga/desliga a luz
+let dx = 0, dy = 0;
+renderer.domElement.addEventListener('pointerdown', e => { dx = e.clientX; dy = e.clientY; });
+renderer.domElement.addEventListener('pointerup', e => { if (Math.hypot(e.clientX - dx, e.clientY - dy) < 5) lanterna.userData.setLuz(!lanterna.userData.luzLigada); });
+addEventListener('resize', () => { renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); });
+(function loop() { requestAnimationFrame(loop); ctl.update(); renderer.render(scene, camera); })();
+</script></body></html>
