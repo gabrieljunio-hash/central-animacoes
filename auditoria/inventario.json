@@ -2,966 +2,942 @@
   {
     "arquivo": "ferramentas/geracao-de-video/pasta-video-geracao.zip::pasta-video-geracao/series/README.md",
     "status": "extraido",
-    "destino": "extraidos/pasta-video-geracao/pasta-video-geracao/series/README.md",
+    "destino": "extraidos/ferramentas/geracao-de-video/series/README.md",
     "sha256": "99b0ec6b9532f9e608cc4e4c733f26ba4f7377767f44109e332f0ac1d346b042",
     "bytes": 130
   },
   {
     "arquivo": "ferramentas/geracao-de-video/pasta-video-geracao.zip::pasta-video-geracao/series/.gitkeep",
-    "status": "extraido",
-    "destino": "extraidos/pasta-video-geracao/pasta-video-geracao/series/.gitkeep",
-    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "bytes": 0
+    "status": "arquivo_auxiliar_ignorado"
   },
   {
     "arquivo": "ferramentas/geracao-de-video/pasta-video-geracao.zip::pasta-video-geracao/modelos/readme_serie_modelo.md",
     "status": "extraido",
-    "destino": "extraidos/pasta-video-geracao/pasta-video-geracao/modelos/readme_serie_modelo.md",
+    "destino": "extraidos/ferramentas/geracao-de-video/modelos/readme_serie_modelo.md",
     "sha256": "98fba86da5a44ced2bed3b8105ec7b85e4f14f3c4f8f7fe6b2f238698ce9a6b3",
     "bytes": 668
   },
   {
     "arquivo": "ferramentas/geracao-de-video/pasta-video-geracao.zip::pasta-video-geracao/modelos/paleta_estilo.md",
     "status": "extraido",
-    "destino": "extraidos/pasta-video-geracao/pasta-video-geracao/modelos/paleta_estilo.md",
+    "destino": "extraidos/ferramentas/geracao-de-video/modelos/paleta_estilo.md",
     "sha256": "750534e8b90a2cace436b201e3b58f286da7727c7f64bd9860c0dd2b9ebbd5e0",
     "bytes": 732
   },
   {
     "arquivo": "ferramentas/geracao-de-video/pasta-video-geracao.zip::pasta-video-geracao/modelos/folha_personagem_modelo.md",
     "status": "extraido",
-    "destino": "extraidos/pasta-video-geracao/pasta-video-geracao/modelos/folha_personagem_modelo.md",
+    "destino": "extraidos/ferramentas/geracao-de-video/modelos/folha_personagem_modelo.md",
     "sha256": "abec98acbddbfebc3a7544e36168ea4e989ccc4a8d4cfee82e26f532c0c764b7",
     "bytes": 1113
   },
   {
     "arquivo": "ferramentas/geracao-de-video/pasta-video-geracao.zip::pasta-video-geracao/modelos/config_ferramentas.md",
     "status": "extraido",
-    "destino": "extraidos/pasta-video-geracao/pasta-video-geracao/modelos/config_ferramentas.md",
+    "destino": "extraidos/ferramentas/geracao-de-video/modelos/config_ferramentas.md",
     "sha256": "c1824fd7a89841de4d8540b267508cb01aef95e93200639e026b9980a6cfb5ca",
     "bytes": 558
   },
   {
     "arquivo": "ferramentas/geracao-de-video/pasta-video-geracao.zip::pasta-video-geracao/modelos/plano_modelo.md",
     "status": "extraido",
-    "destino": "extraidos/pasta-video-geracao/pasta-video-geracao/modelos/plano_modelo.md",
+    "destino": "extraidos/ferramentas/geracao-de-video/modelos/plano_modelo.md",
     "sha256": "8fb7c08e5283f9b41066e4b07d10ec254a1d744b5ffd18187f5bf996b80a9289",
     "bytes": 2001
   },
   {
     "arquivo": "ferramentas/geracao-de-video/pasta-video-geracao.zip::pasta-video-geracao/personagens/README.md",
     "status": "extraido",
-    "destino": "extraidos/pasta-video-geracao/pasta-video-geracao/personagens/README.md",
+    "destino": "extraidos/ferramentas/geracao-de-video/personagens/README.md",
     "sha256": "2bb34344027357b49332739b883cc1a2d1f347d1527215050fb36cb146432011",
     "bytes": 106
   },
   {
     "arquivo": "ferramentas/geracao-de-video/pasta-video-geracao.zip::pasta-video-geracao/personagens/.gitkeep",
-    "status": "duplicata_exata",
-    "igual_a": "extraidos/pasta-video-geracao/pasta-video-geracao/series/.gitkeep",
-    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "bytes": 0
+    "status": "arquivo_auxiliar_ignorado"
   },
   {
     "arquivo": "ferramentas/geracao-de-video/pasta-video-geracao.zip::pasta-video-geracao/regras/01_formato_ritmo.md",
     "status": "extraido",
-    "destino": "extraidos/pasta-video-geracao/pasta-video-geracao/regras/01_formato_ritmo.md",
+    "destino": "extraidos/ferramentas/geracao-de-video/regras/01_formato_ritmo.md",
     "sha256": "c12269155907bbd568906f45d07475c2a0da714df22e9c65a6ba6ac0f71eed4e",
     "bytes": 1130
   },
   {
     "arquivo": "ferramentas/geracao-de-video/pasta-video-geracao.zip::pasta-video-geracao/regras/05_cenario_luz_efeitos.md",
     "status": "extraido",
-    "destino": "extraidos/pasta-video-geracao/pasta-video-geracao/regras/05_cenario_luz_efeitos.md",
+    "destino": "extraidos/ferramentas/geracao-de-video/regras/05_cenario_luz_efeitos.md",
     "sha256": "efaa04cace499c53118e6f4dac72482c16a45018f96080a0330741f4c88c8f12",
     "bytes": 1744
   },
   {
     "arquivo": "ferramentas/geracao-de-video/pasta-video-geracao.zip::pasta-video-geracao/regras/03_camera_transicoes.md",
     "status": "extraido",
-    "destino": "extraidos/pasta-video-geracao/pasta-video-geracao/regras/03_camera_transicoes.md",
+    "destino": "extraidos/ferramentas/geracao-de-video/regras/03_camera_transicoes.md",
     "sha256": "b8e756256eccec1190c0ed96c9e33afc7a67cad8823a0b78c852d111bdb49d28",
     "bytes": 2478
   },
   {
     "arquivo": "ferramentas/geracao-de-video/pasta-video-geracao.zip::pasta-video-geracao/regras/02_roteiro.md",
     "status": "extraido",
-    "destino": "extraidos/pasta-video-geracao/pasta-video-geracao/regras/02_roteiro.md",
+    "destino": "extraidos/ferramentas/geracao-de-video/regras/02_roteiro.md",
     "sha256": "d55241106c6b2ab6bc68ee23c740fd82a5346a476a161d65b30851b996f5e367",
     "bytes": 1688
   },
   {
     "arquivo": "ferramentas/geracao-de-video/pasta-video-geracao.zip::pasta-video-geracao/regras/07_checklist.md",
     "status": "extraido",
-    "destino": "extraidos/pasta-video-geracao/pasta-video-geracao/regras/07_checklist.md",
+    "destino": "extraidos/ferramentas/geracao-de-video/regras/07_checklist.md",
     "sha256": "c33acc992bc717a65126e097f135075422fe2277a356e253fb5cdf7e4d44007e",
     "bytes": 1648
   },
   {
     "arquivo": "ferramentas/geracao-de-video/pasta-video-geracao.zip::pasta-video-geracao/regras/06_som_legenda.md",
     "status": "extraido",
-    "destino": "extraidos/pasta-video-geracao/pasta-video-geracao/regras/06_som_legenda.md",
+    "destino": "extraidos/ferramentas/geracao-de-video/regras/06_som_legenda.md",
     "sha256": "e6fa245050f8d04dbdbb8a705d2106d7895868ce6dd7b52953a07f63afda2b22",
     "bytes": 1148
   },
   {
     "arquivo": "ferramentas/geracao-de-video/pasta-video-geracao.zip::pasta-video-geracao/regras/04_personagem_consistencia.md",
     "status": "extraido",
-    "destino": "extraidos/pasta-video-geracao/pasta-video-geracao/regras/04_personagem_consistencia.md",
+    "destino": "extraidos/ferramentas/geracao-de-video/regras/04_personagem_consistencia.md",
     "sha256": "b8244aa6ae4edb05407eb65ba73716cba1600ef8003d5e02c8fe45c2d7c688c4",
     "bytes": 1876
   },
   {
     "arquivo": "ferramentas/geracao-de-video/pasta-video-geracao.zip::pasta-video-geracao/biblioteca/poses_acoes.md",
     "status": "extraido",
-    "destino": "extraidos/pasta-video-geracao/pasta-video-geracao/biblioteca/poses_acoes.md",
+    "destino": "extraidos/ferramentas/geracao-de-video/biblioteca/poses_acoes.md",
     "sha256": "758de947dac5f5705d28c322b7cb22eab6ac3edd72889676d2f81d4b771a2ef7",
     "bytes": 295
   },
   {
     "arquivo": "ferramentas/geracao-de-video/pasta-video-geracao.zip::pasta-video-geracao/cenarios/README.md",
     "status": "extraido",
-    "destino": "extraidos/pasta-video-geracao/pasta-video-geracao/cenarios/README.md",
+    "destino": "extraidos/ferramentas/geracao-de-video/cenarios/README.md",
     "sha256": "3887405734064207bcf1674f1c672da40204a8129350a40665e6efc58298c243",
     "bytes": 73
   },
   {
     "arquivo": "ferramentas/geracao-de-video/pasta-video-geracao.zip::pasta-video-geracao/cenarios/.gitkeep",
-    "status": "duplicata_exata",
-    "igual_a": "extraidos/pasta-video-geracao/pasta-video-geracao/series/.gitkeep",
-    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "bytes": 0
+    "status": "arquivo_auxiliar_ignorado"
   },
   {
     "arquivo": "ferramentas/geracao-de-video/pasta-video-geracao.zip::pasta-video-geracao/LEIA_PRIMEIRO.md",
     "status": "extraido",
-    "destino": "extraidos/pasta-video-geracao/pasta-video-geracao/LEIA_PRIMEIRO.md",
+    "destino": "extraidos/ferramentas/geracao-de-video/LEIA_PRIMEIRO.md",
     "sha256": "20235d7f2cdca12c02cdc0b94d7edde950f2b0e0d1c6c07eaaf0bffac6967195",
     "bytes": 2097
   },
   {
     "arquivo": "ferramentas/geracao-de-video/pasta-video-geracao.zip::pasta-video-geracao/episodios/.gitkeep",
-    "status": "duplicata_exata",
-    "igual_a": "extraidos/pasta-video-geracao/pasta-video-geracao/series/.gitkeep",
-    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "bytes": 0
+    "status": "arquivo_auxiliar_ignorado"
   },
   {
     "arquivo": "ferramentas/geracao-de-video/pasta-video-geracao.zip::pasta-video-geracao/CLAUDE.md",
     "status": "extraido",
-    "destino": "extraidos/pasta-video-geracao/pasta-video-geracao/CLAUDE.md",
+    "destino": "extraidos/ferramentas/geracao-de-video/CLAUDE.md",
     "sha256": "f596c43b39ad34fc52e4b497852187c6a3fe99e307ef90a62ee1db57d5ddb4c0",
     "bytes": 4346
   },
   {
     "arquivo": "ferramentas/geracao-de-video/pasta-video-geracao.zip::pasta-video-geracao/motor/limites.json",
     "status": "extraido",
-    "destino": "extraidos/pasta-video-geracao/pasta-video-geracao/motor/limites.json",
+    "destino": "extraidos/ferramentas/geracao-de-video/motor/limites.json",
     "sha256": "f22957752bc891fa0718c32dba4537407ad96fedd58163321a739f278266e907",
     "bytes": 389
   },
   {
     "arquivo": "ferramentas/geracao-de-video/pasta-video-geracao.zip::pasta-video-geracao/motor/montar.py",
     "status": "extraido",
-    "destino": "extraidos/pasta-video-geracao/pasta-video-geracao/motor/montar.py",
+    "destino": "extraidos/ferramentas/geracao-de-video/motor/montar.py",
     "sha256": "2714e64ae098137e261b38ace65d4086fb401cfa95fa4312d7d605bae334966a",
     "bytes": 22751
   },
   {
     "arquivo": "ferramentas/geracao-de-video/pasta-video-geracao.zip::pasta-video-geracao/motor/gerar_prompt_unico.py",
     "status": "extraido",
-    "destino": "extraidos/pasta-video-geracao/pasta-video-geracao/motor/gerar_prompt_unico.py",
+    "destino": "extraidos/ferramentas/geracao-de-video/motor/gerar_prompt_unico.py",
     "sha256": "e70d028a07138dfaa2c26199b1c95e13fcfe00d940ec0583dae179bf15830b79",
     "bytes": 927
   },
   {
     "arquivo": "ferramentas/geracao-de-video/pasta-video-geracao.zip::pasta-video-geracao/motor/episodio_modelo.json",
     "status": "extraido",
-    "destino": "extraidos/pasta-video-geracao/pasta-video-geracao/motor/episodio_modelo.json",
+    "destino": "extraidos/ferramentas/geracao-de-video/motor/episodio_modelo.json",
     "sha256": "227a0ff85820c4542f92da626c043b87bec4a93b871dc5cf9bb1189248438ef3",
     "bytes": 1137
   },
   {
     "arquivo": "ferramentas/geracao-de-video/pasta-video-geracao.zip::pasta-video-geracao/motor/MOTOR.md",
     "status": "extraido",
-    "destino": "extraidos/pasta-video-geracao/pasta-video-geracao/motor/MOTOR.md",
+    "destino": "extraidos/ferramentas/geracao-de-video/motor/MOTOR.md",
     "sha256": "9a45fb56c9b56f4ed124e38208861bd3477e51637ec91385e6cb7831aa81c9a5",
     "bytes": 5220
   },
   {
     "arquivo": "ferramentas/geracao-de-video/pasta-video-geracao.zip::pasta-video-geracao/trabalho/.gitkeep",
-    "status": "duplicata_exata",
-    "igual_a": "extraidos/pasta-video-geracao/pasta-video-geracao/series/.gitkeep",
-    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "bytes": 0
+    "status": "arquivo_auxiliar_ignorado"
   },
   {
     "arquivo": "ferramentas/geracao-de-video/pasta-video-geracao.zip::pasta-video-geracao/PROMPT_UNICO.md",
     "status": "extraido",
-    "destino": "extraidos/pasta-video-geracao/pasta-video-geracao/PROMPT_UNICO.md",
+    "destino": "extraidos/ferramentas/geracao-de-video/PROMPT_UNICO.md",
     "sha256": "49c76f8789bee215791bcbe5bd5eac0093a0b5e990b620646a1ebcd8b66da3d1",
     "bytes": 31136
   },
   {
     "arquivo": "ferramentas/geracao-de-video/pasta-video-geracao.zip::pasta-video-geracao/saida/.gitkeep",
-    "status": "duplicata_exata",
-    "igual_a": "extraidos/pasta-video-geracao/pasta-video-geracao/series/.gitkeep",
-    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "bytes": 0
+    "status": "arquivo_auxiliar_ignorado"
   },
   {
     "arquivo": "ferramentas/geracao-de-video/pasta-video-geracao.zip::pasta-video-geracao/DECISOES.md",
     "status": "extraido",
-    "destino": "extraidos/pasta-video-geracao/pasta-video-geracao/DECISOES.md",
+    "destino": "extraidos/ferramentas/geracao-de-video/DECISOES.md",
     "sha256": "24bb5aa2b8a0f494e5cc982d4dde4aa15a9c8e55790757818bfaea1602ff25a3",
     "bytes": 4537
   },
   {
     "arquivo": "ferramentas/geracao-de-video/pasta-video-geracao.zip::pasta-video-geracao/PROMPT.txt",
     "status": "extraido",
-    "destino": "extraidos/pasta-video-geracao/pasta-video-geracao/PROMPT.txt",
+    "destino": "extraidos/ferramentas/geracao-de-video/PROMPT.txt",
     "sha256": "d8a34fa9ea54b5e8ff074a8ba508fb1e64f7435620c6ecf118a769d232f68bb2",
     "bytes": 1422
   },
   {
     "arquivo": "motores/uma-vida-de-cada-vez/motor-uma-vida-de-cada-vez.zip::MOTOR_UMA_VIDA_DE_CADA_VEZ/LEIA_PRIMEIRO.md",
     "status": "extraido",
-    "destino": "extraidos/motor-uma-vida-de-cada-vez/MOTOR_UMA_VIDA_DE_CADA_VEZ/LEIA_PRIMEIRO.md",
+    "destino": "extraidos/motores/uma-vida-de-cada-vez/LEIA_PRIMEIRO.md",
     "sha256": "e59b34db4070a1ffeb36791f8929683801bc04f49cb2b4f7911a5bdfa1e042b0",
     "bytes": 852
   },
   {
     "arquivo": "motores/uma-vida-de-cada-vez/motor-uma-vida-de-cada-vez.zip::MOTOR_UMA_VIDA_DE_CADA_VEZ/CLAUDE.md",
     "status": "extraido",
-    "destino": "extraidos/motor-uma-vida-de-cada-vez/MOTOR_UMA_VIDA_DE_CADA_VEZ/CLAUDE.md",
+    "destino": "extraidos/motores/uma-vida-de-cada-vez/CLAUDE.md",
     "sha256": "741d9983c2a6a5dfaaaa0689a5225678f8038af661e7bc22b9ee49f9d58431e5",
     "bytes": 9158
   },
   {
     "arquivo": "motores/uma-vida-de-cada-vez/motor-uma-vida-de-cada-vez.zip::MOTOR_UMA_VIDA_DE_CADA_VEZ/web/data_ep02.js",
     "status": "extraido",
-    "destino": "extraidos/motor-uma-vida-de-cada-vez/MOTOR_UMA_VIDA_DE_CADA_VEZ/web/data_ep02.js",
+    "destino": "extraidos/motores/uma-vida-de-cada-vez/web/data_ep02.js",
     "sha256": "c70f7e3b7314eb459a97cef5ace94f742b72ffa4b5ae6a22af61e5a2a69fef65",
     "bytes": 16555
   },
   {
     "arquivo": "motores/uma-vida-de-cada-vez/motor-uma-vida-de-cada-vez.zip::MOTOR_UMA_VIDA_DE_CADA_VEZ/web/capa_ep01.html",
     "status": "extraido",
-    "destino": "extraidos/motor-uma-vida-de-cada-vez/MOTOR_UMA_VIDA_DE_CADA_VEZ/web/capa_ep01.html",
+    "destino": "extraidos/motores/uma-vida-de-cada-vez/web/capa_ep01.html",
     "sha256": "9cb768e9fde5b3245f8e9cb4475cb7598949c21e205089eac5fbb3b8dc367be5",
     "bytes": 457
   },
   {
     "arquivo": "motores/uma-vida-de-cada-vez/motor-uma-vida-de-cada-vez.zip::MOTOR_UMA_VIDA_DE_CADA_VEZ/web/sala.js",
     "status": "extraido",
-    "destino": "extraidos/motor-uma-vida-de-cada-vez/MOTOR_UMA_VIDA_DE_CADA_VEZ/web/sala.js",
+    "destino": "extraidos/motores/uma-vida-de-cada-vez/web/sala.js",
     "sha256": "937d8ec0d72d60ecbdc918ebbd9c9feaf3d71637c738eab3d70f76387319126b",
     "bytes": 12734
   },
   {
     "arquivo": "motores/uma-vida-de-cada-vez/motor-uma-vida-de-cada-vez.zip::MOTOR_UMA_VIDA_DE_CADA_VEZ/web/obra.js",
     "status": "extraido",
-    "destino": "extraidos/motor-uma-vida-de-cada-vez/MOTOR_UMA_VIDA_DE_CADA_VEZ/web/obra.js",
+    "destino": "extraidos/motores/uma-vida-de-cada-vez/web/obra.js",
     "sha256": "90b3e896880a604fd4893d018216f81bfecaa3801aeec4ce6fca3a488942c803",
     "bytes": 13045
   },
   {
     "arquivo": "motores/uma-vida-de-cada-vez/motor-uma-vida-de-cada-vez.zip::MOTOR_UMA_VIDA_DE_CADA_VEZ/web/data_ep01.js",
     "status": "extraido",
-    "destino": "extraidos/motor-uma-vida-de-cada-vez/MOTOR_UMA_VIDA_DE_CADA_VEZ/web/data_ep01.js",
+    "destino": "extraidos/motores/uma-vida-de-cada-vez/web/data_ep01.js",
     "sha256": "0de22a3759757889d233fab7f5e0a5e5b167031503e11a9477e99fbed74e5f62",
     "bytes": 16872
   },
   {
     "arquivo": "motores/uma-vida-de-cada-vez/motor-uma-vida-de-cada-vez.zip::MOTOR_UMA_VIDA_DE_CADA_VEZ/web/capa_ep02.html",
     "status": "extraido",
-    "destino": "extraidos/motor-uma-vida-de-cada-vez/MOTOR_UMA_VIDA_DE_CADA_VEZ/web/capa_ep02.html",
+    "destino": "extraidos/motores/uma-vida-de-cada-vez/web/capa_ep02.html",
     "sha256": "8bc440915597c9bd9ded127f07644b971bdd8427ec5e2e195bbd9430c5397a4f",
     "bytes": 457
   },
   {
     "arquivo": "motores/uma-vida-de-cada-vez/motor-uma-vida-de-cada-vez.zip::MOTOR_UMA_VIDA_DE_CADA_VEZ/web/rua.js",
     "status": "extraido",
-    "destino": "extraidos/motor-uma-vida-de-cada-vez/MOTOR_UMA_VIDA_DE_CADA_VEZ/web/rua.js",
+    "destino": "extraidos/motores/uma-vida-de-cada-vez/web/rua.js",
     "sha256": "eb8677688e94273449a97512d6499f9411e2121a4f51098ebece23c5852c167e",
     "bytes": 8269
   },
   {
     "arquivo": "motores/uma-vida-de-cada-vez/motor-uma-vida-de-cada-vez.zip::MOTOR_UMA_VIDA_DE_CADA_VEZ/web/common.js",
     "status": "extraido",
-    "destino": "extraidos/motor-uma-vida-de-cada-vez/MOTOR_UMA_VIDA_DE_CADA_VEZ/web/common.js",
+    "destino": "extraidos/motores/uma-vida-de-cada-vez/web/common.js",
     "sha256": "de66dec897d0c6906afccf6bfa4d9cd3d1a990811c0873b636e1a73d4a913e83",
     "bytes": 4415
   },
   {
     "arquivo": "motores/uma-vida-de-cada-vez/motor-uma-vida-de-cada-vez.zip::MOTOR_UMA_VIDA_DE_CADA_VEZ/web/ep01_main.js",
     "status": "extraido",
-    "destino": "extraidos/motor-uma-vida-de-cada-vez/MOTOR_UMA_VIDA_DE_CADA_VEZ/web/ep01_main.js",
+    "destino": "extraidos/motores/uma-vida-de-cada-vez/web/ep01_main.js",
     "sha256": "484d0597738ecce8026b8e9aa3eba4883325358b449d558b1fbc10cc3d2a5ceb",
     "bytes": 2241
   },
   {
     "arquivo": "motores/uma-vida-de-cada-vez/motor-uma-vida-de-cada-vez.zip::MOTOR_UMA_VIDA_DE_CADA_VEZ/web/ep02_cenas.js",
     "status": "extraido",
-    "destino": "extraidos/motor-uma-vida-de-cada-vez/MOTOR_UMA_VIDA_DE_CADA_VEZ/web/ep02_cenas.js",
+    "destino": "extraidos/motores/uma-vida-de-cada-vez/web/ep02_cenas.js",
     "sha256": "e8a8ce29187b6f9d50774d7058a3c661066b5f0d7fab6b3150e8d3d16377749b",
     "bytes": 17913
   },
   {
     "arquivo": "motores/uma-vida-de-cada-vez/motor-uma-vida-de-cada-vez.zip::MOTOR_UMA_VIDA_DE_CADA_VEZ/web/chars.js",
     "status": "extraido",
-    "destino": "extraidos/motor-uma-vida-de-cada-vez/MOTOR_UMA_VIDA_DE_CADA_VEZ/web/chars.js",
+    "destino": "extraidos/motores/uma-vida-de-cada-vez/web/chars.js",
     "sha256": "10ec95161f68bffeb7e2ca24b8f00d9f6af66a2b4f79a63e84c46e40bdcd5a48",
     "bytes": 23168
   },
   {
     "arquivo": "motores/uma-vida-de-cada-vez/motor-uma-vida-de-cada-vez.zip::MOTOR_UMA_VIDA_DE_CADA_VEZ/web/ep01_cenas.js",
     "status": "extraido",
-    "destino": "extraidos/motor-uma-vida-de-cada-vez/MOTOR_UMA_VIDA_DE_CADA_VEZ/web/ep01_cenas.js",
+    "destino": "extraidos/motores/uma-vida-de-cada-vez/web/ep01_cenas.js",
     "sha256": "11628256bc6595865d373c3af738861e5c91aaf83065acc1951af9844e21b578",
     "bytes": 16221
   },
   {
     "arquivo": "motores/uma-vida-de-cada-vez/motor-uma-vida-de-cada-vez.zip::MOTOR_UMA_VIDA_DE_CADA_VEZ/web/ep02.html",
     "status": "extraido",
-    "destino": "extraidos/motor-uma-vida-de-cada-vez/MOTOR_UMA_VIDA_DE_CADA_VEZ/web/ep02.html",
+    "destino": "extraidos/motores/uma-vida-de-cada-vez/web/ep02.html",
     "sha256": "90cb59bdae5541a9f6d98eb78865bb11f6465e438316addce33b9df5bccbf70c",
     "bytes": 461
   },
   {
     "arquivo": "motores/uma-vida-de-cada-vez/motor-uma-vida-de-cada-vez.zip::MOTOR_UMA_VIDA_DE_CADA_VEZ/web/ep01.html",
     "status": "extraido",
-    "destino": "extraidos/motor-uma-vida-de-cada-vez/MOTOR_UMA_VIDA_DE_CADA_VEZ/web/ep01.html",
+    "destino": "extraidos/motores/uma-vida-de-cada-vez/web/ep01.html",
     "sha256": "f6f1d2984be51f6ef9dd7ba0a20159601612f34794a6db30259a75654772d86e",
     "bytes": 461
   },
   {
     "arquivo": "motores/uma-vida-de-cada-vez/motor-uma-vida-de-cada-vez.zip::MOTOR_UMA_VIDA_DE_CADA_VEZ/web/engine.js",
     "status": "extraido",
-    "destino": "extraidos/motor-uma-vida-de-cada-vez/MOTOR_UMA_VIDA_DE_CADA_VEZ/web/engine.js",
+    "destino": "extraidos/motores/uma-vida-de-cada-vez/web/engine.js",
     "sha256": "52c729c53dbbf6c7c41541f48c52276c3ad51bbad409c03aeeb694bfe34814e6",
     "bytes": 7399
   },
   {
     "arquivo": "motores/uma-vida-de-cada-vez/motor-uma-vida-de-cada-vez.zip::MOTOR_UMA_VIDA_DE_CADA_VEZ/web/cover.js",
     "status": "extraido",
-    "destino": "extraidos/motor-uma-vida-de-cada-vez/MOTOR_UMA_VIDA_DE_CADA_VEZ/web/cover.js",
+    "destino": "extraidos/motores/uma-vida-de-cada-vez/web/cover.js",
     "sha256": "2a0267eb58cf8fde649759d1a7c24f17bdcbf17d01cb6ba9547ed48852879e48",
     "bytes": 4447
   },
   {
     "arquivo": "motores/uma-vida-de-cada-vez/motor-uma-vida-de-cada-vez.zip::MOTOR_UMA_VIDA_DE_CADA_VEZ/web/ep02_main.js",
     "status": "extraido",
-    "destino": "extraidos/motor-uma-vida-de-cada-vez/MOTOR_UMA_VIDA_DE_CADA_VEZ/web/ep02_main.js",
+    "destino": "extraidos/motores/uma-vida-de-cada-vez/web/ep02_main.js",
     "sha256": "b959ccaffa06792c45d17d0ccfbdaff6fa8954f2b02c649c1feef88de06b834d",
     "bytes": 1881
   },
   {
     "arquivo": "motores/uma-vida-de-cada-vez/motor-uma-vida-de-cada-vez.zip::MOTOR_UMA_VIDA_DE_CADA_VEZ/assets/roteiros/ep02_roteiro.txt",
     "status": "extraido",
-    "destino": "extraidos/motor-uma-vida-de-cada-vez/MOTOR_UMA_VIDA_DE_CADA_VEZ/assets/roteiros/ep02_roteiro.txt",
+    "destino": "extraidos/motores/uma-vida-de-cada-vez/assets/roteiros/ep02_roteiro.txt",
     "sha256": "621c162da32d355f9e9982492b182358179854c9239cee958d60b1469a09ec62",
     "bytes": 3353
   },
   {
     "arquivo": "motores/uma-vida-de-cada-vez/motor-uma-vida-de-cada-vez.zip::MOTOR_UMA_VIDA_DE_CADA_VEZ/assets/roteiros/ep01_roteiro.txt",
     "status": "extraido",
-    "destino": "extraidos/motor-uma-vida-de-cada-vez/MOTOR_UMA_VIDA_DE_CADA_VEZ/assets/roteiros/ep01_roteiro.txt",
+    "destino": "extraidos/motores/uma-vida-de-cada-vez/assets/roteiros/ep01_roteiro.txt",
     "sha256": "582b1ae597ab60985a760d3999a3777ec4147008a4c9628d7f24c85d3d6a069b",
     "bytes": 5721
   },
   {
     "arquivo": "motores/uma-vida-de-cada-vez/motor-uma-vida-de-cada-vez.zip::MOTOR_UMA_VIDA_DE_CADA_VEZ/assets/vozes/ep02/filhoep2.mp3",
     "status": "extraido",
-    "destino": "extraidos/motor-uma-vida-de-cada-vez/MOTOR_UMA_VIDA_DE_CADA_VEZ/assets/vozes/ep02/filhoep2.mp3",
+    "destino": "extraidos/motores/uma-vida-de-cada-vez/assets/vozes/ep02/filhoep2.mp3",
     "sha256": "495b06cebbf7c5eba16de8e45b83515556bdc95d9c5a255bd982ca00cf9401c7",
     "bytes": 92830
   },
   {
     "arquivo": "motores/uma-vida-de-cada-vez/motor-uma-vida-de-cada-vez.zip::MOTOR_UMA_VIDA_DE_CADA_VEZ/assets/vozes/ep02/paiep2.mp3",
     "status": "extraido",
-    "destino": "extraidos/motor-uma-vida-de-cada-vez/MOTOR_UMA_VIDA_DE_CADA_VEZ/assets/vozes/ep02/paiep2.mp3",
+    "destino": "extraidos/motores/uma-vida-de-cada-vez/assets/vozes/ep02/paiep2.mp3",
     "sha256": "b719b53e21f930e4aab6799c7c06e1b2df99160ff3641ae92234688f83e0fa1e",
     "bytes": 265448
   },
   {
     "arquivo": "motores/uma-vida-de-cada-vez/motor-uma-vida-de-cada-vez.zip::MOTOR_UMA_VIDA_DE_CADA_VEZ/assets/vozes/ep02/maeep2.mp3",
     "status": "extraido",
-    "destino": "extraidos/motor-uma-vida-de-cada-vez/MOTOR_UMA_VIDA_DE_CADA_VEZ/assets/vozes/ep02/maeep2.mp3",
+    "destino": "extraidos/motores/uma-vida-de-cada-vez/assets/vozes/ep02/maeep2.mp3",
     "sha256": "0fa2bb501fe2ff76ecb4eabe718b077213dcd25a7dbcd52663e9bbfdbf82537d",
     "bytes": 92830
   },
   {
     "arquivo": "motores/uma-vida-de-cada-vez/motor-uma-vida-de-cada-vez.zip::MOTOR_UMA_VIDA_DE_CADA_VEZ/assets/vozes/ep02/vozcarlosep2__1_.mp3",
     "status": "extraido",
-    "destino": "extraidos/motor-uma-vida-de-cada-vez/MOTOR_UMA_VIDA_DE_CADA_VEZ/assets/vozes/ep02/vozcarlosep2__1_.mp3",
+    "destino": "extraidos/motores/uma-vida-de-cada-vez/assets/vozes/ep02/vozcarlosep2__1_.mp3",
     "sha256": "fdbffc978c321bc3530e621171e43860c1dd72f235083d4131d4df6ef006d070",
     "bytes": 321872
   },
   {
     "arquivo": "motores/uma-vida-de-cada-vez/motor-uma-vida-de-cada-vez.zip::MOTOR_UMA_VIDA_DE_CADA_VEZ/assets/vozes/ep01/vozcarlosep1v2.mp3",
     "status": "extraido",
-    "destino": "extraidos/motor-uma-vida-de-cada-vez/MOTOR_UMA_VIDA_DE_CADA_VEZ/assets/vozes/ep01/vozcarlosep1v2.mp3",
+    "destino": "extraidos/motores/uma-vida-de-cada-vez/assets/vozes/ep01/vozcarlosep1v2.mp3",
     "sha256": "7caa376533efa142168661783b4c09c3f639b9ce525210dac542be610b50dab4",
     "bytes": 306408
   },
   {
     "arquivo": "motores/uma-vida-de-cada-vez/motor-uma-vida-de-cada-vez.zip::MOTOR_UMA_VIDA_DE_CADA_VEZ/assets/vozes/ep01/falaspaiep1v2.mp3",
     "status": "extraido",
-    "destino": "extraidos/motor-uma-vida-de-cada-vez/MOTOR_UMA_VIDA_DE_CADA_VEZ/assets/vozes/ep01/falaspaiep1v2.mp3",
+    "destino": "extraidos/motores/uma-vida-de-cada-vez/assets/vozes/ep01/falaspaiep1v2.mp3",
     "sha256": "6a62eaf45146a4e51ca203673ebd6a3523453c266ebb7fc2e43ced115f9fb6ed",
     "bytes": 314349
   },
   {
     "arquivo": "motores/uma-vida-de-cada-vez/motor-uma-vida-de-cada-vez.zip::MOTOR_UMA_VIDA_DE_CADA_VEZ/assets/vozes/ep01/vozfilhoep1v2.mp3",
     "status": "extraido",
-    "destino": "extraidos/motor-uma-vida-de-cada-vez/MOTOR_UMA_VIDA_DE_CADA_VEZ/assets/vozes/ep01/vozfilhoep1v2.mp3",
+    "destino": "extraidos/motores/uma-vida-de-cada-vez/assets/vozes/ep01/vozfilhoep1v2.mp3",
     "sha256": "8cff6d701dc4c1feb0b986fe8ab8f85caeccee7b4e9fd365a6f295ebeaa3daa6",
     "bytes": 94084
   },
   {
     "arquivo": "motores/uma-vida-de-cada-vez/motor-uma-vida-de-cada-vez.zip::MOTOR_UMA_VIDA_DE_CADA_VEZ/assets/vozes/ep01/vozmaeep1v2.mp3",
     "status": "extraido",
-    "destino": "extraidos/motor-uma-vida-de-cada-vez/MOTOR_UMA_VIDA_DE_CADA_VEZ/assets/vozes/ep01/vozmaeep1v2.mp3",
+    "destino": "extraidos/motores/uma-vida-de-cada-vez/assets/vozes/ep01/vozmaeep1v2.mp3",
     "sha256": "d02e5840ba07d1e23530cda06a38ebd780f489b608a94eb09a8089b764c4d016",
     "bytes": 132537
   },
   {
     "arquivo": "motores/uma-vida-de-cada-vez/motor-uma-vida-de-cada-vez.zip::MOTOR_UMA_VIDA_DE_CADA_VEZ/assets/passos/magiaz-passos-326331.mp3",
     "status": "extraido",
-    "destino": "extraidos/motor-uma-vida-de-cada-vez/MOTOR_UMA_VIDA_DE_CADA_VEZ/assets/passos/magiaz-passos-326331.mp3",
+    "destino": "extraidos/motores/uma-vida-de-cada-vez/assets/passos/magiaz-passos-326331.mp3",
     "sha256": "47b5de6f2e852508460a987004a97244fc036004e67d48020ddf3e82efa0eede",
     "bytes": 161332
   },
   {
     "arquivo": "motores/uma-vida-de-cada-vez/motor-uma-vida-de-cada-vez.zip::MOTOR_UMA_VIDA_DE_CADA_VEZ/scripts/prep_ep01.py",
     "status": "extraido",
-    "destino": "extraidos/motor-uma-vida-de-cada-vez/MOTOR_UMA_VIDA_DE_CADA_VEZ/scripts/prep_ep01.py",
+    "destino": "extraidos/motores/uma-vida-de-cada-vez/scripts/prep_ep01.py",
     "sha256": "3a8c6828075eb827e838dc1cf7d0c297d3774e75617c4d2e6a2eced591375643",
     "bytes": 7306
   },
   {
     "arquivo": "motores/uma-vida-de-cada-vez/motor-uma-vida-de-cada-vez.zip::MOTOR_UMA_VIDA_DE_CADA_VEZ/scripts/audio_ep01.py",
     "status": "extraido",
-    "destino": "extraidos/motor-uma-vida-de-cada-vez/MOTOR_UMA_VIDA_DE_CADA_VEZ/scripts/audio_ep01.py",
+    "destino": "extraidos/motores/uma-vida-de-cada-vez/scripts/audio_ep01.py",
     "sha256": "abbaeff4a9251384c5d246c2121807f7651b6993c808f323b7408bedf67d07d9",
     "bytes": 6962
   },
   {
     "arquivo": "motores/uma-vida-de-cada-vez/motor-uma-vida-de-cada-vez.zip::MOTOR_UMA_VIDA_DE_CADA_VEZ/scripts/prep_ep02.py",
     "status": "extraido",
-    "destino": "extraidos/motor-uma-vida-de-cada-vez/MOTOR_UMA_VIDA_DE_CADA_VEZ/scripts/prep_ep02.py",
+    "destino": "extraidos/motores/uma-vida-de-cada-vez/scripts/prep_ep02.py",
     "sha256": "ee73845585f7efc18c169aebbbc166dcb6d15e367332aa7680e5d27bc704dd9f",
     "bytes": 7534
   },
   {
     "arquivo": "motores/uma-vida-de-cada-vez/motor-uma-vida-de-cada-vez.zip::MOTOR_UMA_VIDA_DE_CADA_VEZ/scripts/audiolib.py",
     "status": "extraido",
-    "destino": "extraidos/motor-uma-vida-de-cada-vez/MOTOR_UMA_VIDA_DE_CADA_VEZ/scripts/audiolib.py",
+    "destino": "extraidos/motores/uma-vida-de-cada-vez/scripts/audiolib.py",
     "sha256": "67e03b98280e3ca61333a9452f2242e1566961a6290649d86ec4b96ed58c77a5",
     "bytes": 2444
   },
   {
     "arquivo": "motores/uma-vida-de-cada-vez/motor-uma-vida-de-cada-vez.zip::MOTOR_UMA_VIDA_DE_CADA_VEZ/scripts/audio_ep02.py",
     "status": "extraido",
-    "destino": "extraidos/motor-uma-vida-de-cada-vez/MOTOR_UMA_VIDA_DE_CADA_VEZ/scripts/audio_ep02.py",
+    "destino": "extraidos/motores/uma-vida-de-cada-vez/scripts/audio_ep02.py",
     "sha256": "53c160c26bc62a5392189b6fc91761381324fb74b374cede1e8e097b0b538e6b",
     "bytes": 5756
   },
   {
     "arquivo": "motores/uma-vida-de-cada-vez/motor-uma-vida-de-cada-vez.zip::MOTOR_UMA_VIDA_DE_CADA_VEZ/saida/.gitkeep",
-    "status": "duplicata_exata",
-    "igual_a": "extraidos/pasta-video-geracao/pasta-video-geracao/series/.gitkeep",
-    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "bytes": 0
+    "status": "arquivo_auxiliar_ignorado"
   },
   {
     "arquivo": "motores/uma-vida-de-cada-vez/motor-uma-vida-de-cada-vez.zip::MOTOR_UMA_VIDA_DE_CADA_VEZ/ferramentas/encode.sh",
     "status": "extraido",
-    "destino": "extraidos/motor-uma-vida-de-cada-vez/MOTOR_UMA_VIDA_DE_CADA_VEZ/ferramentas/encode.sh",
+    "destino": "extraidos/motores/uma-vida-de-cada-vez/ferramentas/encode.sh",
     "sha256": "df9e21f462fdadfc909ea82687cb96153b9280fd3d57af1c046a428149e307a0",
     "bytes": 489
   },
   {
     "arquivo": "motores/uma-vida-de-cada-vez/motor-uma-vida-de-cada-vez.zip::MOTOR_UMA_VIDA_DE_CADA_VEZ/ferramentas/novo_episodio.sh",
     "status": "extraido",
-    "destino": "extraidos/motor-uma-vida-de-cada-vez/MOTOR_UMA_VIDA_DE_CADA_VEZ/ferramentas/novo_episodio.sh",
+    "destino": "extraidos/motores/uma-vida-de-cada-vez/ferramentas/novo_episodio.sh",
     "sha256": "32a54ff585437f7171a80af2c8ec2ec2918480108712f99bccc9dab4d6a09f05",
     "bytes": 792
   },
   {
     "arquivo": "motores/uma-vida-de-cada-vez/motor-uma-vida-de-cada-vez.zip::MOTOR_UMA_VIDA_DE_CADA_VEZ/ferramentas/cover_shot.js",
     "status": "extraido",
-    "destino": "extraidos/motor-uma-vida-de-cada-vez/MOTOR_UMA_VIDA_DE_CADA_VEZ/ferramentas/cover_shot.js",
+    "destino": "extraidos/motores/uma-vida-de-cada-vez/ferramentas/cover_shot.js",
     "sha256": "c2148d9186b535be779140a3d525f7247b266a694f11140406042459f099b0b4",
     "bytes": 985
   },
   {
     "arquivo": "motores/uma-vida-de-cada-vez/motor-uma-vida-de-cada-vez.zip::MOTOR_UMA_VIDA_DE_CADA_VEZ/ferramentas/rodar_episodio.sh",
     "status": "extraido",
-    "destino": "extraidos/motor-uma-vida-de-cada-vez/MOTOR_UMA_VIDA_DE_CADA_VEZ/ferramentas/rodar_episodio.sh",
+    "destino": "extraidos/motores/uma-vida-de-cada-vez/ferramentas/rodar_episodio.sh",
     "sha256": "e9425d0023e6c7af724497b4b9d5ef2defa2776e6a6d529c126f36c093dc78f2",
     "bytes": 637
   },
   {
     "arquivo": "motores/uma-vida-de-cada-vez/motor-uma-vida-de-cada-vez.zip::MOTOR_UMA_VIDA_DE_CADA_VEZ/ferramentas/shot.js",
     "status": "extraido",
-    "destino": "extraidos/motor-uma-vida-de-cada-vez/MOTOR_UMA_VIDA_DE_CADA_VEZ/ferramentas/shot.js",
+    "destino": "extraidos/motores/uma-vida-de-cada-vez/ferramentas/shot.js",
     "sha256": "7868e9dd3b0e0e0e2e8b9bb077648b1b3910cf948c9108b86c814b017972d95b",
     "bytes": 982
   },
   {
     "arquivo": "motores/uma-vida-de-cada-vez/motor-uma-vida-de-cada-vez.zip::MOTOR_UMA_VIDA_DE_CADA_VEZ/ferramentas/render_seq.js",
     "status": "extraido",
-    "destino": "extraidos/motor-uma-vida-de-cada-vez/MOTOR_UMA_VIDA_DE_CADA_VEZ/ferramentas/render_seq.js",
+    "destino": "extraidos/motores/uma-vida-de-cada-vez/ferramentas/render_seq.js",
     "sha256": "14407d407e896b9689d54c48cd77e77a45a50467ef0607b87e9bbf05948e1461",
     "bytes": 1402
   },
   {
     "arquivo": "motores/uma-vida-de-cada-vez/motor-uma-vida-de-cada-vez.zip::MOTOR_UMA_VIDA_DE_CADA_VEZ/docs/CLAUDE_kit_original.md",
     "status": "extraido",
-    "destino": "extraidos/motor-uma-vida-de-cada-vez/MOTOR_UMA_VIDA_DE_CADA_VEZ/docs/CLAUDE_kit_original.md",
+    "destino": "extraidos/motores/uma-vida-de-cada-vez/docs/CLAUDE_kit_original.md",
     "sha256": "858acf970a50fd5be960f19f4a83c90be9e67a8bb33112f819738b2689df59cb",
     "bytes": 4808
   },
   {
     "arquivo": "motores/uma-vida-de-cada-vez/motor-uma-vida-de-cada-vez.zip::MOTOR_UMA_VIDA_DE_CADA_VEZ/docs/PROMPT_kit_original.txt",
     "status": "extraido",
-    "destino": "extraidos/motor-uma-vida-de-cada-vez/MOTOR_UMA_VIDA_DE_CADA_VEZ/docs/PROMPT_kit_original.txt",
+    "destino": "extraidos/motores/uma-vida-de-cada-vez/docs/PROMPT_kit_original.txt",
     "sha256": "1ce8a9c753025b0a05eac8c77f4b4436308b0c771095d8e31f6d5740bd5de614",
     "bytes": 1167
   },
   {
     "arquivo": "motores/uma-vida-de-cada-vez/motor-uma-vida-de-cada-vez.zip::MOTOR_UMA_VIDA_DE_CADA_VEZ/docs/LEIA_PRIMEIRO_kit_original.md",
     "status": "extraido",
-    "destino": "extraidos/motor-uma-vida-de-cada-vez/MOTOR_UMA_VIDA_DE_CADA_VEZ/docs/LEIA_PRIMEIRO_kit_original.md",
+    "destino": "extraidos/motores/uma-vida-de-cada-vez/docs/LEIA_PRIMEIRO_kit_original.md",
     "sha256": "34e0f3f2ab157321293d29bd9d5eb479e80781761618131248798826970462a0",
     "bytes": 1720
   },
   {
     "arquivo": "series/motor-aventura/pacote-base.zip::motor2d/audio.js",
     "status": "extraido",
-    "destino": "extraidos/pacote-base/motor2d/audio.js",
+    "destino": "extraidos/series/motor-aventura/motor2d/audio.js",
     "sha256": "cb3479160879eaca843eaeb73e326cffef3f28bad1d51f79a7f93b2acc029e72",
     "bytes": 16091
   },
   {
     "arquivo": "series/motor-aventura/pacote-base.zip::motor2d/index.html",
     "status": "extraido",
-    "destino": "extraidos/pacote-base/motor2d/index.html",
+    "destino": "extraidos/series/motor-aventura/motor2d/index.html",
     "sha256": "464222b67ad8e76b6b99f0ff317f8b3667e5814dc29507d8a971697c99b71d32",
     "bytes": 59251
   },
   {
     "arquivo": "series/motor-aventura/pacote-base.zip::README.md",
     "status": "extraido",
-    "destino": "extraidos/pacote-base/README.md",
+    "destino": "extraidos/series/motor-aventura/README.md",
     "sha256": "5d1e1de6a0312d270c39f5de9bc13264341fb24ed6d4eb5a97c249c044bb6f35",
     "bytes": 634
   },
   {
     "arquivo": "series/motor-aventura/pacote-base.zip::docs/motor.md",
     "status": "extraido",
-    "destino": "extraidos/pacote-base/docs/motor.md",
+    "destino": "extraidos/series/motor-aventura/docs/motor.md",
     "sha256": "bd174c69fbea9d31b486cd9f02f1f8d499f71272ccd34911975224a81dccb17e",
     "bytes": 524
   },
   {
     "arquivo": "series/motor-aventura/pacote-base.zip::docs/sons.md",
     "status": "extraido",
-    "destino": "extraidos/pacote-base/docs/sons.md",
+    "destino": "extraidos/series/motor-aventura/docs/sons.md",
     "sha256": "744e0efccd52dc8889cbf6e109b5ea41ec433334f85b0de5b84fce1e4219205d",
     "bytes": 721
   },
   {
     "arquivo": "series/plantao-da-madrugada/episodios/ep02/fontes.zip::episodios/ep02/ep02.js",
     "status": "extraido",
-    "destino": "extraidos/fontes/episodios/ep02/ep02.js",
+    "destino": "extraidos/series/plantao-da-madrugada/episodios/ep02/fontes/ep02.js",
     "sha256": "fa99441d3fde3d3234fb8f718ffcd30fd7ecc8debdd60b3c6221bee5b9859d9e",
     "bytes": 16774
   },
   {
     "arquivo": "series/plantao-da-madrugada/episodios/ep02/fontes.zip::episodios/ep02/dados.json",
     "status": "extraido",
-    "destino": "extraidos/fontes/episodios/ep02/dados.json",
+    "destino": "extraidos/series/plantao-da-madrugada/episodios/ep02/fontes/dados.json",
     "sha256": "007571b667e22534cc209df47242c526d043e1d51f0366880e8516620d05e17c",
     "bytes": 2267
   },
   {
     "arquivo": "series/plantao-da-madrugada/episodios/ep02/fontes.zip::episodios/ep02/sons.py",
     "status": "extraido",
-    "destino": "extraidos/fontes/episodios/ep02/sons.py",
+    "destino": "extraidos/series/plantao-da-madrugada/episodios/ep02/fontes/sons.py",
     "sha256": "a7cad4ca3b99c0914d8db87c7b63f432646684429b9f764a9df82fbec4b66250",
     "bytes": 1671
   },
   {
     "arquivo": "series/plantao-da-madrugada/episodios/ep02/fontes.zip::episodios/ep02/tempos.json",
     "status": "extraido",
-    "destino": "extraidos/fontes/episodios/ep02/tempos.json",
+    "destino": "extraidos/series/plantao-da-madrugada/episodios/ep02/fontes/tempos.json",
     "sha256": "36954e660f526278c97692f9c98ee6231df8e143d05e2a1d46cef4f4b2aa5aba",
     "bytes": 10710
   },
   {
     "arquivo": "series/plantao-da-madrugada/episodios/ep02/fontes.zip::episodios/ep02/__pycache__/sons.cpython-312.pyc",
-    "status": "extraido",
-    "destino": "extraidos/fontes/episodios/ep02/__pycache__/sons.cpython-312.pyc",
-    "sha256": "3a3d6ad99235d648f9417d7b233a6851d4a131d9f42bce7682ac3039556c29ad",
-    "bytes": 4151
+    "status": "arquivo_auxiliar_ignorado"
   },
   {
     "arquivo": "series/plantao-da-madrugada/episodios/ep04/pacote-pronto.zip::pacote_plantao/episodios/ep03/audio/vozep33d.mp3",
     "status": "extraido",
-    "destino": "extraidos/pacote-pronto/pacote_plantao/episodios/ep03/audio/vozep33d.mp3",
+    "destino": "extraidos/series/plantao-da-madrugada/pacote-pronto/episodios/ep03/audio/vozep33d.mp3",
     "sha256": "c753f0db79946c457bb9bc9e681a95cbb6e0af2a151b3ca23f2aa8f3e1d60a7e",
     "bytes": 1338349
   },
   {
     "arquivo": "series/plantao-da-madrugada/episodios/ep04/pacote-pronto.zip::pacote_plantao/episodios/ep03/roteiro_ep03.md",
     "status": "extraido",
-    "destino": "extraidos/pacote-pronto/pacote_plantao/episodios/ep03/roteiro_ep03.md",
+    "destino": "extraidos/series/plantao-da-madrugada/pacote-pronto/episodios/ep03/roteiro_ep03.md",
     "sha256": "2f3146fbcd960010ec202850f0f4af7bdc69f5495798542a530e252ad7a4a347",
     "bytes": 1781
   },
   {
     "arquivo": "series/plantao-da-madrugada/episodios/ep04/pacote-pronto.zip::pacote_plantao/episodios/ep03/falas_ep03.txt",
     "status": "extraido",
-    "destino": "extraidos/pacote-pronto/pacote_plantao/episodios/ep03/falas_ep03.txt",
+    "destino": "extraidos/series/plantao-da-madrugada/pacote-pronto/episodios/ep03/falas_ep03.txt",
     "sha256": "092d3a4b24354a70b5c45dfe69ce1ea92f7c03309bff59f2abc7699e1b15b429",
     "bytes": 1287
   },
   {
     "arquivo": "series/plantao-da-madrugada/episodios/ep04/pacote-pronto.zip::pacote_plantao/episodios/ep04/audio/vozep43d.mp3",
     "status": "extraido",
-    "destino": "extraidos/pacote-pronto/pacote_plantao/episodios/ep04/audio/vozep43d.mp3",
+    "destino": "extraidos/series/plantao-da-madrugada/pacote-pronto/episodios/ep04/audio/vozep43d.mp3",
     "sha256": "155c0dcbb2f62c9730d7ed8a93134ed103c56bbaa76ee682a509f3c66fc43eb9",
     "bytes": 1476693
   },
   {
     "arquivo": "series/plantao-da-madrugada/episodios/ep04/pacote-pronto.zip::pacote_plantao/episodios/ep04/falas_ep04.txt",
     "status": "extraido",
-    "destino": "extraidos/pacote-pronto/pacote_plantao/episodios/ep04/falas_ep04.txt",
+    "destino": "extraidos/series/plantao-da-madrugada/pacote-pronto/episodios/ep04/falas_ep04.txt",
     "sha256": "2e4bb17017f027be1215bfc811b5e4ba1c31166796da7f8380d6050092caabd4",
     "bytes": 1515
   },
   {
     "arquivo": "series/plantao-da-madrugada/episodios/ep04/pacote-pronto.zip::pacote_plantao/episodios/ep04/roteiro_ep04.md",
     "status": "extraido",
-    "destino": "extraidos/pacote-pronto/pacote_plantao/episodios/ep04/roteiro_ep04.md",
+    "destino": "extraidos/series/plantao-da-madrugada/pacote-pronto/episodios/ep04/roteiro_ep04.md",
     "sha256": "94af4a6934bf19911df488ff608b823d16380fa560c78f549fe9f3f057bd2770",
     "bytes": 3517
   },
   {
     "arquivo": "series/plantao-da-madrugada/episodios/ep04/pacote-pronto.zip::pacote_plantao/episodios/ep02/audio/vozep23d.mp3",
     "status": "extraido",
-    "destino": "extraidos/pacote-pronto/pacote_plantao/episodios/ep02/audio/vozep23d.mp3",
+    "destino": "extraidos/series/plantao-da-madrugada/pacote-pronto/episodios/ep02/audio/vozep23d.mp3",
     "sha256": "d2fd69db46051f8216f828241ac9199fbfa95f4a1d2f64b2e29aa369f7d9fc8f",
     "bytes": 1464523
   },
   {
     "arquivo": "series/plantao-da-madrugada/episodios/ep04/pacote-pronto.zip::pacote_plantao/episodios/ep02/falas_ep02.txt",
     "status": "extraido",
-    "destino": "extraidos/pacote-pronto/pacote_plantao/episodios/ep02/falas_ep02.txt",
+    "destino": "extraidos/series/plantao-da-madrugada/pacote-pronto/episodios/ep02/falas_ep02.txt",
     "sha256": "1f0ae28d2732b3a1219bfb04bf9d96adc1259f4c3f3b56dfed7072676f35c504",
     "bytes": 1525
   },
   {
     "arquivo": "series/plantao-da-madrugada/episodios/ep04/pacote-pronto.zip::pacote_plantao/episodios/ep02/roteiro_ep02.md",
     "status": "extraido",
-    "destino": "extraidos/pacote-pronto/pacote_plantao/episodios/ep02/roteiro_ep02.md",
+    "destino": "extraidos/series/plantao-da-madrugada/pacote-pronto/episodios/ep02/roteiro_ep02.md",
     "sha256": "1c06dd3354da751c83024f94a3944cea30386fd1a1c2a88b599b51f74e4c0038",
     "bytes": 2616
   },
   {
     "arquivo": "series/plantao-da-madrugada/episodios/ep04/pacote-pronto.zip::pacote_plantao/episodios/ep01/audio/vozep13d.mp3",
     "status": "extraido",
-    "destino": "extraidos/pacote-pronto/pacote_plantao/episodios/ep01/audio/vozep13d.mp3",
+    "destino": "extraidos/series/plantao-da-madrugada/pacote-pronto/episodios/ep01/audio/vozep13d.mp3",
     "sha256": "b6af170de9a425d3e7ee8aa122c531f8b2d804eb70d4a2b85b6015238468db4a",
     "bytes": 934551
   },
   {
     "arquivo": "series/plantao-da-madrugada/episodios/ep04/pacote-pronto.zip::pacote_plantao/episodios/ep01/falas_ep01.txt",
     "status": "extraido",
-    "destino": "extraidos/pacote-pronto/pacote_plantao/episodios/ep01/falas_ep01.txt",
+    "destino": "extraidos/series/plantao-da-madrugada/pacote-pronto/episodios/ep01/falas_ep01.txt",
     "sha256": "93b3cd474dada1f297dff478e577af9cfe33b8dc1aff70eb40afd0c453fb9e63",
     "bytes": 1025
   },
   {
     "arquivo": "series/plantao-da-madrugada/episodios/ep04/pacote-pronto.zip::pacote_plantao/episodios/ep01/roteiro_ep01.md",
     "status": "extraido",
-    "destino": "extraidos/pacote-pronto/pacote_plantao/episodios/ep01/roteiro_ep01.md",
+    "destino": "extraidos/series/plantao-da-madrugada/pacote-pronto/episodios/ep01/roteiro_ep01.md",
     "sha256": "ac5b39df316d28758c2c782594e38e69420bd8230bb0562acc9644a87f4f59f2",
     "bytes": 2403
   },
   {
     "arquivo": "series/plantao-da-madrugada/episodios/ep04/pacote-pronto.zip::pacote_plantao/PROMPT_ABERTURA.md",
     "status": "extraido",
-    "destino": "extraidos/pacote-pronto/pacote_plantao/PROMPT_ABERTURA.md",
+    "destino": "extraidos/series/plantao-da-madrugada/pacote-pronto/PROMPT_ABERTURA.md",
     "sha256": "7f9d683150d6326444ec2ca16e2ca7ae68e2ec488b7c79bde4a08e14e030f8b4",
     "bytes": 870
   },
   {
     "arquivo": "series/plantao-da-madrugada/episodios/ep04/pacote-pronto.zip::pacote_plantao/capas/capa_plantao_ep4.png",
     "status": "extraido",
-    "destino": "extraidos/pacote-pronto/pacote_plantao/capas/capa_plantao_ep4.png",
+    "destino": "extraidos/series/plantao-da-madrugada/pacote-pronto/capas/capa_plantao_ep4.png",
     "sha256": "1e6134dba53153607d624f3baf2102d1c278c255676366703dfb41841ec8194a",
     "bytes": 346495
   },
   {
     "arquivo": "series/plantao-da-madrugada/episodios/ep04/pacote-pronto.zip::pacote_plantao/capas/capa_plantao_ep5.png",
     "status": "extraido",
-    "destino": "extraidos/pacote-pronto/pacote_plantao/capas/capa_plantao_ep5.png",
+    "destino": "extraidos/series/plantao-da-madrugada/pacote-pronto/capas/capa_plantao_ep5.png",
     "sha256": "5ac2798af513404bcc0b2f9e5b5dc80a9f6615bdc402cfd899a00d58b8560375",
     "bytes": 2495030
   },
   {
     "arquivo": "series/plantao-da-madrugada/episodios/ep04/pacote-pronto.zip::pacote_plantao/capas/capa_plantao_ep2.png",
     "status": "extraido",
-    "destino": "extraidos/pacote-pronto/pacote_plantao/capas/capa_plantao_ep2.png",
+    "destino": "extraidos/series/plantao-da-madrugada/pacote-pronto/capas/capa_plantao_ep2.png",
     "sha256": "3f339eabdafb0ecdfc2f1706bf948de2ffe353d95e35a58789da2baec1cb4de1",
     "bytes": 2258870
   },
   {
     "arquivo": "series/plantao-da-madrugada/episodios/ep04/pacote-pronto.zip::pacote_plantao/capas/capa_plantao_ep1.png",
     "status": "extraido",
-    "destino": "extraidos/pacote-pronto/pacote_plantao/capas/capa_plantao_ep1.png",
+    "destino": "extraidos/series/plantao-da-madrugada/pacote-pronto/capas/capa_plantao_ep1.png",
     "sha256": "0c9ff0d66a60853a9e9efa5e101bcf7ff21c4d8eb9498d4735e5ba5949ff4117",
     "bytes": 2362541
   },
   {
     "arquivo": "series/plantao-da-madrugada/episodios/ep04/pacote-pronto.zip::pacote_plantao/capas/capa_plantao_ep3.png",
     "status": "extraido",
-    "destino": "extraidos/pacote-pronto/pacote_plantao/capas/capa_plantao_ep3.png",
+    "destino": "extraidos/series/plantao-da-madrugada/pacote-pronto/capas/capa_plantao_ep3.png",
     "sha256": "ed3bb2e4133b076126c43b6aa5c8b01f26b87659e7c9daf2287a80830db1e338",
     "bytes": 277771
   },
   {
     "arquivo": "series/plantao-da-madrugada/episodios/ep04/pacote-pronto.zip::pacote_plantao/capas/referencia_poses_plantao.png",
     "status": "extraido",
-    "destino": "extraidos/pacote-pronto/pacote_plantao/capas/referencia_poses_plantao.png",
+    "destino": "extraidos/series/plantao-da-madrugada/pacote-pronto/capas/referencia_poses_plantao.png",
     "sha256": "614ee1ef62d6d1cc3bb28b0447fadf01136cc37cc04e3ee29a66579207f02558",
     "bytes": 3444335
   },
   {
     "arquivo": "series/plantao-da-madrugada/episodios/ep04/pacote-pronto.zip::pacote_plantao/capas/capa_plantao_ep6.png",
     "status": "extraido",
-    "destino": "extraidos/pacote-pronto/pacote_plantao/capas/capa_plantao_ep6.png",
+    "destino": "extraidos/series/plantao-da-madrugada/pacote-pronto/capas/capa_plantao_ep6.png",
     "sha256": "f93c938c0bc766a022680887f26073b5573c7f857306b66fa10b94dde832ac35",
     "bytes": 2529708
   },
   {
     "arquivo": "series/plantao-da-madrugada/episodios/ep04/pacote-pronto.zip::pacote_plantao/motor/motor-ep4_base.html",
     "status": "extraido",
-    "destino": "extraidos/pacote-pronto/pacote_plantao/motor/motor-ep4_base.html",
+    "destino": "extraidos/series/plantao-da-madrugada/pacote-pronto/motor/motor-ep4_base.html",
     "sha256": "c977240c7b7ce040ea32d4a7476f04cf00f57d30e1a510b18c1e52b72e7ba8b1",
     "bytes": 2083636
   },
   {
     "arquivo": "series/plantao-da-madrugada/episodios/ep04/pacote-pronto.zip::pacote_plantao/motor/alinhamento_ep4.json",
     "status": "extraido",
-    "destino": "extraidos/pacote-pronto/pacote_plantao/motor/alinhamento_ep4.json",
+    "destino": "extraidos/series/plantao-da-madrugada/pacote-pronto/motor/alinhamento_ep4.json",
     "sha256": "9389a5a940970699706f53b5895457caeafe80cd9f2d84b04e72b4cd186248e8",
     "bytes": 1414
   },
   {
     "arquivo": "series/plantao-da-madrugada/episodios/ep04/pacote-pronto.zip::pacote_plantao/motor/LEIA-ME_original.md",
     "status": "extraido",
-    "destino": "extraidos/pacote-pronto/pacote_plantao/motor/LEIA-ME_original.md",
+    "destino": "extraidos/series/plantao-da-madrugada/pacote-pronto/motor/LEIA-ME_original.md",
     "sha256": "653e96a5f79ed42fe54af2b61a1650ea1e2ef061a95800420b5ea1537ed48972",
     "bytes": 6357
   },
   {
     "arquivo": "series/plantao-da-madrugada/episodios/ep04/pacote-pronto.zip::pacote_plantao/motor/build_ep4.py",
     "status": "extraido",
-    "destino": "extraidos/pacote-pronto/pacote_plantao/motor/build_ep4.py",
+    "destino": "extraidos/series/plantao-da-madrugada/pacote-pronto/motor/build_ep4.py",
     "sha256": "3bb6cc4876b36e72caceb3a2c5aca0ecf37e69d9fd14aad5771b07f384d2cd1e",
     "bytes": 15659
   },
   {
     "arquivo": "series/plantao-da-madrugada/episodios/ep04/pacote-pronto.zip::pacote_plantao/motor/cenas_ep2.js",
     "status": "extraido",
-    "destino": "extraidos/pacote-pronto/pacote_plantao/motor/cenas_ep2.js",
+    "destino": "extraidos/series/plantao-da-madrugada/pacote-pronto/motor/cenas_ep2.js",
     "sha256": "66120a79fe25d50cf36b35c0e088a835f8af454929e38d2aea1c34ff81543e16",
     "bytes": 6725
   },
   {
     "arquivo": "series/plantao-da-madrugada/episodios/ep04/pacote-pronto.zip::pacote_plantao/motor/instalar_render.py",
     "status": "extraido",
-    "destino": "extraidos/pacote-pronto/pacote_plantao/motor/instalar_render.py",
+    "destino": "extraidos/series/plantao-da-madrugada/pacote-pronto/motor/instalar_render.py",
     "sha256": "7c8de54b21c8b80d5441089c7bc556d0d39fe7e66e707b70931107afe631c7ca",
     "bytes": 16149
   },
   {
     "arquivo": "series/plantao-da-madrugada/episodios/ep04/pacote-pronto.zip::pacote_plantao/motor/motor-ep4.html",
     "status": "extraido",
-    "destino": "extraidos/pacote-pronto/pacote_plantao/motor/motor-ep4.html",
+    "destino": "extraidos/series/plantao-da-madrugada/pacote-pronto/motor/motor-ep4.html",
     "sha256": "db28ba6e1dea1aba6a449fb1440309d840c8c7c7f57970acd5fd87afb4206817",
     "bytes": 2093827
   },
   {
     "arquivo": "series/plantao-da-madrugada/episodios/ep04/pacote-pronto.zip::pacote_plantao/motor/motor-ep2.html",
     "status": "extraido",
-    "destino": "extraidos/pacote-pronto/pacote_plantao/motor/motor-ep2.html",
+    "destino": "extraidos/series/plantao-da-madrugada/pacote-pronto/motor/motor-ep2.html",
     "sha256": "37e8a70910da1110b1d0fd27d8a921f006f27c2caf2e34b8b4df87d48e1ec68f",
     "bytes": 2033996
   },
   {
     "arquivo": "series/plantao-da-madrugada/episodios/ep04/pacote-pronto.zip::pacote_plantao/motor/build_ep3.py",
     "status": "extraido",
-    "destino": "extraidos/pacote-pronto/pacote_plantao/motor/build_ep3.py",
+    "destino": "extraidos/series/plantao-da-madrugada/pacote-pronto/motor/build_ep3.py",
     "sha256": "0c4f880c8af7e9941d3d405acf58f979356730dafce91bdf171610bce1490f04",
     "bytes": 12158
   },
   {
     "arquivo": "series/plantao-da-madrugada/episodios/ep04/pacote-pronto.zip::pacote_plantao/motor/smoke_ep4.js",
     "status": "extraido",
-    "destino": "extraidos/pacote-pronto/pacote_plantao/motor/smoke_ep4.js",
+    "destino": "extraidos/series/plantao-da-madrugada/pacote-pronto/motor/smoke_ep4.js",
     "sha256": "89ac5600327c1998a1e1abb1d0b0cddb06ecaeb33c713281ffe3438287318353",
     "bytes": 5370
   },
   {
     "arquivo": "series/plantao-da-madrugada/episodios/ep04/pacote-pronto.zip::pacote_plantao/motor/build_ep2.py",
     "status": "extraido",
-    "destino": "extraidos/pacote-pronto/pacote_plantao/motor/build_ep2.py",
+    "destino": "extraidos/series/plantao-da-madrugada/pacote-pronto/motor/build_ep2.py",
     "sha256": "dbb191ab8cde24d8829b9d6eb9f4458a5b94906e8cc44696f24ca5c636e1e7ab",
     "bytes": 8364
   },
   {
     "arquivo": "series/plantao-da-madrugada/episodios/ep04/pacote-pronto.zip::pacote_plantao/motor/ep4_data.json",
     "status": "extraido",
-    "destino": "extraidos/pacote-pronto/pacote_plantao/motor/ep4_data.json",
+    "destino": "extraidos/series/plantao-da-madrugada/pacote-pronto/motor/ep4_data.json",
     "sha256": "5a4f6a0fc0c22af3a3716903ad60901e31a3c4be83a375cb6d2765b1105f1dd1",
     "bytes": 7011
   },
   {
     "arquivo": "series/plantao-da-madrugada/episodios/ep04/pacote-pronto.zip::pacote_plantao/motor/cenas_ep3.js",
     "status": "extraido",
-    "destino": "extraidos/pacote-pronto/pacote_plantao/motor/cenas_ep3.js",
+    "destino": "extraidos/series/plantao-da-madrugada/pacote-pronto/motor/cenas_ep3.js",
     "sha256": "f06b28cffc9e930d3a86bbcc7aaf7b9e3dd43ecb727ceb79d1ea6ba77701cbfa",
     "bytes": 11078
   },
   {
     "arquivo": "series/plantao-da-madrugada/episodios/ep04/pacote-pronto.zip::pacote_plantao/motor/cenas_ep4.js",
     "status": "extraido",
-    "destino": "extraidos/pacote-pronto/pacote_plantao/motor/cenas_ep4.js",
+    "destino": "extraidos/series/plantao-da-madrugada/pacote-pronto/motor/cenas_ep4.js",
     "sha256": "9656fa59e1520a57d241f36d8e4fe64c342ab9f5dafe102a97f1c5d6c092d13e",
     "bytes": 7241
   },
   {
     "arquivo": "series/plantao-da-madrugada/episodios/ep04/pacote-pronto.zip::pacote_plantao/motor/teste_voz.py",
     "status": "extraido",
-    "destino": "extraidos/pacote-pronto/pacote_plantao/motor/teste_voz.py",
+    "destino": "extraidos/series/plantao-da-madrugada/pacote-pronto/motor/teste_voz.py",
     "sha256": "4043ae1526dc86a17745fe002e2d77fbd3c481b1d1f260ab12bb2d6ae3002186",
     "bytes": 1530
   },
   {
     "arquivo": "series/plantao-da-madrugada/episodios/ep04/pacote-pronto.zip::pacote_plantao/motor/teste_render.py",
     "status": "extraido",
-    "destino": "extraidos/pacote-pronto/pacote_plantao/motor/teste_render.py",
+    "destino": "extraidos/series/plantao-da-madrugada/pacote-pronto/motor/teste_render.py",
     "sha256": "445a5530f686f0584cedb3c7043e24c584d01bcff7457abaa7375484d892d1e1",
     "bytes": 3647
   },
   {
     "arquivo": "series/plantao-da-madrugada/episodios/ep04/pacote-pronto.zip::pacote_plantao/motor/capa_ep4.py",
     "status": "extraido",
-    "destino": "extraidos/pacote-pronto/pacote_plantao/motor/capa_ep4.py",
+    "destino": "extraidos/series/plantao-da-madrugada/pacote-pronto/motor/capa_ep4.py",
     "sha256": "1ed218c7f46b5402a93c2c12b207e9fec57ed4a93ccd9487b94e007e734315eb",
     "bytes": 5264
   },
   {
     "arquivo": "series/plantao-da-madrugada/episodios/ep04/pacote-pronto.zip::pacote_plantao/motor/smoke.js",
     "status": "extraido",
-    "destino": "extraidos/pacote-pronto/pacote_plantao/motor/smoke.js",
+    "destino": "extraidos/series/plantao-da-madrugada/pacote-pronto/motor/smoke.js",
     "sha256": "0260814257460cb019839a131c11b08de188adee4953bff84260248f603ce28d",
     "bytes": 5444
   },
   {
     "arquivo": "series/plantao-da-madrugada/episodios/ep04/pacote-pronto.zip::pacote_plantao/motor/three_mock.js",
     "status": "extraido",
-    "destino": "extraidos/pacote-pronto/pacote_plantao/motor/three_mock.js",
+    "destino": "extraidos/series/plantao-da-madrugada/pacote-pronto/motor/three_mock.js",
     "sha256": "af8b6660d2571f8adb5281b196a827d40cdecdf486d6086fdb4f440a9b9ad5f8",
     "bytes": 1924
   },
   {
     "arquivo": "series/plantao-da-madrugada/episodios/ep04/pacote-pronto.zip::pacote_plantao/motor/motor-ep3.html",
     "status": "extraido",
-    "destino": "extraidos/pacote-pronto/pacote_plantao/motor/motor-ep3.html",
+    "destino": "extraidos/series/plantao-da-madrugada/pacote-pronto/motor/motor-ep3.html",
     "sha256": "befd9c0ded1ea6a079ab36704494ba088aa74b7bf74f83307517e7f8e9bad23e",
     "bytes": 1885728
   },
   {
     "arquivo": "series/plantao-da-madrugada/episodios/ep04/pacote-pronto.zip::pacote_plantao/motor/motor-ep1.html",
     "status": "extraido",
-    "destino": "extraidos/pacote-pronto/pacote_plantao/motor/motor-ep1.html",
+    "destino": "extraidos/series/plantao-da-madrugada/pacote-pronto/motor/motor-ep1.html",
     "sha256": "bae2e26ba904e40e5caff428d90fdf964e1376a07d0ba08fb6b00b8bcd11f078",
     "bytes": 1305358
   },
   {
     "arquivo": "series/plantao-da-madrugada/episodios/ep04/pacote-pronto.zip::pacote_plantao/docs/base_historia_principal/ep1_roteiro_original.txt",
     "status": "extraido",
-    "destino": "extraidos/pacote-pronto/pacote_plantao/docs/base_historia_principal/ep1_roteiro_original.txt",
+    "destino": "extraidos/series/plantao-da-madrugada/pacote-pronto/docs/base_historia_principal/ep1_roteiro_original.txt",
     "sha256": "5e21e18337ac86004fe0f638c7f407b21d849a5fc820b4fcc9905bc12fac57ba",
     "bytes": 4542
   },
   {
     "arquivo": "series/plantao-da-madrugada/episodios/ep04/pacote-pronto.zip::pacote_plantao/docs/base_historia_principal/ep3_roteiro_original.txt",
     "status": "extraido",
-    "destino": "extraidos/pacote-pronto/pacote_plantao/docs/base_historia_principal/ep3_roteiro_original.txt",
+    "destino": "extraidos/series/plantao-da-madrugada/pacote-pronto/docs/base_historia_principal/ep3_roteiro_original.txt",
     "sha256": "1089c7e982f5cc46fcaae8c3985e65b4d6c549ff349e6817edfb883c3bb08487",
     "bytes": 4919
   },
   {
     "arquivo": "series/plantao-da-madrugada/episodios/ep04/pacote-pronto.zip::pacote_plantao/docs/base_historia_principal/ep6_falas_legendas.txt",
     "status": "extraido",
-    "destino": "extraidos/pacote-pronto/pacote_plantao/docs/base_historia_principal/ep6_falas_legendas.txt",
+    "destino": "extraidos/series/plantao-da-madrugada/pacote-pronto/docs/base_historia_principal/ep6_falas_legendas.txt",
     "sha256": "34b34a410758546c5f0030d98f43648864c734d9bfde93d24301523f5774b445",
     "bytes": 518
   },
   {
     "arquivo": "series/plantao-da-madrugada/episodios/ep04/pacote-pronto.zip::pacote_plantao/docs/base_historia_principal/ep5_falas_legendas.txt",
     "status": "extraido",
-    "destino": "extraidos/pacote-pronto/pacote_plantao/docs/base_historia_principal/ep5_falas_legendas.txt",
+    "destino": "extraidos/series/plantao-da-madrugada/pacote-pronto/docs/base_historia_principal/ep5_falas_legendas.txt",
     "sha256": "9f15525fbe4b2bb26ffdd6a9267f322eb083f917ce002945507b410d2d067583",
     "bytes": 849
   },
   {
     "arquivo": "series/plantao-da-madrugada/episodios/ep04/pacote-pronto.zip::pacote_plantao/docs/base_historia_principal/ep2_roteiro_original.txt",
     "status": "extraido",
-    "destino": "extraidos/pacote-pronto/pacote_plantao/docs/base_historia_principal/ep2_roteiro_original.txt",
+    "destino": "extraidos/series/plantao-da-madrugada/pacote-pronto/docs/base_historia_principal/ep2_roteiro_original.txt",
     "sha256": "01a0eb9e3e7e9627f609b2d834a92b115f2025f13a9070826e09b66260c9b44f",
     "bytes": 4243
   },
   {
     "arquivo": "series/plantao-da-madrugada/episodios/ep04/pacote-pronto.zip::pacote_plantao/docs/base_historia_principal/ep4_falas_legendas.txt",
     "status": "extraido",
-    "destino": "extraidos/pacote-pronto/pacote_plantao/docs/base_historia_principal/ep4_falas_legendas.txt",
+    "destino": "extraidos/series/plantao-da-madrugada/pacote-pronto/docs/base_historia_principal/ep4_falas_legendas.txt",
     "sha256": "b8692d22543bdc666a474266b70164389dade41634424ece6c4d57ebc5bca39c",
     "bytes": 574
   },
   {
     "arquivo": "series/plantao-da-madrugada/episodios/ep04/pacote-pronto.zip::pacote_plantao/docs/ideias_tecnicas.txt",
     "status": "extraido",
-    "destino": "extraidos/pacote-pronto/pacote_plantao/docs/ideias_tecnicas.txt",
+    "destino": "extraidos/series/plantao-da-madrugada/pacote-pronto/docs/ideias_tecnicas.txt",
     "sha256": "50ac3bbbc6b57640ee34d4aed79389b947bc08c77fbfb1be674953212b471ed9",
     "bytes": 2043
   },
   {
     "arquivo": "series/plantao-da-madrugada/episodios/ep04/pacote-pronto.zip::pacote_plantao/docs/regras_producao.md",
     "status": "extraido",
-    "destino": "extraidos/pacote-pronto/pacote_plantao/docs/regras_producao.md",
+    "destino": "extraidos/series/plantao-da-madrugada/pacote-pronto/docs/regras_producao.md",
     "sha256": "bb98214ef14fcbac72044d7b66fb7499ade6ac5ec31b20208f7be13806b1a35b",
     "bytes": 2228
   },
   {
     "arquivo": "series/plantao-da-madrugada/episodios/ep04/pacote-pronto.zip::pacote_plantao/docs/biblia_serie.md",
     "status": "extraido",
-    "destino": "extraidos/pacote-pronto/pacote_plantao/docs/biblia_serie.md",
+    "destino": "extraidos/series/plantao-da-madrugada/pacote-pronto/docs/biblia_serie.md",
     "sha256": "02ea82a08c1f36f36c904dd3d98724434d8faac05b6a17fa3437848b4ae67ead",
     "bytes": 2805
   },
   {
     "arquivo": "series/plantao-da-madrugada/episodios/ep04/pacote-pronto.zip::pacote_plantao/docs/resumo_geral.txt",
     "status": "extraido",
-    "destino": "extraidos/pacote-pronto/pacote_plantao/docs/resumo_geral.txt",
+    "destino": "extraidos/series/plantao-da-madrugada/pacote-pronto/docs/resumo_geral.txt",
     "sha256": "351811e84b871c589dbcccea9ad5b5b7454db512499232445e49483596bbd09c",
     "bytes": 8753
   }
