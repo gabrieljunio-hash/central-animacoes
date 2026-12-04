@@ -1,4 +1,4 @@
-# Cenário do Corredor — aguardando aprovação
+# Cenário do Corredor — APROVADO
 
 - `corredor.js`: `criarCorredor(THREE)`; `corredor.html`: prévia.
-- A parede do fundo é provisória: o elevador é o próximo ambiente.
+- Pendente: ligar no motor (r128 → r160).
