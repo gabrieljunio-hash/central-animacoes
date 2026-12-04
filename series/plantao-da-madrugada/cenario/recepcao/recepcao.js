@@ -9,7 +9,7 @@ import { criarCaixaPapelao } from '../../assets/caixa-papelao.js';
 import { criarBoombox } from '../../assets/boombox.js';
 import { criarLanterna } from '../../assets/lanterna.js';
 
-export function criarRecepcao(THREE) {
+export function criarRecepcao(THREE, opcoes = {}) {
   const E = criarEstilo(THREE, 21), { R, entre, canvas, nuvens, manchas, riscos, grao, mat, liso, caixa, cil, plano, grupo } = E;
   const g = new THREE.Group(), n = {}; g.name = 'recepcao';
   const H = 3.2;
@@ -143,6 +143,7 @@ export function criarRecepcao(THREE) {
 
   // pichações
   const picho = (txt, x, y, z, ry, w, h, sz) => {
+    if (opcoes.pichacoes === false) return;
     const t = canvas(1024, 512, c => {
       c.translate(512, 220); c.rotate(entre(-.06, .06)); c.fillStyle = c.strokeStyle = '#8a1218'; c.lineCap = 'round';
       if (!txt) { c.lineWidth = 26; for (let i = 0; i < 6; i++) { c.beginPath(); c.moveTo(-390, -140 + i * 52); for (let k = 1; k <= 6; k++) c.lineTo(-390 + k * 128, -140 + i * 52 + (k % 2 ? -46 : 46)); c.stroke(); } return; }
@@ -154,7 +155,7 @@ export function criarRecepcao(THREE) {
   };
   picho('SAIA\nAGORA', -3.975, 1.7, -5.4, Math.PI / 2, 2, 1.1, 210);
   picho('NÃO DURMA\nAQUI', -2.27, 1.7, -7.975, 0, 1.3, .8, 160);
-  picho('', 3.975, 1.4, -6.1, -Math.PI / 2, 1.5, .75, 0);
+  picho('', opcoes.motor ? 2.9 : 3.975, 1.45, opcoes.motor ? -7.972 : -6.1, opcoes.motor ? 0 : -Math.PI / 2, 1.5, .75, 0);
 
   // ---------- portas, pilares ----------
   const mPorta = mat(E.madeira('#43342a'), { roughness: .65 });

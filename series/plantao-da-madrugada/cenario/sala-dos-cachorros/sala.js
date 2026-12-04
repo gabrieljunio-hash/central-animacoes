@@ -64,7 +64,7 @@ export function criarSalaCachorros(THREE) {
   [-.13, .13].forEach(x => { caixa(arm, .25, .62, .018, mArm, x, .36, .21); caixa(arm, .012, .1, .018, mFer, x - Math.sign(x) * .09, .45, .23); caixa(arm, .22, .56, .008, vidro, x, 1.06, .205); });
   [.82, 1.08, 1.34].forEach(y => { caixa(arm, .5, .015, .36, mArm, 0, y, .02); for (let i = 0; i < 4; i++) cil(arm, .028, .028, entre(.06, .13), liso([0x8a6a3a, 0x3a5a4a, 0xb8b2a0][i % 3], { roughness: .3 }), -.18 + i * .12, y + .06, .12, 10); });
   const banco = grupo(g, -.7, 0, -2.72); cil(banco, .17, .17, .05, mMad, 0, .42, 0); for (let i = 0; i < 3; i++) { const p = grupo(banco, 0, 0, 0, i * 2.094); cil(p, .016, .022, .42, mFer, 0, .21, .1); }
-  const mesa = criarMesaDeMetal(THREE); mesa.scale.set(.46, .95, .55); mesa.position.set(1.9, 0, 1.55); mesa.rotation.y = -Math.PI / 2; g.add(mesa);
+  const mesa = criarMesaDeMetal(THREE); mesa.scale.set(.46, .95, .55); mesa.position.set(1.9, 0, 1.55); mesa.rotation.y = -Math.PI / 2; g.add(mesa); n.mesa = mesa;
   const mFolha = mat(E.papel(), { color: 0xa39c8a });
   n.fold = grupo(g, 1.82, .76, 1.45, .35); caixa(n.fold, .12, .008, .18, mFolha); caixa(n.fold, .12, .003, .004, mMad, 0, .006, 0);
 
