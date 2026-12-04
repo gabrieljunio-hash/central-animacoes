@@ -95,3 +95,14 @@ export function criarMao(THREE, lado, opcoes = {}) {
   }
   return g;
 }
+
+// Regra da série (a partir do ep5): a mão só aparece quando necessário.
+// Chamar a cada quadro; `acao` = true ao pegar/mexer em algo ou levantar a lanterna para explorar.
+// A mão entra e sai deslizando por baixo da tela. Usar num grupo próprio, filho do grupo que o motor posiciona.
+export function mostrarMao(mao, acao, dt) {
+  const u = mao.userData;
+  u.k = (u.k || 0) + ((acao ? 1 : 0) - (u.k || 0)) * (1 - Math.exp(-dt * 10));
+  if (u.base === undefined) u.base = mao.position.y;
+  mao.position.y = u.base - (1 - u.k) * .3;
+  mao.visible = u.k > .03;
+}
