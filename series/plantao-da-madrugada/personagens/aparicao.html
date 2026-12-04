@@ -1,0 +1,18 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aparição</title>
+<style>body{margin:0;background:#05070a;overflow:hidden}nav{position:fixed;bottom:12px;left:12px;display:flex;gap:6px;flex-wrap:wrap}button{padding:8px 10px;background:#222;color:#eee;border:1px solid #555;border-radius:6px}</style><nav></nav>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { criarAparicao } from './aparicao.js';
+const r=new THREE.WebGLRenderer({antialias:true});r.setSize(innerWidth,innerHeight);r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.15;document.body.prepend(r.domElement);
+const sc=new THREE.Scene();sc.background=new THREE.Color(0x2a2d33);
+sc.add(new THREE.HemisphereLight(0xaab8d8,0x241c14,1.2));const k=new THREE.DirectionalLight(0xffe8c8,1.9);k.position.set(1.2,2.4,2);sc.add(k);const c=new THREE.DirectionalLight(0x7f9cff,1.6);c.position.set(-2,2,-1.5);sc.add(c);
+const o=criarAparicao(THREE);sc.add(o.g);const cam=new THREE.PerspectiveCamera(35,innerWidth/innerHeight,.02,20);
+const vistas={Frente:[0,.95,3.1,0,.87],Lado:[3.1,.95,0,0,.87],Costas:[0,.95,-3.1,0,.87],Rosto:[0,1.62,.62,0,1.6],Pés:[.25,.45,.8,0,.08]};
+window.vista=(n,e={})=>{const v=vistas[n];o.n.rosto(e);cam.position.set(v[0],v[1],v[2]);cam.lookAt(0,v[4],v[3]);r.render(sc,cam)};
+const nav=document.querySelector('nav');let atual='Frente',exp={};
+const b=(t,f)=>nav.append(Object.assign(document.createElement('button'),{textContent:t,onclick:()=>{f();vista(atual,exp)}}));
+for(const n in vistas)b(n,()=>atual=n);
+for(const[t,e]of[['Neutro',{}],['Deformado',{deforme:1}],['Sorriso',{deforme:1,sorriso:1,boca:.15}],['Grito',{deforme:1,boca:1}]])b(t,()=>exp=e);
+vista('Frente');
+</script></html>
