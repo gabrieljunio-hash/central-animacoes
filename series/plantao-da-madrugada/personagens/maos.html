@@ -1,0 +1,21 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mãos do Plantão</title>
+<style>body{margin:0;background:#05070a;overflow:hidden}nav{position:fixed;bottom:12px;left:12px;display:flex;gap:8px;flex-wrap:wrap}button{padding:8px 12px;background:#222;color:#eee;border:1px solid #555;border-radius:6px}</style><nav></nav>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { criarMao } from './maos.js';
+import { criarEstilo } from '../estilo/estilo.js';
+const r = new THREE.WebGLRenderer({ antialias: true }); r.setSize(innerWidth, innerHeight); r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.15; document.body.prepend(r.domElement);
+const sc = new THREE.Scene(); sc.background = new THREE.Color(0x0b0e14); sc.environment = criarEstilo(THREE).ambiente(r);
+sc.add(new THREE.HemisphereLight(0x8fa0d0, 0x1a1410, 1.1));
+const l = new THREE.DirectionalLight(0xffe2b0, 1.8); l.position.set(-1, 2, 1); sc.add(l);
+const cam = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, .01, 10);
+let hL, hR; const monta = manga => { hL && sc.remove(hL, hR); hL = criarMao(THREE, -1, { manga }); hR = criarMao(THREE, 1, { manga }); hL.position.x = -.13; hR.position.x = .13; sc.add(hL, hR); };
+monta();
+const vistas = { 'Visão do jogo': [0, .42, .5, 0, -.05, .02], 'De cima': [0, .75, .08, 0, 0, .07], 'Esquerda': [-.3, .1, -.2, -.13, 0, .01], 'Direita': [.3, .14, -.18, .13, 0, 0], 'Por baixo': [0, -.5, -.15, 0, -.03, .03] };
+window.vista = n => { const v = vistas[n]; cam.position.set(v[0], v[1], v[2]); cam.lookAt(v[3], v[4], v[5]); r.render(sc, cam); };
+const nav = document.querySelector('nav');
+for (const n in vistas) nav.append(Object.assign(document.createElement('button'), { textContent: n, onclick: () => vista(n) }));
+for (const [t, m] of [['Casaco', undefined], ['Uniforme', 'unif']]) nav.append(Object.assign(document.createElement('button'), { textContent: t, onclick: () => { monta(m); r.render(sc, cam); } }));
+vista('Visão do jogo');
+</script></html>
