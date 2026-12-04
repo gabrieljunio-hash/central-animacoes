@@ -1,5 +1,5 @@
 // Corredor — estilo da série. Medidas do SET.corr do motor: 3 x 24 x 3 m, z de +12 a -12.
-// n.sl = [porta, lado, z]; n.pf = porta do fundo; n.upd(t) pisca as luzes. O fundo (elevador) é o próximo ambiente.
+// n.sl = [porta, lado, z]; n.pf = porta do fundo; n.upd(t) pisca as luzes. O fundo é o elevador: use opcoes.fundo = false e some ../elevador/.
 import { criarEstilo } from '../../estilo/estilo.js';
 import { criarCamaDeFerro } from '../../assets/cama-de-ferro.js';
 import { criarCadeiraDeRodas } from '../../assets/cadeira-de-rodas.js';
@@ -57,7 +57,8 @@ export function criarCorredor(THREE, opcoes = {}) {
     trecho(z0, 12);
     [1, .94].forEach(y => { let a = -12; [...portas[s]].sort((x, y) => x - y).concat(99).forEach(z => { const b = Math.min(z - .6, 12); if (b > a) cil(g, .022, .022, b - a, mFer, s * 1.44, y, (a + b) / 2, 8).rotation.x = Math.PI / 2; a = z + .6; }); });
   });
-  plano(g, 3, 3, mat(rep(tPar, 1, 1)), 0, 1.5, -12, 0); plano(g, 3, 3, mat(rep(tPar, 1, 1)), 0, 1.5, 12, Math.PI);
+  if (opcoes.fundo !== false) plano(g, 3, 3, mat(rep(tPar, 1, 1)), 0, 1.5, -12, 0);
+  plano(g, 3, 3, mat(rep(tPar, 1, 1)), 0, 1.5, 12, Math.PI);
   n.pf = grupo(g, -1.46, 0, -8.4); caixa(n.pf, .06, 2.1, .95, mMad, 0, 1.05, .475);
 
   // canos no teto, luzes vermelhas
