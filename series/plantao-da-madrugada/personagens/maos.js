@@ -16,6 +16,7 @@ export function criarMao(THREE, lado, opcoes = {}) {
   const corManga = opcoes.manga === 'unif' ? '#4d7390' : '#4a4d50';
   const pano = E.tecido(corManga); pano.repeat.set(2, 5);
   const mManga = new THREE.MeshStandardMaterial({ map: pano, bumpMap: pano, bumpScale: 1.2, roughness: .95, side: THREE.DoubleSide });
+  const panoUnif = E.tecido('#4d7390'), panoCasaco = E.tecido('#4a4d50'); panoUnif.repeat.set(2, 5); panoCasaco.repeat.set(2, 5);
   const mUnha = new THREE.MeshStandardMaterial({ color: 0xc08d7a, roughness: .35 });
 
   // tubo orgânico: curva + raio variável, seção elíptica, pontas arredondadas
@@ -50,9 +51,20 @@ export function criarMao(THREE, lado, opcoes = {}) {
   }
 
   const g = new THREE.Group(), s = lado;
-  if (s < 0 && opcoes.lanterna !== false) {
+  g.userData.manga = unif => { mManga.map = mManga.bumpMap = unif ? panoUnif : panoCasaco; };
+  const segura = opcoes.segura !== undefined ? opcoes.segura : (s < 0 ? 'lanterna' : null);
+  if (segura === 'telefone') {
+    // celular deitado na palma, dedos abraçando as laterais
+    const corpo = new THREE.MeshStandardMaterial({ color: 0x14161b, metalness: .5, roughness: .35 });
+    E.caixa(g, .07, .012, .14, corpo, 0, .01, -.06);
+    E.caixa(g, .06, .001, .122, new THREE.MeshStandardMaterial({ color: 0x0a1020, emissive: 0x1b2a4a, roughness: .15 }), 0, .0166, -.06);
+    [[-.07, .009], [-.05, .0098], [-.029, .01], [-.008, .0092]].forEach(([z, r]) => dedo(g, [[-.036, -.016, z + .014], [-.008, -.022, z], [.03, -.016, z - .004], [.044, .002, z - .006], [.040, .016, z - .008]], r, [1, .3, 0]));
+    tubo(g, [[-.008, -.026, .06], [-.022, -.022, .026], [-.026, -.018, -.012], [-.020, -.018, -.05]], t => .018 + .012 * Math.sin(Math.PI * Math.min(1, t * 1.15)), mPele, { achata: 1 });
+    dedo(g, [[-.032, -.016, .034], [-.050, .000, .004], [-.044, .016, -.028], [-.030, .022, -.052]], .012, [0, 1, 0]);
+    braco([-.012, -.026, .056]);
+  } else if (segura === 'lanterna') {
     // mão esquerda fechada em volta da lanterna (eixo Z)
-    const lan = criarLanterna(THREE, { luz: false }); lan.scale.setScalar(.033); lan.rotation.y = Math.PI / 2; lan.position.z = -.04; g.add(lan);
+    const lan = criarLanterna(THREE, { luz: false }); const luzes = []; lan.traverse(o => o.isLight && luzes.push(o)); luzes.forEach(o => o.parent.remove(o)); lan.scale.setScalar(.033); lan.rotation.y = Math.PI / 2; lan.position.z = -.04; g.add(lan);
     const volta = (graus, z, raio) => { const a = graus * Math.PI / 180; return [Math.cos(a) * raio, Math.sin(a) * raio, z]; };
     [[-.034, .0096], [-.014, .0106], [.007, .0108], [.027, .0098]].forEach(([z, r], i) => {
       const d = .0175 + r * .75;
