@@ -14,6 +14,10 @@ Abra o [index.html](index.html) para acessar projetos, arquivos extraídos e aud
 - `extraidos/series/plantao-da-madrugada/episodios/ep02/fontes/` — código, dados e tempos do episódio 2.
 - `extraidos/series/plantao-da-madrugada/pacote-pronto/` — motores, episódios, roteiros, vozes e capas do Plantão.
 
+## Referências
+
+- [`referencias/`](referencias/README.md) — poses, luta, animais, expressões e ângulos de câmera.
+
 ## Ferramentas gerais
 
 - `ferramentas/editor-de-curvas.html` — editor de curvas/easing.
