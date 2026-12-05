@@ -129,8 +129,23 @@ export function criarRecepcao(THREE, opcoes = {}) {
   placa('EMERGÊNCIA', 1.4, .3, '#6d1a1a', 0, 2.82, 7.84, Math.PI);
   const rel = grupo(g, 0, 2.3, -7.95);
   cil(rel, .27, .27, .05, mCalha).rotation.x = Math.PI / 2;
-  const tRel = canvas(256, 256, c => { c.fillStyle = '#cfc8b0'; c.fillRect(0, 0, 256, 256); nuvens(c, 12, 30, 90, '100,75,30', .15, .35); c.translate(128, 128); c.fillStyle = '#222'; for (let i = 0; i < 12; i++) { c.save(); c.rotate(i * Math.PI / 6); c.fillRect(-3, -114, 6, 18); c.restore(); } [[(11 + 15 / 60) * Math.PI / 6, 62, 10], [15 * Math.PI / 30, 96, 6]].forEach(([an, l, w]) => { c.save(); c.rotate(an); c.fillRect(-w / 2, -l, w, l + 10); c.restore(); }); });
+  const tRel = canvas(256, 256, c => { c.fillStyle = '#cfc8b0'; c.fillRect(0, 0, 256, 256); nuvens(c, 12, 30, 90, '100,75,30', .15, .35); c.translate(128, 128); c.fillStyle = '#222'; for (let i = 0; i < 12; i++) { c.save(); c.rotate(i * Math.PI / 6); c.fillRect(-3, -114, 6, 18); c.restore(); } });
   const face = new THREE.Mesh(new THREE.CircleGeometry(.24, 40), mat(tRel)); face.position.z = .028; rel.add(face);
+  // ponteiros móveis: n.hora(h) em horas decimais (20 = 8h da noite, 24 = meia-noite)
+  const ponteiro = (w, len, z, m) => { const p = grupo(rel, 0, 0, z); caixa(p, w, len + .03, .004, m, 0, len / 2 - .015, 0); return p; };
+  const mPont = liso(0x151515, { roughness: .4 }), pH = ponteiro(.018, .12, .033, mPont), pM = ponteiro(.011, .19, .038, mPont), pS = ponteiro(.004, .2, .043, liso(0x8a1d1d, { roughness: .4 }));
+  cil(rel, .016, .016, .02, mPont, 0, 0, .042).rotation.x = Math.PI / 2;
+  n.hora = h => { pH.rotation.z = -(h % 12) / 12 * 6.2832; pM.rotation.z = -(h % 1) * 6.2832; pS.rotation.z = -((h * 60) % 1) * 6.2832; };
+  n.hora(11.25);
+  // banco que ele puxa (opcoes.banco): n.puxar(0..1) arrasta do canto do balcão até a frente do relógio
+  if (opcoes.banco) {
+    const mB = mat(E.madeira('#5a4128'), { roughness: .65 }), b = grupo(g, 0, 0, 0); n.banco = b;
+    cil(b, .19, .18, .05, mB, 0, .47, 0, 28);
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([x, z]) => { const p = cil(b, .022, .026, .47, mB, x * .125, .23, z * .125, 10); p.rotation.set(-z * .1, 0, x * .1); });
+    [-1, 1].forEach(k => { caixa(b, .27, .025, .025, mB, 0, .17, k * .13); caixa(b, .025, .025, .27, mB, k * .13, .23, 0); });
+    n.puxar = a => { const q = a * a * (3 - 2 * a); b.position.set(1.9 + (.15 - 1.9) * q, 0, -5.25 + (-4.1 + 5.25) * q); b.rotation.y = .5 - .5 * q + Math.sin(q * 18) * .05 * (1 - q); };
+    n.puxar(0);
+  }
   const q = grupo(g, 2.35, 1.75, -7.96);
   caixa(q, .9, .65, .04, mMoldura); caixa(q, .8, .55, .01, mBalc, 0, 0, .025);
   const latao = liso(0x9b7a36, { metalness: .85, roughness: .4 });

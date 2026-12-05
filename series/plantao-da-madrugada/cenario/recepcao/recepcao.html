@@ -19,14 +19,17 @@ function iniciar(THREE, OrbitControls, criarEstilo, criarRecepcao) {
   const scene = new THREE.Scene(); scene.background = new THREE.Color(0x05070a); scene.fog = new THREE.FogExp2(0x05070a, .045);
   scene.environment = criarEstilo(THREE).ambiente(renderer);
   const camera = new THREE.PerspectiveCamera(70, innerWidth / innerHeight, .05, 60); scene.add(camera);
-  const { g, n } = criarRecepcao(THREE); scene.add(g);
+  const { g, n } = criarRecepcao(THREE, { banco: true }); scene.add(g);
+  let hora = 20, passando = false, puxa = 0, alvo = 0; n.hora(hora);
   const lanterna = new THREE.SpotLight(0xffe2a8, 38, 16, .46, .75, 1.6); lanterna.position.set(.2, -.2, 0); lanterna.target.position.set(0, -.1, -3); camera.add(lanterna, lanterna.target);
   const ctl = new OrbitControls(camera, renderer.domElement); ctl.enableDamping = true;
-  const VISTAS = { Entrada: [[0, 1.65, 3.6], [-.3, 1.2, -4]], 'Balcão': [[.3, 1.65, -3.5], [0, 1.15, -6.4]], Gavetas: [[0, 1.75, -4.6], [0, .85, -5.8]], 'Pichação': [[-.5, 1.6, -3], [-3.6, 1.4, -6.6]], 'Chão': [[0, 1.7, 2.2], [-.8, 0, -1.2]], Janela: [[.2, 1.65, -1.2], [-4, 1.5, -3]], Portas: [[0, 1.65, 2.5], [0, 1.4, 8]] };
-  function vista(k) { camera.position.set(...VISTAS[k][0]); ctl.target.set(...VISTAS[k][1]); const aberta = k === 'Gavetas'; [n.d1, n.d2, n.d3].forEach(d => d.position.z = aberta ? -5.4 : -5.7); ctl.update(); }
+  const VISTAS = { Entrada: [[0, 1.65, 3.6], [-.3, 1.2, -4]], 'Balcão': [[.3, 1.65, -3.5], [0, 1.15, -6.4]], Gavetas: [[0, 1.75, -4.6], [0, .85, -5.8]], 'Pichação': [[-.5, 1.6, -3], [-3.6, 1.4, -6.6]], 'Chão': [[0, 1.7, 2.2], [-.8, 0, -1.2]], Janela: [[.2, 1.65, -1.2], [-4, 1.5, -3]], Portas: [[0, 1.65, 2.5], [0, 1.4, 8]], 'Relógio': [[.15, 1.2, -4.1], [0, 2.15, -7.95]], Banco: [[-.4, 1.6, -2.6], [.9, .4, -4.9]] };
+  function vista(k) { camera.position.set(...VISTAS[k][0]); ctl.target.set(...VISTAS[k][1]); const aberta = k === 'Gavetas'; [n.d1, n.d2, n.d3].forEach(d => d.position.z = aberta ? -5.4 : -5.7); camera.fov = k === 'Relógio' ? 40 : 70; camera.updateProjectionMatrix(); ctl.update(); }
+  const bt = (t, fn) => { const b = document.createElement('button'); b.textContent = t; b.onclick = fn; document.querySelector('nav').appendChild(b); };
   for (const k in VISTAS) { const b = document.createElement('button'); b.textContent = k; b.onclick = () => vista(k); document.querySelector('nav').appendChild(b); }
-  vista('Entrada'); window.vista = vista;
+  bt('Passar o tempo', () => { hora = 20; passando = true; }); bt('Puxar banco', () => alvo = alvo ? 0 : 1);
+  vista('Entrada'); window.vista = vista; window.hora = h => n.hora(h); window.puxar = a => n.puxar(a);
   addEventListener('resize', () => { renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); });
-  renderer.setAnimationLoop(ms => { n.upd(window.congelar ?? ms / 1000); ctl.update(); renderer.render(scene, camera); });
+  renderer.setAnimationLoop(ms => { if (passando) { hora = Math.min(24, hora + .012); n.hora(hora); passando = hora < 24; } if (Math.abs(alvo - puxa) > .001) { puxa += Math.sign(alvo - puxa) * Math.min(.008, Math.abs(alvo - puxa)); n.puxar(puxa); } n.upd(window.congelar ?? ms / 1000); ctl.update(); renderer.render(scene, camera); });
 }
 </script></body></html>
