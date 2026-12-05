@@ -1,20 +1,11 @@
 // Cachorro vira-lata magro — estilo da série. Metros, patas no chão (y=0), olhando para +Z.
 // criarCachorro(THREE,{cor,cor2,filhote,seed}) → {g, n:{cabeca, rabo, orelhas, pose(nome, t)}}; poses: 'pe', 'sentado', 'deitado', 'comendo'.
-import { criarEstilo } from '../estilo/estilo.js';
 
 export function criarCachorro(THREE, { cor = 0x9a7a52, cor2 = 0x5d4630, filhote = false, seed = 5 } = {}) {
-  const E = criarEstilo(THREE, seed), { R, entre, canvas, grao, riscos, nuvens } = E;
   const g = new THREE.Group(), n = {}; g.name = 'cachorro';
   const C = new THREE.Color(cor), C2 = new THREE.Color(cor2), CL = C.clone().lerp(new THREE.Color(0xc8b896), .45), ESC = C2.clone().multiplyScalar(.45);
-  // textura que imita pelo: mechas finas e afiladas correndo ao longo do corpo (eixo v), sem emendas
-  const t = canvas(1024, 1024, c => {
-    c.fillStyle = '#b9b4aa'; c.fillRect(0, 0, 1024, 1024); c.lineCap = 'round';
-    const fio = (x, y, dx, len, w, estilo) => { c.fillStyle = estilo; for (const ox of [-1024, 0, 1024]) for (const oy of [-1024, 0, 1024]) { const X = x + ox, Y = y + oy; if (X < -40 || X > 1064 || Y < -100 || Y > 1124) continue; c.beginPath(); c.moveTo(X - w, Y); c.quadraticCurveTo(X - w * .6 + dx * .3, Y + len * .55, X + dx, Y + len); c.quadraticCurveTo(X + w * .6 + dx * .3, Y + len * .55, X + w, Y); c.fill(); } };
-    for (let i = 0; i < 1100; i++) { const x = R() * 1024, y = R() * 1024, dx = entre(-14, 14), claro = R() < .5; for (let k = 0; k < 9; k++) fio(x + entre(-11, 11), y + entre(-14, 14), dx + entre(-4, 4), entre(34, 80), entre(1.2, 2.8), claro ? `rgba(255,250,236,${entre(.2, .55)})` : `rgba(58,44,30,${entre(.1, .38)})`); }
-    for (let i = 0; i < 7000; i++) fio(R() * 1024, R() * 1024, entre(-10, 10), entre(18, 46), entre(.6, 1.4), R() < .55 ? `rgba(255,252,242,${entre(.25, .65)})` : `rgba(40,28,18,${entre(.15, .45)})`);
-  });
-  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8;
-  const mPelo = new THREE.MeshStandardMaterial({ map: t, bumpMap: t, bumpScale: .4, vertexColors: true, roughness: .95 });
+  // pelagem lisa: só as cores por vértice, sem textura nem fios
+  const mPelo = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .95 });
 
   // superfície contínua: seções [x,y,z,raioX,raioY]; corDe(x,y,z,seno) dá a cor
   function loft(pai, secs, corDe) {
