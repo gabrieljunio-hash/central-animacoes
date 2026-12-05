@@ -1,4 +1,4 @@
-# EP5 — cenas (aguardando aprovação)
+# EP5 — cenas (aprovada)
 60 cenas × 1,5 s = 90 s. "Mexe" = item em movimento na cena.
 
 ## Gancho
