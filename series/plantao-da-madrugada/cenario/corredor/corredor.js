@@ -57,7 +57,33 @@ export function criarCorredor(THREE, opcoes = {}) {
     trecho(z0, 12);
     [1, .94].forEach(y => { let a = -12; [...portas[s]].sort((x, y) => x - y).concat(99).forEach(z => { const b = Math.min(z - .6, 12); if (b > a) cil(g, .022, .022, b - a, mFer, s * 1.44, y, (a + b) / 2, 8).rotation.x = Math.PI / 2; a = z + .6; }); });
   });
-  if (opcoes.fundo !== false) plano(g, 3, 3, mat(rep(tPar, 1, 1)), 0, 1.5, -12, 0);
+  if (opcoes.portaFim) {
+    // porta no fim do corredor (a mesma do quarto de paciente). n.fim(0..1) abre devagar; n.bater(s) = batida, s em segundos
+    const pedaco = (x0, x1, y0, y1) => { const t = tPar.clone(); t.needsUpdate = true; t.repeat.set((x1 - x0) / 3, (y1 - y0) / 3); t.offset.set((x0 + 1.5) / 3, y0 / 3); plano(g, x1 - x0, y1 - y0, mat(t, { roughness: .92 }), (x0 + x1) / 2, (y0 + y1) / 2, -12); };
+    pedaco(-1.5, -.6, 0, 3); pedaco(.6, 1.5, 0, 3); pedaco(-.6, .6, 2.25, 3);
+    [-.6, .6].forEach(x => caixa(g, .1, 2.25, .18, mEsc, x, 1.125, -12)); caixa(g, 1.3, .1, .18, mEsc, 0, 2.25, -12);
+    const porta = grupo(g, -.54, 0, -12), mP = mat(E.madeira('#5a4530'), { roughness: .7 });
+    caixa(porta, 1.08, 2.18, .06, mP, .54, 1.09, 0); [.55, 1.15].forEach(y => caixa(porta, .76, .42, .012, mEsc, .54, y, .036));
+    caixa(porta, .34, .34, .01, mVidro, .54, 1.72, .036); cil(porta, .028, .028, .06, mFer, .95, 1.04, .06).rotation.x = Math.PI / 2; caixa(porta, .13, .025, .025, mFer, .9, 1.04, .09);
+    // o que se vê pela fresta: quarto escuro com luar
+    const escuro = mat(rep(tPar, .6, 1), { color: 0x59647a });
+    plano(g, 1.8, 3, new THREE.MeshBasicMaterial({ color: 0x0b1322 }), 0, 1.5, -14.2); plano(g, .5, .9, new THREE.MeshBasicMaterial({ color: 0x4a68a8 }), .1, 1.6, -14.19);
+    [-.9, .9].forEach(x => plano(g, 2.2, 3, escuro, x, 1.5, -13.1, x < 0 ? Math.PI / 2 : -Math.PI / 2)); plano(g, 1.8, 2.2, mChao, 0, .002, -13.1, 0, -Math.PI / 2);
+    const luar = new THREE.PointLight(0x6f8cdc, 5, 4, 1.6); luar.position.set(.2, 2, -13.4); g.add(luar);
+    // poeira que salta do batente na pancada
+    const N = 160, base = [], geo = new THREE.BufferGeometry(); for (let i = 0; i < N; i++) base.push([entre(-.65, .65), R() < .65 ? 2.22 : entre(.2, 2.2), entre(-.2, .2), entre(.1, .6), entre(.2, 1)]);
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(N * 3), 3));
+    const mPo = new THREE.PointsMaterial({ color: 0x9a8f7a, size: .022, transparent: true, opacity: 0, depthWrite: false }), po = new THREE.Points(geo, mPo); po.frustumCulled = false; g.add(po);
+    n.fim = a => { mPo.opacity = 0; porta.rotation.y = a * a * (3 - 2 * a) * 1.7; };
+    n.bater = s => {
+      const T = .22; let ang = .75; // entreaberta antes da pancada
+      if (s >= 0) ang = s < T ? .75 * (1 - (s / T) ** 3) : Math.abs(Math.sin((s - T) * 26)) * .07 * Math.exp(-(s - T) * 7);
+      porta.rotation.y = ang;
+      const d = s - T, p = geo.attributes.position; mPo.opacity = d > 0 ? Math.max(0, .8 - d * .5) : 0;
+      base.forEach(([x, y, z, vz, vy], i) => p.setXYZ(i, x * (1 + Math.max(0, d) * .15), Math.max(.01, y - Math.max(0, d) ** 2 * vy * 1.4), -11.9 + z * .2 + vz * (1 - Math.exp(-Math.max(0, d) * 3)) * .5)); p.needsUpdate = true;
+    };
+    n.fim(0);
+  } else if (opcoes.fundo !== false) plano(g, 3, 3, mat(rep(tPar, 1, 1)), 0, 1.5, -12, 0);
   plano(g, 3, 3, mat(rep(tPar, 1, 1)), 0, 1.5, 12, Math.PI);
   n.pf = grupo(g, -1.46, 0, -8.4); caixa(n.pf, .06, 2.1, .95, mMad, 0, 1.05, .475);
 
