@@ -84,8 +84,8 @@ export function criarCarro(THREE) {
   const banco = (x, z) => { const b = grupo(g, x, 0, z); caixa(b, .56, .14, .54, couro, 0, .52, 0); const e = grupo(b, 0, .56, .27); e.rotation.x = .16; caixa(e, .56, .66, .13, couro, 0, .33, 0); [-.26, .26].forEach(d => caixa(e, .09, .6, .18, couro, d, .32, -.02)); caixa(e, .27, .17, .09, couro, 0, .79, 0); };
   banco(0, .3); banco(C * 2, .3); caixa(g, 1.45, .14, .5, couro, C, .55, .95); caixa(g, 1.45, .55, .13, couro, C, .85, 1.18);
   caixa(g, .24, .2, 1.1, painel, C, .43, -.2); barra(g, [C, .5, -.38], [C, .74, -.3], .014, cromo); const bola = new THREE.Mesh(new THREE.SphereGeometry(.033, 16, 12), preto); bola.position.set(C, .75, -.3); g.add(bola);
-  barra(g, [.19, 1.66, -.4], [.19, 1.56, -.45], .01, preto); caixa(g, .24, .075, .03, preto, .19, 1.545, -.46); plano(g, .22, .06, liso(0x8a9aaa, { metalness: 1, roughness: .08 }), .19, 1.545, -.443);
-  const terco = grupo(g, .19, 1.51, -.47); for (let i = 0; i < 18; i++) { const a = i / 18 * 6.283, c = new THREE.Mesh(new THREE.SphereGeometry(.008, 8, 6), liso(0x3a2415)); c.position.set(Math.sin(a) * .035, -.09 + Math.cos(a) * .085, 0); terco.add(c); } caixa(terco, .01, .05, .006, cromo, 0, -.2, 0); caixa(terco, .03, .01, .006, cromo, 0, -.19, 0);
+  barra(g, [.3, 1.66, -.4], [.3, 1.6, -.55], .01, preto); caixa(g, .2, .06, .025, preto, .3, 1.59, -.56); plano(g, .18, .046, liso(0x8a9aaa, { metalness: 1, roughness: .08 }), .3, 1.59, -.543);
+  const terco = grupo(g, .3, 1.56, -.57); terco.scale.setScalar(.45); for (let i = 0; i < 18; i++) { const a = i / 18 * 6.283, c = new THREE.Mesh(new THREE.SphereGeometry(.008, 8, 6), liso(0x3a2415)); c.position.set(Math.sin(a) * .035, -.09 + Math.cos(a) * .085, 0); terco.add(c); } caixa(terco, .01, .05, .006, cromo, 0, -.2, 0); caixa(terco, .03, .01, .006, cromo, 0, -.19, 0);
 
   // limpadores sobre o para-brisa
   const limpador = x => { const base = grupo(g, x, 1.01, -.975); base.rotation.x = .84; const w = grupo(base, 0, 0, 0); caixa(w, .014, .46, .012, preto, 0, .23, 0); caixa(w, .03, .36, .014, borracha, 0, .3, -.008); return w; };
