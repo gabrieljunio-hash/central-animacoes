@@ -19,12 +19,12 @@
 ## Lanterna e cachorros
 |10|Mão abrindo a gaveta com a lanterna|olhar para baixo|gaveta|
 |11|Lanterna na mão, ajusta e acende|leve zoom|lanterna, feixe|
-|12|Feixe encontra a porta da sala dos cachorros|olhar lateral|feixe|
-|13|Tigela de ração|zoom|ração rola|
+|12|Feixe encontra os cachorros num canto da recepção|olhar lateral|feixe|
+|13|Tigela de ração no chão da recepção|zoom|ração rola|
 |14|Mãe e filhotes olhando ("oi")|zoom lento|rabos|
 |15|Close na mãe|zoom|orelha|
 |16|Filhote comendo|parada|cabeça|
-|17|Mãe levanta a cabeça e olha para a porta (gancho)|zoom nos olhos|cabeça|
+|17|Mãe levanta a cabeça e olha para o corredor (gancho)|zoom nos olhos|cabeça|
 
 ## Espera
 |18|Recepção, banco no canto|zoom no banco|lâmpada pisca|
