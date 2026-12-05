@@ -61,7 +61,15 @@ export function criarQuarto(THREE) {
   cama(-1.5); cama(1.05);
   const tLen = tex(512, 512, '#9a968a', c => { nuvens(c, 30, 20, 100, '100,70,25', .2, .5); nuvens(c, 4, 30, 80, '70,18,12', .25, .5); riscos(c, 500, 30, '40,35,25', .05, .16); grao(c, 20000, .1); });
   const mLen = mat(tLen, { roughness: 1, side: THREE.DoubleSide });
-  [-1.5, 1.05].forEach(z => { const geo = new THREE.PlaneGeometry(1.3, 1.02, 40, 30), p = geo.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), fora = Math.max(0, Math.abs(y) - .38); p.setZ(i, Math.sin(x * 13 + y * 7) * .012 + Math.sin(x * 29 - y * 19) * .007 - fora * 2.4); } geo.computeVertexNormals(); const o = new THREE.Mesh(geo, mLen); o.rotation.x = -Math.PI / 2; o.position.set(-1.2, .66, z); g.add(o); caixa(g, .34, .1, .6, mLen, -2.12, .72, z); });
+  // colchão apoiado na tela de molas (y=.37), lençol por cima e travesseiro afundado nele
+  const mCol = mat(tLen, { color: 0x8f8a7a, roughness: 1 });
+  [-1.5, 1.05].forEach(z => {
+    caixa(g, 1.9, .15, .92, mCol, -1.42, .44, z);
+    const geo = new THREE.PlaneGeometry(1.3, 1.14, 40, 40), p = geo.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), fora = Math.max(0, Math.abs(y) - .47); if (fora) p.setY(i, Math.sign(y) * (.47 + fora * .12)); p.setZ(i, Math.sin(x * 13 + y * 7) * .006 + Math.sin(x * 29 - y * 19) * .003 - fora * 2.2); } geo.computeVertexNormals();
+    const o = new THREE.Mesh(geo, mLen); o.rotation.x = -Math.PI / 2; o.position.set(-1.2, .527, z); g.add(o);
+    const tg = new THREE.SphereGeometry(1, 32, 20), tp = tg.attributes.position, q = v => Math.sign(v) * Math.pow(Math.abs(v), .5); for (let i = 0; i < tp.count; i++) { const x = tp.getX(i), y = tp.getY(i), w = tp.getZ(i); tp.setXYZ(i, q(x) * .17, y * .065, q(w) * .3); } tg.computeVertexNormals();
+    const t = new THREE.Mesh(tg, mLen); t.position.set(-2.1, .565, z); g.add(t);
+  });
   const rodas = criarCadeiraDeRodas(THREE); rodas.position.set(1.75, 0, -2.5); rodas.rotation.y = -.9; g.add(rodas);
   const cad = criarCadeiraPintada(THREE); cad.position.set(2.05, 0, .5); cad.rotation.y = -1.8; g.add(cad);
   const mArm = mat(E.metal('#68756d', 100), { metalness: .5, roughness: .55 });
