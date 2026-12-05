@@ -19,6 +19,7 @@ function pano(rasgo,furos,renda){return tela(1024,1024,'#aca89d',(x,w,h)=>{
 const mPano=(t)=>new THREE.MeshStandardMaterial({map:t,bumpMap:t,bumpScale:.004,roughness:.95,side:THREE.DoubleSide,alphaTest:.5});
 const tPele=tela(512,512,'#b3aca2',(x,w,h)=>{sujo(x,w,h,'80,85,90',90,10,60,.3);sujo(x,w,h,'95,60,55',50,8,40,.2);sujo(x,w,h,'225,220,205',50,10,50,.25);for(let i=0;i<70;i++){let X=R()*w,Y=R()*h;x.strokeStyle='rgba(55,65,80,.28)';x.lineWidth=E(.5,1.4);x.beginPath();x.moveTo(X,Y);for(let k=0;k<6;k++){X+=E(-12,12);Y+=E(2,16);x.lineTo(X,Y)}x.stroke()}grao(x,w,h,26000,.14)});
 const mPele=new THREE.MeshStandardMaterial({map:tPele,bumpMap:tPele,bumpScale:.002,roughness:.65});
+const mUnha=new THREE.MeshStandardMaterial({color:0x8a817a,roughness:.35});
 // superfície paramétrica
 function sup(nu,nv,f,m,pai){const p=[],uv=[],ix=[];for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++){const u=i/nu,v=j/nv,q=f(u,v);p.push(q[0],q[1],q[2]);uv.push(u,1-v)}for(let j=0;j<nv;j++)for(let i=0;i<nu;i++){const k=j*(nu+1)+i,l=k+nu+1;ix.push(k,l,k+1,k+1,l,l+1)}const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.Float32BufferAttribute(p,3));G.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));G.setIndex(ix);G.computeVertexNormals();const o=new THREE.Mesh(G,m);(pai||g).add(o);return o}
 function tubo(pts,raio,m,ac=1,pai){const c=new THREE.CatmullRomCurve3(pts.map(p=>V(...p)));return sup(18,32,(u,v)=>{const P=c.getPointAt(v),T=c.getTangentAt(v),A=V(0,0,1).cross(T);if(A.lengthSq()<.01)A.set(1,0,0);A.normalize();const B=T.clone().cross(A),an=u*2*PI;let r=raio(v);const e=Math.min(v,1-v);if(e<.06)r*=Math.sqrt(Math.max(.08,1-((.06-e)/.06)**2));P.addScaledVector(A,Math.cos(an)*r).addScaledVector(B,Math.sin(an)*r*ac);return[P.x,P.y,P.z]},m,pai)}
@@ -44,9 +45,16 @@ for(const s of[-1,1]){const om=V(s*.15,1.39,0),co=V(s*.255,1.15,-.005),pu=V(s*.3
  [-.024,-.008,.008,.023].forEach((z,i)=>{const b=m0.clone();b.z+=z;b.addScaledVector(d,-.012);const L=[.068,.082,.078,.06][3-i];const m=b.clone().addScaledVector(d,L*.55);m.z+=z*.4;const f=m.clone().addScaledVector(d,L*.45);f.x-=s*.016;f.z+=z*.2;tubo([b.toArray(),m.toArray(),f.toArray()],v=>.0075-.0035*v+.0012*gs(v-.5,.08),mPele)});
  const p0=pu.clone().addScaledVector(d,.02);p0.z+=.022;tubo([p0.toArray(),[p0.x+d.x*.035,p0.y+d.y*.035,p0.z+.025],[p0.x+d.x*.075-s*.008,p0.y+d.y*.075,p0.z+.03]],v=>.01-.005*v,mPele);
  // pernas e pés
- tubo([[s*.07,.75,0],[s*.07,.45,.012],[s*.072,.09,-.012],[s*.074,.025,-.004]],v=>.052-.026*v+.014*gs(v-.62,.12),mPele);
- tubo([[s*.073,.04,-.04],[s*.076,.038,.02],[s*.082,.024,.09]],v=>.032+.008*Math.sin(v*PI),mPele,.7);
- [0,1,2,3,4].forEach(i=>{const x=s*(.062+i*.0145),r=i?.0085-i*.0006:.0125,fim=.145-i*.011;tubo([[x,.02,.07],[x+s*.004*i*.4,.017,(fim+.08)/2],[x+s*.003*i,.01,fim]],()=>r,mPele)})}
+ tubo([[s*.07,.75,0],[s*.071,.51,.012],[s*.072,.27,.002],[s*.073,.035,-.01]],v=>.052-.028*v+.013*gs(v-.6,.13),mPele);
+ // pé numa peça só: calcanhar, peito do pé, tornozelo e dedos  [z, meia largura, altura, desvio x]
+ const pe=[[-.052,.006,.03,0],[-.043,.025,.054,0],[-.022,.029,.082,0],[0,.029,.082,.001],[.022,.031,.058,.003],[.045,.037,.04,.005],[.063,.04,.028,.007],[.074,.036,.019,.008],[.08,.012,.012,.008]];
+ const cz=new THREE.CatmullRomCurve3(pe.map(p=>V(p[1],p[2],p[0]))),cx=new THREE.CatmullRomCurve3(pe.map(p=>V(p[3],0,p[0])));
+ sup(40,48,(u,v)=>{const q=cz.getPoint(v),dx=cx.getPoint(v).x,an=-u*2*PI,c=Math.cos(an),sn=Math.sin(an),h=Math.max(.012,q.y);
+  const lx=Math.sign(c)*Math.pow(Math.abs(c),.8)*q.x,y=sn>0?h*.38+Math.pow(sn,.9)*h*.62:h*.38*(1-Math.pow(-sn,.5));
+  const arco=c*s<0&&sn<0?.008*gs(q.z-.015,.025)*-c*s:0;return[s*(.073+dx)+lx,y+arco+.001,q.z]},mPele);
+ [[.057,.0125,.05],[.076,.0087,.041],[.0905,.0082,.036],[.1035,.0077,.03],[.115,.007,.024]].forEach(([px,r,L],i)=>{const x=s*px,z0=.081-i*.005;
+  tubo([[x,r+.007,z0-.014],[x+s*.001*i,r+.003,z0+L*.45],[x+s*.0016*i,r*.85,z0+L]],v=>r*(1.04-.12*v+.1*gs(v-.85,.14)),mPele,.9);
+  const u=new THREE.Mesh(new THREE.SphereGeometry(1,14,8),mUnha);u.scale.set(r*.58,r*.18,r*.8);u.position.set(x+s*.0016*i,r*1.58,z0+L-r*1.15);u.rotation.x=.18;g.add(u)})}
 // pescoço + colo: tendões, fúrcula e clavículas
 const tColo=tela(1024,1024,'#b0a99f',(x,w,h)=>{sujo(x,w,h,'88,90,96',130,12,80,.2);sujo(x,w,h,'110,76,66',70,10,50,.14);sujo(x,w,h,'224,216,200',90,10,70,.18);for(let i=0;i<9000;i++){x.fillStyle=`rgba(70,55,48,${E(.05,.2)})`;x.fillRect(R()*w,R()*h,E(1,3),E(1,3))}grao(x,w,h,40000,.08)});
 const mColo=new THREE.MeshStandardMaterial({map:tColo,bumpMap:tColo,bumpScale:.0015,roughness:.6,vertexColors:true,color:0xd8d4cc});

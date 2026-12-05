@@ -8,7 +8,7 @@ const r=new THREE.WebGLRenderer({antialias:true});r.setSize(innerWidth,innerHeig
 const sc=new THREE.Scene();sc.background=new THREE.Color(0x2a2d33);
 sc.add(new THREE.HemisphereLight(0xaab8d8,0x241c14,1.2));const k=new THREE.DirectionalLight(0xffe8c8,1.9);k.position.set(1.2,2.4,2);sc.add(k);const c=new THREE.DirectionalLight(0x7f9cff,1.6);c.position.set(-2,2,-1.5);sc.add(c);
 const o=criarAparicao(THREE);sc.add(o.g);const cam=new THREE.PerspectiveCamera(35,innerWidth/innerHeight,.02,20);
-const vistas={Frente:[0,.95,3.1,0,.87],Lado:[3.1,.95,0,0,.87],Costas:[0,.95,-3.1,0,.87],Rosto:[0,1.645,.62,0,1.625],Busto:[0,1.55,1.15,0,1.5],Perfil:[.9,1.55,.55,0,1.5],Pés:[.25,.45,.8,0,.08]};
+const vistas={Frente:[0,.95,3.1,0,.87],Lado:[3.1,.95,0,0,.87],Costas:[0,.95,-3.1,0,.87],Rosto:[0,1.645,.62,0,1.625],Busto:[0,1.55,1.15,0,1.5],Perfil:[.9,1.55,.55,0,1.5],Pés:[0,.42,.95,.02,.06],PeLado:[.45,.5,.6,.02,.04]};
 window.vista=(n,e={})=>{const v=vistas[n];o.n.rosto(e);cam.position.set(v[0],v[1],v[2]);cam.lookAt(0,v[4],v[3]);r.render(sc,cam)};
 const nav=document.querySelector('nav');let atual='Frente',exp={};
 const b=(t,f)=>nav.append(Object.assign(document.createElement('button'),{textContent:t,onclick:()=>{f();vista(atual,exp)}}));
