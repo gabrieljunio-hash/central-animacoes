@@ -13,12 +13,16 @@ Material de estudo coletado de terceiros; os direitos são dos autores. Usar com
 ## Luta
 
 - [agarrao quadros chave](luta/agarrao-quadros-chave.jpg)
+- [golpes com armas folha de sprites](luta/golpes-com-armas-folha-de-sprites.jpg)
+- [golpes e poderes boneco em blocos](luta/golpes-e-poderes-boneco-em-blocos.jpg)
 - [marreta folha de golpes](luta/marreta-folha-de-golpes.jpg)
+- [soco no chao visto de cima](luta/soco-no-chao-visto-de-cima.jpg)
 - [soco quadros chave](luta/soco-quadros-chave.jpg)
 
 ## Animais
 
-- Ainda sem imagens.
+- [cachorro ciclo de caminhada](animais/cachorro-ciclo-de-caminhada.jpg)
+- [passaro ciclo de voo](animais/passaro-ciclo-de-voo.jpg)
 
 ## Expressões
 
@@ -37,3 +41,8 @@ Material de estudo coletado de terceiros; os direitos são dos autores. Usar com
 - [perspectiva salao com colunas](angulos-de-camera/perspectiva-salao-com-colunas.jpg)
 - [sentados a mesa visto de baixo](angulos-de-camera/sentados-a-mesa-visto-de-baixo.jpg)
 - [sentados a mesa visto de cima](angulos-de-camera/sentados-a-mesa-visto-de-cima.jpg)
+
+## Efeitos
+
+- [fogo ciclo de chama](efeitos/fogo-ciclo-de-chama.jpg)
+

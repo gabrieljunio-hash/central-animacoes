@@ -16,7 +16,7 @@ Abra o [index.html](index.html) para acessar projetos, arquivos extraídos e aud
 
 ## Referências
 
-- [`referencias/`](referencias/README.md) — poses, luta, animais, expressões e ângulos de câmera.
+- [`referencias/`](referencias/README.md) — poses, luta, animais, expressões, ângulos de câmera, animais e efeitos.
 
 ## Ferramentas gerais
 
