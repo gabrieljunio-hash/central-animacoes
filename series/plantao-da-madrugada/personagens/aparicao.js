@@ -53,7 +53,7 @@ for(const s of[-1,1]){const om=V(s*.15,1.39,0),co=V(s*.255,1.15,-.005),pu=V(s*.3
   const lx=Math.sign(c)*Math.pow(Math.abs(c),.8)*q.x,y=sn>0?h*.38+Math.pow(sn,.9)*h*.62:h*.38*(1-Math.pow(-sn,.5));
   const arco=c*s<0&&sn<0?.008*gs(q.z-.015,.025)*-c*s:0;return[s*(.073+dx)+lx,y+arco+.001,q.z]},mPele);
  [[.057,.0125,.05],[.076,.0087,.041],[.0905,.0082,.036],[.1035,.0077,.03],[.115,.007,.024]].forEach(([px,r,L],i)=>{const x=s*px,z0=.081-i*.005;
-  tubo([[x,r+.007,z0-.014],[x+s*.001*i,r+.003,z0+L*.45],[x+s*.0016*i,r*.85,z0+L]],v=>r*(1.04-.12*v+.1*gs(v-.85,.14)),mPele,.9);
+  tubo([[x,r+.001,z0-.022],[x+s*.001*i,r+.003,z0+L*.45],[x+s*.0016*i,r*.85,z0+L]],v=>r*(1.04-.12*v+.1*gs(v-.85,.14)),mPele,.9);
   const u=new THREE.Mesh(new THREE.SphereGeometry(1,14,8),mUnha);u.scale.set(r*.58,r*.18,r*.8);u.position.set(x+s*.0016*i,r*1.58,z0+L-r*1.15);u.rotation.x=.18;g.add(u)})}
 // pescoço + colo: tendões, fúrcula e clavículas
 const tColo=tela(1024,1024,'#b0a99f',(x,w,h)=>{sujo(x,w,h,'88,90,96',130,12,80,.2);sujo(x,w,h,'110,76,66',70,10,50,.14);sujo(x,w,h,'224,216,200',90,10,70,.18);for(let i=0;i<9000;i++){x.fillStyle=`rgba(70,55,48,${E(.05,.2)})`;x.fillRect(R()*w,R()*h,E(1,3),E(1,3))}grao(x,w,h,40000,.08)});
