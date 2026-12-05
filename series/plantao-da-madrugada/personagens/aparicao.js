@@ -28,7 +28,6 @@ const tronco=[[1.44,.115,.062],[1.40,.168,.075],[1.33,.145,.098],[1.26,.128,.104
 const corpo=(an,y,f=1)=>{const[,rx,rz]=interp(tronco,y),s=Math.sin(an),c=Math.cos(an),busto=c>0?.018*gs(y-1.28,.045)*(gs(s-.45,.3)+gs(s+.45,.3)):0;return[s*rx*f,y,c*(rz*f+busto)]};
 const decote=an=>{const d=Math.atan2(Math.sin(an),Math.cos(an));return 1.43-.14*Math.max(0,1-Math.abs(d)/.55)};
 sup(96,40,(u,v)=>{const an=(u-.5)*2*PI,top=decote(an);return corpo(an,top+(1.07-top)*v)},mPano(pano(0,0,true)));
-sup(64,30,(u,v)=>corpo((u-.5)*2*PI,1.44-.22*v,.955),mPele); // pele do colo
 sup(96,3,(u,v)=>corpo((u-.5)*2*PI,1.085-.028*v,1.07),mPano(pano(0,0,false)));
 // saia franzida, barra irregular
 const mSaia=mPano(pano(.26,16,false));
@@ -48,10 +47,19 @@ for(const s of[-1,1]){const om=V(s*.15,1.39,0),co=V(s*.255,1.15,-.005),pu=V(s*.3
  tubo([[s*.07,.75,0],[s*.07,.45,.012],[s*.072,.09,-.012],[s*.074,.025,-.004]],v=>.052-.026*v+.014*gs(v-.62,.12),mPele);
  tubo([[s*.073,.04,-.04],[s*.076,.038,.02],[s*.082,.024,.09]],v=>.032+.008*Math.sin(v*PI),mPele,.7);
  [0,1,2,3,4].forEach(i=>{const x=s*(.062+i*.0145),r=i?.0085-i*.0006:.0125,fim=.145-i*.011;tubo([[x,.02,.07],[x+s*.004*i*.4,.017,(fim+.08)/2],[x+s*.003*i,.01,fim]],()=>r,mPele)})}
-// pescoço
-tubo([[0,1.39,-.01],[0,1.47,-.005],[0,1.545,.004]],v=>.043-.008*Math.sin(v*PI),mPele);
+// pescoço + colo: tendões, fúrcula e clavículas
+const tColo=tela(1024,1024,'#b0a99f',(x,w,h)=>{sujo(x,w,h,'88,90,96',130,12,80,.2);sujo(x,w,h,'110,76,66',70,10,50,.14);sujo(x,w,h,'224,216,200',90,10,70,.18);for(let i=0;i<9000;i++){x.fillStyle=`rgba(70,55,48,${E(.05,.2)})`;x.fillRect(R()*w,R()*h,E(1,3),E(1,3))}grao(x,w,h,40000,.08)});
+const mColo=new THREE.MeshStandardMaterial({map:tColo,bumpMap:tColo,bumpScale:.0015,roughness:.6,vertexColors:true,color:0xd8d4cc});
+{const col=[];const o=sup(160,130,(u,v)=>{const an=(u-.5)*2*PI,y=1.6-.38*v,s=Math.sin(an),c=Math.cos(an),f=Math.max(0,c),ad=Math.abs(an);
+ const[,rx,rz]=interp(tronco,Math.min(y,1.44));let t=Math.min(1,Math.max(0,(1.495-y)/.055));t=t*t*(3-2*t);
+ const nx=.029+.006*gs(y-1.59,.04),ax=nx+(rx*.96-nx)*t,az=nx*1.02+(rz*.96-nx*1.02)*t;
+ const alt=Math.min(1,Math.max(0,(y-1.425)/.15)),tendao=y>1.425&&y<1.59?gs(ad-(.14+1.25*alt),.16):0,furcula=f*gs(an,.16)*gs(y-1.43,.014),clav=y<1.45?f*gs(y-(1.418+.02*Math.min(1,ad/1.1)),.0065)*Math.min(1,ad/.2)*gs(ad-.55,.55):0;
+ const rel=.0042*tendao-.006*furcula+.0055*clav+(y<1.40?.0012*gs(Math.sin((y-1.36)*190),.5)*gs(an,.35):0);
+ const busto=c>0?.016*gs(y-1.27,.045)*(gs(s-.45,.3)+gs(s+.45,.3)):0;
+ const sombra=Math.max(.5,1-.45*furcula-.22*f*gs(y-(1.405+.02*Math.min(1,ad/1.1)),.009)*gs(ad-.55,.5)-.2*(y>1.43?gs(ad-(.45+1.25*alt),.2):0)-.3*Math.max(0,(y-1.545)/.035)*f);col.push(sombra,sombra,sombra);
+ return[s*(ax+rel),y,c*(az+rel)+c*busto-.004*(1-t)]},mColo);o.geometry.setAttribute('color',new THREE.Float32BufferAttribute(col,3))}
 // ---- cabeça: grade com órbitas, nariz, maçãs, boca ----
-const cab=new THREE.Group();cab.position.set(0,1.482,0);g.add(cab);
+const cab=new THREE.Group();cab.position.set(0,1.512,0);cab.scale.setScalar(.94);g.add(cab);
 const NU=240,NV=300,BY=-.043;const base=[],cores=[];
 const linhas=[];for(let j=0;j<=NV;j++)linhas.push(.115-.23*j/NV);linhas.push(BY+.0004,BY-.0004);linhas.sort((p,q)=>q-p);
 function face(an,y){const t=y/.115,s=Math.sin(an),c=Math.cos(an),k=Math.sqrt(Math.max(0,1-t*t));const queixo=y<0?1-.26*Math.pow(-t,2):1;
@@ -130,15 +138,23 @@ function rosto({boca=0,sorriso=0}={}){const P=GC.attributes.position;for(let i=0
   P.setXYZ(i,X,Y,Z)}P.needsUpdate=true;GC.computeVertexNormals();
  baixo.position.y=-boca*.024;baixo.position.z=-boca*.005;dentes.visible=boca>.3}
 rosto();
-// ---- cabelo molhado em mechas ----
-const mCab=new THREE.MeshStandardMaterial({color:0x2b2822,roughness:.3,metalness:.25,side:THREE.DoubleSide});
-const hp=[],hi=[];function mecha(pts,larg,lado){const c=new THREE.CatmullRomCurve3(pts),n=22,k0=hp.length/3,f=E(0,6);for(let j=0;j<=n;j++){const t=j/n,p=c.getPoint(t),w=larg*(1-t*.85);p.x+=Math.sin(t*17+f)*.0035*t;p.z+=Math.cos(t*13+f)*.0025*t;hp.push(p.x-lado.x*w,p.y,p.z-lado.z*w,p.x+lado.x*w,p.y,p.z+lado.z*w)}for(let j=0;j<n;j++){const k=k0+j*2;hi.push(k,k+1,k+2,k+1,k+3,k+2)}}
-for(let i=0;i<620;i++){const an=E(.5,2*PI-.5),s=Math.sin(an),c=Math.cos(an),frente=c>.25,r=V(s*.03*R(),.23,E(-.055,.045));
- const a1=V(s*.07+(frente?Math.sign(s)*.006:0),.2+E(-.012,.01),c*(frente?.082:.075)),a2=V((frente?Math.sign(s)*E(.07,.09):s*E(.088,.1)),.11,c*(frente?.065:.1)),a3=V((frente?Math.sign(s)*E(.07,.105):s*E(.09,.12)),E(-.01,.03),frente?E(.055,.085):c*.1-.012),fim=V((frente?Math.sign(s):s)*E(.07,.15),E(-.26,-.05)-(c<0?.08:0),frente?E(.09,.125):c<-.3?E(-.13,-.09):c*.07);
- mecha([r,a1,a2,a3,fim],E(.0012,.0042),V(c,0,-s))}
-for(const l of[-1,1])for(let k=0;k<150;k++){const t=R(),j=E(-.003,.003),abre=.048+.022*t;mecha([V(l*E(0,.012),.236,E(.015,.045)),V(l*(.022+.02*t)+j,.218-.006*t,.083-.012*t),V(l*(abre+.006)+j,.165,.082-.018*t),V(l*(abre+.016)+j,.09,.07-.02*t),V(l*(abre+.012+E(0,.02))+j,.02,.07),V(l*E(.06,.12),E(-.24,-.04),E(.07,.115))],E(.0004,.0014),V(1,0,0))}
-for(const[x0,x1,y1]of[[-.012,-.05,-.03],[-.02,-.062,-.12],[.016,.056,.015],[.024,.06,-.1],[-.006,-.043,.09],[.008,.047,-.2]])for(let k=0;k<6;k++){const j=E(-.003,.003);mecha([V(x0*.35,.235,.045),V(x0+j,.212,.09),V((x0+x1)/2+j,.172,.096),V(x1+j,.11,.09),V(x1*1.08+j,y1,.09)],E(.0003,.0008),V(1,0,0))}
-const GH=new THREE.BufferGeometry();GH.setAttribute('position',new THREE.Float32BufferAttribute(hp,3));GH.setIndex(hi);GH.computeVertexNormals();cab.add(new THREE.Mesh(GH,mCab));
-sup(160,40,(u,v)=>{const an=u*2*PI,c=Math.cos(an),f=Math.min(1,Math.max(0,(c-.2)/.7)),fr=f*f*(3-2*f),lim=1.9-1.08*fr+.09*Math.abs(Math.sin(an))*fr,th=v*lim,sn=Math.sin(th);return[Math.sin(an)*sn*.0875,.116+Math.cos(th)*.123,c*sn*(c>0?.0955:.101)-.002]},mCab,cab);
+// ---- cabelo molhado: mechas onduladas em três tons ----
+const tons=[[0x1d1a16,.34],[0x3d3830,.3],[0x6e685d,.28]].map(([c,r])=>({m:new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:.2,side:THREE.DoubleSide}),p:[],i:[]}));
+function fio(pts,larg,lado,tom,onda,fase,amp){const c=new THREE.CatmullRomCurve3(pts),n=48,T=tons[tom],k0=T.p.length/3,L=c.getLength();for(let j=0;j<=n;j++){const t=j/n,p=c.getPoint(t),w=larg*(1-t*.75),a=amp*Math.min(1,t*2.2),an=t*L*onda+fase;p.x+=Math.sin(an)*a;p.z+=Math.cos(an*.9)*a*.6;T.p.push(p.x-lado.x*w,p.y,p.z-lado.z*w,p.x+lado.x*w,p.y,p.z+lado.z*w)}for(let j=0;j<n;j++){const k=k0+j*2;T.i.push(k,k+1,k+2,k+1,k+3,k+2)}}
+function mecha(pts,n,abre,amp){const fase=E(0,6),onda=E(130,210),base=R()<.65?0:1;for(let k=0;k<n;k++){const dx=E(-1,1)*abre,dz=E(-1,1)*abre*.7,corte=E(-.03,.03);
+ const q=pts.map((p,i)=>{const f=i/(pts.length-1),e=.15+.85*Math.sin(PI*Math.min(1,f*.8+.1));return V(p.x+dx*e,p.y+(i===pts.length-1?corte:0),p.z+dz*e)});
+ fio(q,E(.00022,.0007),V(Math.abs(pts[2].z)>Math.abs(pts[2].x)?1:0,0,Math.abs(pts[2].z)>Math.abs(pts[2].x)?0:1),R()<.07?2:R()<.7?base:1,onda,fase+E(-.5,.5),amp*E(.7,1.3))}}
+// frente: repartido ao meio, cai pelos lados do rosto até o peito
+for(const l of[-1,1])for(let k=0;k<36;k++){const t=k/35,j=E(-.004,.004),abre=.036+.03*R();
+ mecha([V(l*E(.001,.006),.236-.012*t*t,.062-.075*t),V(l*(.03+.012*R())+j,.222-.012*t,.084-.065*t),V(l*(abre+.018)+j,.168,.078-.062*t),V(l*(.07+.016*R()),.1,.062-.055*t),V(l*(.069+.024*R()),.015,.058-.04*t),V(l*(.07+.05*R()),-.075,.082-.03*t),V(l*(.055+.075*R()),E(-.27,-.12),E(.112,.13)-.02*t)],20,.0075,.0042)}
+// laterais e costas
+for(let k=0;k<75;k++){const an=E(1.35,2*PI-1.35),s=Math.sin(an),c=Math.cos(an),larg=E(.09,.112);
+ mecha([V(s*.008,.236,c*.05),V(s*.068,.214,c*.082),V(s*.095,.13,c*.104),V(s*larg,.03,c*.1-.01),V(s*E(.1,.135),-.08,c<-.2?E(-.13,-.1):c*.07),V(s*E(.08,.15),E(-.36,-.18),c<-.2?E(-.145,-.11):E(-.04,.05))],14,.009,.0048)}
+// mechas finas soltas sobre o rosto
+for(const[x0,x1,y1]of[[-.008,-.05,.02],[-.015,-.061,-.1],[.013,.055,.04],[.02,.06,-.07],[-.004,-.04,.1]])mecha([V(x0*.4,.234,.062),V(x0,.212,.093),V((x0+x1)/2,.17,.098),V(x1,.11,.093),V(x1*1.1,y1,.092)],4,.0035,.0025);
+for(const T of tons){const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.Float32BufferAttribute(T.p,3));G.setIndex(T.i);G.computeVertexNormals();cab.add(new THREE.Mesh(G,T.m))}
+const tCouro=tela(1024,512,'#1a1713',(x,w,h)=>{for(let i=0;i<2600;i++){const X=R()*w;x.strokeStyle=`rgba(${R()<.2?'120,112,98':'58,52,44'},${E(.2,.7)})`;x.lineWidth=E(.5,2);x.beginPath();x.moveTo(X,0);x.bezierCurveTo(X+E(-12,12),h*.35,X+E(-20,20),h*.65,X+E(-26,26),h);x.stroke()}});
+const mCab=new THREE.MeshStandardMaterial({map:tCouro,bumpMap:tCouro,bumpScale:.002,roughness:.35,metalness:.15,side:THREE.DoubleSide});
+sup(160,40,(u,v)=>{const an=u*2*PI,c=Math.cos(an),f=Math.min(1,Math.max(0,(c-.55)/.42)),fr=f*f*(3-2*f),lim=1.9-1.24*fr+.12*Math.abs(Math.sin(an))*fr,th=v*lim,sn=Math.sin(th);return[Math.sin(an)*sn*.0875,.116+Math.cos(th)*.123,c*sn*(c>0?.0955:.101)-.002]},mCab,cab);
 g.traverse(o=>{if(o.isMesh)o.castShadow=o.receiveShadow=false});
 return{g,n:{cabeca:cab,rosto}}}
