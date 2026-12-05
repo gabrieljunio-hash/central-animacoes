@@ -3,4 +3,4 @@
 - `n.porta(a)`: porta abre devagar (0..1) · `n.apagao(on)` · `n.upd(t)` (cortinas)
 - Aparição: posição (0, 0, -2.7), `rotation.y = PI` (olhando a janela).
 
-Estado: aguardando aprovação.
+Estado: aprovado.
