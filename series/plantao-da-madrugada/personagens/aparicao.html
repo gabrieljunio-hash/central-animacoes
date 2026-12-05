@@ -13,6 +13,6 @@ window.vista=(n,e={})=>{const v=vistas[n];o.n.rosto(e);cam.position.set(v[0],v[1
 const nav=document.querySelector('nav');let atual='Frente',exp={};
 const b=(t,f)=>nav.append(Object.assign(document.createElement('button'),{textContent:t,onclick:()=>{f();vista(atual,exp)}}));
 for(const n in vistas)b(n,()=>atual=n);
-for(const[t,e]of[['Neutro',{}],['Deformado',{deforme:1}],['Sorriso',{deforme:1,sorriso:1,boca:.15}],['Grito',{deforme:1,boca:1}]])b(t,()=>exp=e);
+for(const[t,e]of[['Neutro',{}],['Sorriso',{sorriso:1}],['Grito',{boca:1}]])b(t,()=>exp=e);
 vista('Frente');
 </script></html>
