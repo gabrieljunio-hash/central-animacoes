@@ -5,11 +5,11 @@ export function criarCachorro(THREE, { cor = 0x9a7a52, cor2 = 0x5d4630, filhote 
   const g = new THREE.Group(), n = {}; g.name = 'cachorro';
   const C = new THREE.Color(cor), C2 = new THREE.Color(cor2), CL = C.clone().lerp(new THREE.Color(0xc8b896), .45), ESC = C2.clone().multiplyScalar(.45);
   // pelagem lisa: só as cores por vértice, sem textura nem fios
-  const mPelo = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .95 });
+  const mPelo = new THREE.MeshStandardMaterial({ color: 0xb4aea6, vertexColors: true, roughness: .95 });
 
   // superfície contínua: seções [x,y,z,raioX,raioY]; corDe(x,y,z,seno) dá a cor
   function loft(pai, secs, corDe) {
-    const N = 28, curva = new THREE.CatmullRomCurve3(secs.map(s => new THREE.Vector3(s[0], s[1], s[2]))), M = (secs.length - 1) * 8;
+    const N = 40, curva = new THREE.CatmullRomCurve3(secs.map(s => new THREE.Vector3(s[0], s[1], s[2]))), M = (secs.length - 1) * 16;
     const comprimento = curva.getLength(), volta = Math.max(1, Math.round(6.28 * Math.max(...secs.map(p => (p[3] + p[4]) / 2)) / .26));
     const pos = [], col = [], uv = [], idx = [], X = new THREE.Vector3(1, 0, 0);
     for (let i = 0; i <= M; i++) {
