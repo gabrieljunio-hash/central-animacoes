@@ -23,10 +23,10 @@ function iniciar() {
   const sala = criarSalaCachorros(THREE), n = sala.n; scene.add(sala.g);
   const dogs = [[{}, -.35, -1.2, .25], [{ cor: 0xc9b08a, cor2: 0x7a5c3a, filhote: true, seed: 11 }, .25, -.95, -.35], [{ cor: 0x4a3a2c, cor2: 0x2a2018, filhote: true, seed: 23 }, -.75, -.75, .7]].map(([o, x, z, ry]) => { const d = criarCachorro(THREE, o); d.g.position.set(x, 0, z); d.g.rotation.y = ry; scene.add(d.g); return d; });
   let pose = 'pe';
-  scene.add(new THREE.HemisphereLight(0x7f93c8, 0x1a1610, .5));
-  const lanterna = new THREE.SpotLight(0xffe2a8, 38, 16, .46, .75, 1.6); lanterna.position.set(.2, -.2, 0); lanterna.target.position.set(0, -.1, -3); camera.add(lanterna, lanterna.target);
+  scene.add(new THREE.HemisphereLight(0x7f93c8, 0x4a4438, 1.1));
+  const lanterna = new THREE.SpotLight(0xffe2a8, 7, 16, .7, 1, 1.4); lanterna.position.set(.2, -.2, 0); lanterna.target.position.set(0, 0, -3); camera.add(lanterna, lanterna.target);
   const ctl = new OrbitControls(camera, renderer.domElement); ctl.enableDamping = true;
-  const VISTAS = { Grupo: [[.3, 1.1, .9], [-.2, .25, -1.1]], Lado: [[1.3, .55, -1.1], [-.35, .3, -1.1]], Perto: [[.05, .62, -.35], [-.25, .45, -1]], Filhote: [[.55, .4, -.35], [.2, .17, -.95]] };
+  const VISTAS = { Grupo: [[.3, 1.1, .9], [-.2, .25, -1.1]], Lado: [[.85, .5, -.7], [-.35, .3, -1.2]], Perto: [[.05, .62, -.35], [-.25, .45, -1]], Filhote: [[.55, .4, -.35], [.2, .17, -.95]] };
   function vista(k) { camera.position.set(...VISTAS[k][0]); ctl.target.set(...VISTAS[k][1]); ctl.update(); }
   const bt = (t, fn) => { const b = document.createElement('button'); b.textContent = t; b.onclick = fn; document.querySelector('nav').appendChild(b); };
   for (const k in VISTAS) bt(k, () => vista(k));
