@@ -49,7 +49,7 @@ function mundo(k){
   if(k==='rec')M.reset=()=>{[M.n.d1,M.n.d2,M.n.d3].forEach(d=>d.position.z=-5.7);M.n.puxar(0);M.n.hora(20);M.dogs.visible=false;M.aneis.visible=false};
   if(k==='cor')M.reset=()=>{M.n.fim(0)};
   if(k==='qua')M.reset=()=>{M.ap.g.visible=true;M.ap.g.position.set(0,0,-2.7);M.ap.g.rotation.y=Math.PI;M.ap.n.cabeca.rotation.y=0;M.ap.n.rosto({boca:0,sorriso:0});M.n.porta(0);M.n.apagao(false);if(M.sombra)M.sombra.visible=false;M.aneis.visible=false};
-  if(k==='fac')M.reset=()=>{M.car.g.visible=true;M.car.n.porta(0);M.n.janela.visible=false;M.n.janela.material.color.setHex(0x7fa6ff);M.n.portas(0);if(M.sil)M.sil.visible=false;if(M.chave)M.chave.visible=false};
+  if(k==='fac')M.reset=()=>{M.car.g.visible=true;M.car.n.porta(0);M.n.janela.visible=false;M.n.janela.material.color.setHex(0x7fa6ff);M.n.portas(0);if(M.n.portao)M.n.portao(0);if(M.sil)M.sil.visible=false;if(M.chave)M.chave.visible=false};
   window.mundos=mundos;return M}
 window.W_=W;
 // sobreposição: vinheta + granulação + chuva na janela
@@ -59,13 +59,13 @@ function pos(o){ // névoa fraca, vinheta e grão
    const gb=ctx.createLinearGradient(0,H*.45,0,H);gb.addColorStop(0,'rgba(140,160,185,0)');gb.addColorStop(1,'rgba(140,160,185,.035)');ctx.fillStyle=gb;ctx.fillRect(0,0,W,H);
    for(let i=0;i<7;i++){const x=Rq()*W,y=H*(.25+Rq()*.7),r=W*(.5+Rq()*.7);const g2=ctx.createRadialGradient(x,y,0,x,y,r);g2.addColorStop(0,'rgba(150,170,195,.03)');g2.addColorStop(1,'rgba(150,170,195,0)');ctx.fillStyle=g2;ctx.fillRect(0,0,W,H)}}
   const g=ctx.createRadialGradient(W/2,H/2,H*.25,W/2,H/2,H*.75);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.55)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-  let s=(parseInt(o.n)||3)*977+5;const R=()=>{s=(s*16807)%2147483647;return s/2147483647};
+  let s=(parseInt(o.gr||o.n)||3)*977+5;const R=()=>{s=(s*16807)%2147483647;return s/2147483647};
   {const gm=ctx.createLinearGradient(0,H*.4,0,H);gm.addColorStop(0,'rgba(150,175,205,0)');gm.addColorStop(1,'rgba(150,175,205,.08)');ctx.fillStyle=gm;ctx.fillRect(0,0,W,H);for(let i=0;i<7;i++){const x=R()*W,y=H*(.25+R()*.6),r=W*(.5+R()*.6),g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba(165,185,210,.045)');g.addColorStop(1,'rgba(165,185,210,0)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}}
   for(let i=0;i<W*H/40;i++){ctx.fillStyle=`rgba(${R()<.5?255:0},${R()<.5?255:0},${R()<.5?255:0},${R()*.09})`;ctx.fillRect(R()*W,R()*H,1.4,1.4)}
   if(o.chuvaJanela){ctx.strokeStyle='rgba(170,195,230,.35)';ctx.lineWidth=Math.max(1,W/540);for(let i=0;i<220;i++){const x=R()*W,y=R()*H,l=H*.03+R()*H*.12;ctx.globalAlpha=.15+R()*.4;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+l*.04,y+l);ctx.stroke()}
     for(let i=0;i<70;i++){const x=R()*W,y=R()*H,r=W*(.004+R()*.01);ctx.globalAlpha=.3;ctx.fillStyle='rgba(190,210,240,.35)';ctx.beginPath();ctx.ellipse(x,y,r,r*1.5,0,0,7);ctx.fill();ctx.fillStyle='rgba(255,255,255,.4)';ctx.fillRect(x-r*.3,y-r*.6,r*.4,r*.4)}ctx.globalAlpha=1}
 }
-// poça com anéis (não usada nos frames aprovados do EP5)
+// anéis na água (goteira)
 function aneis(M,cx,cz,t){M.aneis.clear();M.aneis.visible=true;
   const tx=textura(512,512,(g,w,h)=>{g.clearRect(0,0,w,h);const gr=g.createRadialGradient(w/2,h/2,10,w/2,h/2,w/2);gr.addColorStop(0,'rgba(4,8,14,.55)');gr.addColorStop(.6,'rgba(4,8,14,.35)');gr.addColorStop(1,'rgba(4,8,14,0)');g.fillStyle=gr;g.fillRect(0,0,w,h);
     [38,78,122,170,215].forEach((r,i)=>{g.strokeStyle=`rgba(140,160,185,${.38-i*.07})`;g.lineWidth=2-i*.2;g.beginPath();g.ellipse(w/2,h/2,r,r*.98,0,0,7);g.stroke()});
@@ -85,10 +85,10 @@ window.render=function(d){
   if(M.sil&&M.n.janela)M.sil.visible=!!d.sil&&M.n.janela.visible;
   if(M.n&&M.n.upd)M.n.upd(t,true);
   if(M.car&&M.car.n.upd)M.car.n.upd(t,true);
-  po.visible=!d.semPo;poeira(parseInt(d.n)||1);
+  po.visible=!d.semPo;poeira(parseInt(d.poSeed||d.n)||1);if(d.poT!=null){const a=poG.attributes.position;for(let i=0;i<poN;i++)a.setXYZ(i,a.getX(i)+Math.sin(d.poT*.9+i)*.06,a.getY(i)+Math.sin(d.poT*.6+i*1.7)*.05-((d.poT*.03+i*.07)%1.6)+.4,a.getZ(i));a.needsUpdate=true}
   renderer.toneMappingExposure=d.exp||1.15;
   renderer.render(M.s,camera);
-  ctx.drawImage(renderer.domElement,0,0);pos(d);
+  ctx.drawImage(renderer.domElement,0,0);pos(d);if(d.fade>0){ctx.fillStyle='rgba(0,0,0,'+Math.min(1,d.fade)+')';ctx.fillRect(0,0,W,H)}
   return true};
-import { DEF } from './cenas.js';window.DEF=DEF;window.pronto=true;
+import { DEF } from './cenas.js';window.DEF=DEF;import { quadro,TOTAL,segmentos,PLANOS_INFO } from './video-ep05.js';window.quadro=quadro;window.TOTAL=TOTAL;window.segmentos=segmentos;window.PLANOS_INFO=PLANOS_INFO;window.pronto=true;
 </script></body></html>

@@ -1,0 +1,76 @@
+// EP5 · planos mesclados (cenas 1–15) com movimentos e transições de câmera.
+// Curvas = presets do "Editor de Curvas": cubic-bezier(x1,y1,x2,y2) da curva de valor.
+export const CURVAS={pico:[.825,0,.15,1],pico_suave:[.695,0,.29,1],arranque:[1,0,.75,1],freio:[.35,0,0,1],geo:[.37,0,.33,.98],easy:[1/3,0,2/3,1],suave:[.4,0,.2,1],in:[.42,0,1,1],out:[0,0,.58,1],linear:[1/3,1/3,2/3,2/3]};
+export function ease(nome,u){const c=CURVAS[nome]||CURVAS.easy;if(u<=0)return 0;if(u>=1)return 1;const [x1,y1,x2,y2]=c;let lo=0,hi=1;const X=s=>3*(1-s)*(1-s)*s*x1+3*(1-s)*s*s*x2+s*s*s;for(let i=0;i<40;i++){const m=(lo+hi)/2;if(X(m)<u)lo=m;else hi=m}const s=(lo+hi)/2;return 3*(1-s)*(1-s)*s*y1+3*(1-s)*s*s*y2+s*s*s}
+const R=(a,b,x)=>Math.min(1,Math.max(0,(x-a)/(b-a)));
+const lerp=(a,b,t)=>a+(b-a)*t, lv=(A,B,t)=>A.map((x,i)=>lerp(x,B[i],t));
+const quad=(A,C,B,e)=>A.map((x,i)=>(1-e)*(1-e)*x+2*(1-e)*e*C[i]+e*e*B[i]);
+const CUR='pico_suave';
+const HD=(H,x,y,z,rx=0)=>{H.mD.visible=true;H.mD.position.set(x,y,z);H.mD.rotation.set(rx,0,0)};
+const HE=(H,x,y,z,rx=0)=>{H.mE.visible=true;H.mE.position.set(x,y,z);H.mE.rotation.set(rx,0,0)};
+const DOGS=(M,t)=>{M.dogs.visible=true;M.dogs.position.set(-3.0,0,-3.0);M.mae.g.position.set(0,0,0);M.f1.g.position.set(-.5,0,.2);M.f2.g.position.set(.1,0,.78);M.f2.g.rotation.y=Math.PI;
+  M.mae.n.pose('sentado',t);M.f1.n.pose('sentado',t);M.f2.n.pose('comendo',t);M.tig.position.set(.1,.025,.5);M.rac.position.set(.1,0,.5)};
+const fachada=(M,x)=>{M.car.g.visible=false;M.n.janela.visible=true;if(x)x(M)};
+const A=(p,l,fov)=>({p,l,fov});
+const push=(a,k=.04)=>({p:a.p.map((x,i)=>lerp(x,a.l[i],k)),l:a.l,fov:a.fov*(1-k)});
+const K=(t,a,o={})=>({t,A:a,...o});
+// poses de chegada (as mesmas dos frames aprovados)
+const P={q1:A([-.5,.95,1.4],[0,1.55,-3.2],50),q1f:A([-.1,1.25,.3],[0,1.55,-3.2],42),
+ c2:A([0,1.4,-6.5],[0,1.4,-12],42),c2f:A([0,1.4,-5.8],[0,1.4,-12],40),
+ f3:A([0,1.6,-4],[0,5.5,-25],62),f3d:A([0,1.65,-5.4],[0,6.4,-25],58),f4:A([0,2.0,-12],[-2.6,9.2,-25],34),
+ f5:A([0,1.7,-8],[3.2,4.6,-12],50),f6:A([0,1.5,-15.2],[0,1.5,-18],60),f7:A([0,1.6,-20.5],[0,1.9,-25],55),
+ f8:A([.2,1.55,-23.3],[0,1.4,-25],55),f9:A([0,1.6,-21.8],[0,1.5,-26],60),f9f:A([0,1.6,-24.4],[0,1.5,-27.5],52),
+ r10:A([.95,1.45,-4.6],[1.02,.85,-5.7],62),r11:A([0,1.6,3],[-.3,1.2,-4],70),r12:A([-1.2,1.5,.2],[-3,.4,-3],72),
+ r13:A([-1.9,.45,-2.5],[-2.9,.05,-2.5],40),r14:A([-2.4,.9,-.7],[-3,.35,-3],62),r15:A([-3.0,.55,-1.7],[-3,.38,-3],44)};
+const W45=A([0,2.6,-4],[0,5.2,-25],74), W67=A([0,3.2,-9],[0,3.5,-25],75), W1011=A([.4,2.4,-.5],[.1,1.2,-5],85);
+// ---- PLANOS (duração em s; 2–4 s ação rápida, 5–8 s suspense/emoção)
+export const PLANOS=[
+ {id:'quarto',cenas:'1',dur:5,w:'qua',exp:1.0,keys:[K(0,P.q1),K(5,P.q1f,{curva:'easy'})]},
+ {id:'porta',cenas:'2',dur:2,w:'cor',exp:.55,keys:[K(0,P.c2),K(2,P.c2f,{curva:'easy'})],fadeOut:[1.7,2.0],
+   setup:(M,H,lt)=>{M.n.bater(lt-.8)},shake:lt=>{const d=lt-1.02;return d>0?.035*Math.exp(-d*9)*Math.sin(d*55):0}},
+ {id:'fachada',cenas:'3+4',dur:4,w:'fac',exp:1.15,semPo:1,fadeIn:.25,keys:[K(0,P.f3),K(1.4,P.f3d,{curva:'easy'}),K(4,P.f4,{curva:CUR})],
+   setup:(M)=>{fachada(M,M=>M.car.n.farois(false))}},
+ {id:'portao-portas',cenas:'6+7',dur:4,w:'fac',exp:1.15,semPo:1,desde:true,
+   keys:[K(1.0,P.f6,{curva:CUR,W:W45}),K(1.6,push(P.f6),{curva:'easy'}),K(4,P.f7,{curva:CUR,W:W67,ex:1.6})],
+   setup:(M,H,lt)=>{fachada(M);M.n.portao(ease('easy',R(1.6,3.0,lt)))}},
+ {id:'mao-porta-escuridao',cenas:'8+9',dur:5,w:'fac',exp:1.5,semPo:1,desde:true,fadeOut:[4.5,5.0],
+   keys:[K(.7,P.f8,{curva:CUR,ex:1.5,li:9}),K(1.6,push(P.f8),{curva:'easy'}),K(3.2,P.f9,{curva:CUR,ex:1.3,li:12}),K(5,P.f9f,{curva:'easy'})],
+   setup:(M,H,lt)=>{fachada(M);M.n.portao(1);M.n.portas(.04+.71*ease('easy',R(.9,3.6,lt)));
+     let y=-.2-(1-ease('out',R(0,.6,lt)))*.5;if(lt>2.2)y=-.2-ease('in',R(2.2,2.9,lt))*.5;if(y>-.68)HD(H,.05,y,-.5,.1)}},
+ {id:'gaveta-lanterna',cenas:'10+11',dur:4,w:'rec',exp:1.3,fadeIn:.3,
+   keys:[K(0,P.r10,{ex:1.3}),K(1.1,push(P.r10),{curva:'easy'}),K(3.3,P.r11,{curva:CUR,W:W1011,ex:1.15}),K(4,push(P.r11),{curva:'easy'})],
+   lant:lt=>38*(lt<2.9?0:lt<2.95?1:lt<3.0?.2:lt<3.1?1:lt<3.15?.4:1),
+   setup:(M,H,lt)=>{M.n.d3.position.z=-5.7+.3*ease('easy',R(.2,1.0,lt));
+     if(lt<1.9){M.n.lt.visible=true;M.n.lt.position.y=.0+.12*ease('easy',R(1.2,1.8,lt))}else M.n.lt.visible=false;
+     if(lt<1.9){HD(H,.1,-.28-(1-ease('out',R(0,.35,lt)))*.35-ease('in',R(1.5,1.9,lt))*.4,-.5,.3)}
+     if(lt>2.0)HE(H,-.1,-.2-(1-ease('out',R(2.0,2.9,lt)))*.5,-.38,.15)}},
+ {id:'cachorros',cenas:'12',dur:3,w:'rec',exp:1.15,desde:true,keys:[K(.8,P.r12,{curva:CUR,li:14}),K(3,push(P.r12),{curva:'easy'})],lant:1,
+   setup:(M,H,lt,T)=>{M.n.d3.position.z=-5.4;M.n.lt.visible=false;DOGS(M,T)}},
+ {id:'familia',cenas:'13+14+15',dur:6,w:'rec',exp:1.15,desde:true,lant:1,
+   keys:[K(.8,P.r13,{curva:CUR,li:8}),K(2.0,push(P.r13),{curva:'easy'}),K(3.6,P.r14,{curva:CUR,li:9}),K(4.2,push(P.r14),{curva:'easy'}),K(6,P.r15,{curva:'easy',li:7})],
+   setup:(M,H,lt,T)=>{M.n.d3.position.z=-5.4;M.n.lt.visible=false;DOGS(M,T)}},
+];
+// monta chaves absolutas: quando o plano continua no mesmo cenário (desde:true) a câmera sai da pose final do plano anterior
+let t0=0;PLANOS.forEach((p,i)=>{p.t0=t0;t0+=p.dur;const prev=i?PLANOS[i-1]:null;p.mesmo=!!(p.desde&&prev&&prev.w===p.w);
+  p.K=p.keys.map(k=>({...k}));
+  if(p.mesmo){const f=prev.K[prev.K.length-1];p.K.unshift({t:0,A:f.A,ex:f.ex,li:prev.lantFim??f.li})}
+  let ex=p.exp,li=0;p.K.forEach((k,j)=>{if(k.ex==null)k.ex=ex;ex=k.ex;if(k.li==null)k.li=li;li=k.li});
+  p.lantFim=p.lant&&typeof p.lant==='function'?p.lant(p.dur):null});
+export const TOTAL=t0;
+function pose(p,lt){const K=p.K;if(lt<=K[0].t)return {...K[0].A,e:0,ex:K[0].ex,li:K[0].li};
+  for(let i=0;i<K.length-1;i++){const a=K[i],b=K[i+1];if(lt<=b.t){const u=(lt-a.t)/(b.t-a.t),e=ease(b.curva||'easy',u);let o;
+    if(b.W){const ctl=(k)=>Array.isArray(a.A[k])?a.A[k].map((x,j)=>2*b.W[k][j]-.5*(x+b.A[k][j])):2*b.W[k]-.5*(a.A[k]+b.A[k]);const q=k=>Array.isArray(a.A[k])?quad(a.A[k],ctl(k),b.A[k],e):(1-e)*(1-e)*a.A[k]+2*(1-e)*e*ctl(k)+e*e*b.A[k];o={p:q('p'),l:q('l'),fov:q('fov')}}
+    else o={p:lv(a.A.p,b.A.p,e),l:lv(a.A.l,b.A.l,e),fov:lerp(a.A.fov,b.A.fov,e)};
+    return {...o,e,ex:lerp(a.ex,b.ex,e),li:lerp(a.li,b.li,e)}}}
+  const z=K[K.length-1];return {...z.A,e:1,ex:z.ex,li:z.li}}
+export function quadro(T,f){
+  let i=PLANOS.length-1;for(let j=0;j<PLANOS.length;j++)if(T<PLANOS[j].t0+PLANOS[j].dur){i=j;break}
+  const p=PLANOS[i],lt=Math.min(p.dur,T-p.t0),ps=pose(p,lt),sh=p.shake?p.shake(lt):0;
+  const pp=[ps.p[0]+Math.sin(T*1.3)*.004,ps.p[1]+Math.sin(T*2.1+.5)*.004+sh,ps.p[2]],ll=[ps.l[0],ps.l[1]+sh*.6,ps.l[2]];
+  let lantI=0;if(p.lant){lantI=typeof p.lant==='function'?p.lant(lt):ps.li}
+  let fade=0;if(p.fadeOut)fade=R(p.fadeOut[0],p.fadeOut[1],lt);if(p.fadeIn)fade=Math.max(fade,1-R(0,p.fadeIn,lt));
+  return {w:p.w,n:String(i+1),gr:f,poSeed:(i+1)*13,poT:T,semPo:!!p.semPo,p:pp,l:ll,fov:ps.fov,roll:Math.sin(T*.8)*.0025,t:T+.001,exp:ps.ex,lant:lantI>.01,lantI,fade,setup:(M,H)=>{if(p.setup)p.setup(M,H,lt,T)}};
+}
+// segmentos de movimento de câmera (para o som de "whoosh" sincronizado)
+export function segmentos(){const o=[];PLANOS.forEach(p=>{for(let i=0;i<p.K.length-1;i++){const a=p.K[i],b=p.K[i+1];const d=Math.hypot(...b.A.p.map((x,j)=>x-a.A.p[j]))+Math.abs(b.A.fov-a.A.fov)*.05;if(d>.3&&b.curva&&b.curva!=='easy')o.push({t0:p.t0+a.t,t1:p.t0+b.t,curva:b.curva,d,zoom:!!b.W})}});return o}
+export const PLANOS_INFO=()=>PLANOS.map(p=>({id:p.id,cenas:p.cenas,t0:p.t0,dur:p.dur}));
