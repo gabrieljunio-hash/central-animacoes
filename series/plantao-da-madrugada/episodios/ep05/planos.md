@@ -1,5 +1,5 @@
 # EP5 — planos (cenas mescladas)
-Regras: ação rápida 2–4 s; suspense/emoção 5–8 s. Transição = arrasto de câmera ou zoom que abre o cenário e fecha no objetivo (curva Pico suave do Editor de Curvas). Corte seco só quando necessário.
+Regras: ação rápida 2–4 s; suspense/emoção 5–8 s. Transição = arrasto de câmera ou zoom que abre o cenário e fecha no objetivo (curva Pico suave do Editor de Curvas). Corte seco só quando necessário. Regras completas em `estilo/REGRAS-VIDEO.md`.
 
 ## Página 1 — cenas 1–15 (aprovada, 33 s)
 | Plano | Cenas | Tempo | Duração | O que acontece |
@@ -15,14 +15,17 @@ Regras: ação rápida 2–4 s; suspense/emoção 5–8 s. Transição = arrasto
 
 Cortes: só 1→2 (do roteiro). Trocas de cenário 2→3 e 9→10 passam pelo preto.
 
-## Página 2 — cenas 16–30 (aguardando aprovação, ~27 s)
-| Plano | Cenas | Duração | O que acontece | Transição de entrada |
+## Página 2 — cenas 16–30 (aprovada, 27,5 s)
+Cenas 23, 24 e 25 (rádio, relógio 10h30 e chão) foram tiradas; da espera fica só o zoom no relógio da meia-noite com o tique-taque.
+| Plano | Cenas | Tempo | Duração | O que acontece |
 |--|--|--|--|--|
-|cachorros-alerta|16+17|5 s|filhote comendo; a mãe levanta a cabeça e olha para o corredor (gancho, suspense)|arrasto, vem do close na mãe|
-|banco|18+19|3 s|banco no canto; a mão puxa o banco|arrasto dos cachorros até o banco|
-|espera-1|20+21+22|5 s|relógio 8h, câmera vai à janela com chuva e volta ao relógio, que marca 9h|arrasto|
-|espera-2|23+24+25+26|6 s|rádio no balcão, relógio 10h30, chão com os frascos, zoom no relógio da meia-noite (suspense)|arrasto, termina em zoom|
-|batida|27+28|4 s|fim do corredor, porta entreaberta com luz vermelha; a porta bate com tremor|corte necessário (outro cenário), pelo preto|
-|vira-corredor|29+30|4 s|o olhar vira do relógio para as portas do corredor; lanterna erguida ilumina o corredor|arrasto na recepção; entra no corredor pelo preto|
+|cachorros-alerta|16+17|0–5 s|5 s|filhote comendo; a mãe levanta a cabeça e olha para o corredor (suspense)|
+|banco|18+19|5–8 s|3 s|arrasto até o banco; a mão puxa|
+|espera-1|20+21+22|8–13 s|5 s|relógio 8h, janela com chuva (só no vidro) e volta ao relógio, 9h|
+|zoom-meia-noite|26|13–18 s|5 s|zoom que abre a recepção e fecha no relógio da meia-noite; ponteiros correm, tique-taque|
+|batida|27+28|18–22 s|4 s|corredor com luz vermelha; a porta bate com tremor (corte pelo preto)|
+|vira-recepcao|29|22–24,5 s|2,5 s|o olhar vira do relógio para as portas; lanterna acende piscando|
+|corredor-lanterna|30|24,5–27,5 s|3 s|corredor com a lanterna erguida, passos lentos (entra pelo preto)|
 
-Som previsto: tique-taque do relógio, estática do rádio, chuva na janela, porta batendo, passos e a lanterna iluminando o corredor.
+## Páginas 3 e 4 — cenas 31–45 e 46–60
+A definir (propor planos mesclados e aprovar antes de animar). Cenas e poses de referência: `cenas.md` e `ferramentas/frames-ep05/cenas.js` (frames aprovados).

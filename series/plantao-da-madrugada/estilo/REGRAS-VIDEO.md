@@ -3,10 +3,20 @@
 ## Processo
 1. Aprovar a lista de cenas.
 2. Criar 1 frame por cena para aprovação.
-3. Animar. Áudio narrado e legenda são feitos pelo autor **depois** da animação pronta.
+3. Mesclar cenas parecidas em **planos** e aprovar a página de planos (15 cenas por página; 60 cenas = 4 páginas, ver `episodios/epXX/planos.md`).
+4. Animar com movimentos, transições e efeitos sonoros (`ferramentas/frames-ep05/`). Áudio narrado e legenda são feitos pelo autor **depois** da animação pronta.
+
+## Ritmo (substitui o "1 cena a cada 1,5 s")
+- Ação rápida: **2 a 4 s**. Suspense ou emoção: **5 a 8 s**, quando necessário.
+- Cenas parecidas ou repetidas viram um único plano. Se a mesma cena se repete, o personagem **olha para outro detalhe que faça sentido**, sem inventar elementos novos.
+
+## Transições
+- **Corte seco só quando necessário** (troca de cenário, e aí passando pelo preto).
+- Entre detalhes do mesmo cenário: **arrasto de câmera** (a câmera vai de um detalhe ao outro).
+- **Zoom que abre o cenário**: afasta para mostrar o ambiente e depois aproxima do objetivo da cena.
+- Velocidade sempre em curva do "Editor de Curvas": começa um pouco lenta, rápida no meio, termina lenta (preset **Pico suave**; os outros presets estão em `video-ep05.js`, `CURVAS`).
 
 ## Cenas
-- Uma cena nova a cada **1,5 s**, sempre coerente com a anterior.
 - A cena pode ser um close de um objeto ou detalhe da cena anterior.
 - Usar ganchos que dão uma amostra da próxima cena, com **zoom lento** no item em destaque.
 - **Sem animar deslocamentos** (andar, levantar a mão para pegar algo). Quem se move é a câmera: zoom ou direção do olhar.
@@ -14,6 +24,16 @@
 - Movimentos sempre simples, e **pelo menos um item se mexendo em cada cena** (de cortina balançando a puxar a lanterna).
 
 ## Imagem (todo episódio)
-Iluminação · postes de luz · janelas azuis · neblina · chuva · gotas · respingos · anéis na água · pós-processamento · glow · contraste · granulação de filme.
+Iluminação · postes de luz · janelas azuis · **névoa fraca em tudo** · **poucos flocos de poeira flutuando** (menos nas cenas externas) · chuva · gotas · respingos · pós-processamento · glow · contraste · granulação de filme.
 
-Dentro do hospital a chuva aparece nas janelas e goteiras. Mãos: ver `ESTILO.md`.
+- Dentro do hospital a chuva aparece **só no vidro das janelas**, nunca na tela inteira. Sem goteiras nem anéis na água no chão. A chuva fica contínua até o fim.
+- Janela acesa da fachada: silhueta parecida com a aparição, **só da cintura para cima** (pés no chão do quarto). No EP5 só nas cenas 54, 55, 59 e 60 (não nas 3 e 4).
+- Aparição na direção da porta quando ela bloqueia a saída (EP5, cenas 49 a 52); some no apagão (52).
+- Celular desligado no final do EP5.
+- Mãos: ver `ESTILO.md`.
+
+## Som
+- Efeitos sonoros sintetizados e sincronizados com o vídeo: ambiente, chuva, trovão, portas, passos, lanterna, cachorros e um "whoosh" em cada arrasto ou zoom, no ritmo da curva (`som_ep05.py`, `som_ep05_p2.py`).
+
+## Ferramentas (reutilizar, atualizar em vez de recriar)
+- `ferramentas/frames-ep05/`: `video-ep05.js` (planos, câmera, curvas; página escolhida por `?p=`), `frames.html`, `rodar_video.js`, `lote.sh`, `info.js` e os scripts de som. Nova página de planos = novo array `PLANOSn` no `video-ep05.js`.
