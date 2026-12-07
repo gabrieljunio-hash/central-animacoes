@@ -4,6 +4,9 @@
 - **Respostas curtas e resumidas**: diga o que foi feito, o que falta e a pergunta necessária, sem relatório longo nem repetir o que já foi dito.
 - Ao reportar erro, dizer a causa em uma frase e o que será feito.
 
+## Planos de cena (obrigatório)
+Todo plano é escrito no formato **Plano / Ação única / Câmera / Atuação-física / VFX / Áudio**, com foco em emoção e suspense (segurar, esconder, silêncio antes da revelação). Ler `estilo/PROMPT-PLANOS.md` antes de criar planos de qualquer episódio. Isso tem prioridade sobre as durações e transições da seção Ritmo/Transições abaixo quando houver conflito.
+
 ## Processo
 1. Aprovar a lista de cenas.
 2. Criar 1 frame por cena para aprovação.
