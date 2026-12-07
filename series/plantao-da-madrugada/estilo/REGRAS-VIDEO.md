@@ -1,10 +1,15 @@
 # Regras de vídeo (a partir do EP5)
 
+## Respostas do Claude (vale para toda conversa sobre o projeto)
+- **Respostas curtas e resumidas**: diga o que foi feito, o que falta e a pergunta necessária, sem relatório longo nem repetir o que já foi dito.
+- Ao reportar erro, dizer a causa em uma frase e o que será feito.
+
 ## Processo
 1. Aprovar a lista de cenas.
 2. Criar 1 frame por cena para aprovação.
-3. Mesclar cenas parecidas em **planos** e aprovar a página de planos (15 cenas por página; 60 cenas = 4 páginas, ver `episodios/epXX/planos.md`).
+3. Mesclar cenas parecidas em **planos** e aprovar a página de planos (15 cenas por página; 60 cenas = 4 páginas, ver `episodios/epXX/planos.md`). A folha 5 (cenas 49–60) é `PAG=5`.
 4. Animar com movimentos, transições e efeitos sonoros (`ferramentas/frames-ep05/`). Áudio narrado e legenda são feitos pelo autor **depois** da animação pronta.
+5. **Conferir a página certa antes de renderizar**: `info.js`, `lote.sh` e `rodar_video.js` leem `PAG` (padrão 1). Sempre rodar com `PAG=n` e olhar 2 ou 3 quadros antes de renderizar tudo.
 
 ## Ritmo (substitui o "1 cena a cada 1,5 s")
 - Ação rápida: **2 a 4 s**. Suspense ou emoção: **5 a 8 s**, quando necessário.
@@ -33,7 +38,7 @@ Iluminação · postes de luz · janelas azuis · **névoa fraca em tudo** · **
 - Mãos: ver `ESTILO.md`.
 
 ## Som
-- Efeitos sonoros sintetizados e sincronizados com o vídeo: ambiente, chuva, trovão, portas, passos, lanterna, cachorros e um "whoosh" em cada arrasto ou zoom, no ritmo da curva (`som_ep05.py`, `som_ep05_p2.py`).
+- Efeitos sonoros sintetizados e sincronizados com o vídeo: ambiente, chuva, trovão, portas, passos, lanterna, cachorros e um "whoosh" em cada arrasto ou zoom, no ritmo da curva (`som_ep05.py`, `som_ep05_p2.py`, `som_ep05_p5.py`).
 
 ## Ferramentas (reutilizar, atualizar em vez de recriar)
-- `ferramentas/frames-ep05/`: `video-ep05.js` (planos, câmera, curvas; página escolhida por `?p=`), `frames.html`, `rodar_video.js`, `lote.sh`, `info.js` e os scripts de som. Nova página de planos = novo array `PLANOSn` no `video-ep05.js`.
+- `ferramentas/frames-ep05/`: `video-ep05.js` (planos, câmera, curvas; página escolhida por `?p=`), `planos-p5.js` (folha 5), `frames.html`, `rodar_video.js`, `lote.sh`, `info.js` e os scripts de som. Nova página de planos = novo array `PLANOSn` no `video-ep05.js` (ou módulo próprio, como `planos-p5.js`).
