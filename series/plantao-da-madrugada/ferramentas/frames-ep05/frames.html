@@ -38,6 +38,13 @@ function mundo(k){
     const tig=new THREE.Mesh(new THREE.CylinderGeometry(.11,.08,.05,24),new THREE.MeshStandardMaterial({color:0x6d7479,metalness:.7,roughness:.4}));tig.position.y=.025;M.tig=tig;M.dogs.add(tig);
     const rac=new THREE.Group();for(let i=0;i<18;i++){const b=new THREE.Mesh(new THREE.SphereGeometry(.014,6,5),new THREE.MeshStandardMaterial({color:0x5a3a22,roughness:.9}));b.position.set((Math.random()-.5)*.14,.055,(Math.random()-.5)*.14);rac.add(b)}M.dogs.add(rac);M.rac=rac;
     M.aneis=new THREE.Group();M.s.add(M.aneis);
+    // chuva no vidro da janela (x=-3.98, z=-3): riscos que escorrem + gotas
+    const tR=textura(512,512,(g,w,h)=>{g.clearRect(0,0,w,h);let q=11;const R=()=>{q=(q*16807)%2147483647;return q/2147483647};g.lineCap='round';
+      for(let i=0;i<46;i++){const x=R()*w,y=R()*h,l=60+R()*160;g.strokeStyle='rgba(185,205,235,'+(.25+R()*.4)+')';g.lineWidth=1+R()*1.6;g.beginPath();g.moveTo(x,y);g.lineTo(x+l*.03,y+l);g.stroke();if(y+l>h){g.beginPath();g.moveTo(x,y-h);g.lineTo(x+l*.03,y+l-h);g.stroke()}}});
+    const tD=textura(512,512,(g,w,h)=>{g.clearRect(0,0,w,h);let q=23;const R=()=>{q=(q*16807)%2147483647;return q/2147483647};
+      for(let i=0;i<70;i++){const x=R()*w,y=R()*h,r=3+R()*7;g.fillStyle='rgba(170,195,230,.32)';g.beginPath();g.ellipse(x,y,r,r*1.35,0,0,7);g.fill();g.fillStyle='rgba(255,255,255,.55)';g.fillRect(x-r*.35,y-r*.7,r*.45,r*.45)}});
+    [tR,tD].forEach(t=>{t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace});
+    M.chuvaV=[tR,tD].map(t=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(1.6,1.2),new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,opacity:0}));m.position.set(-3.955,1.8,-3);m.rotation.y=Math.PI/2;m.visible=false;M.s.add(m);return m});
   }
   if(k==='cor'){M.s=mkScene(.03);const o=criarCorredor(THREE,{portaFim:true});M.n=o.n;M.s.add(o.g);}
   if(k==='qua'){M.s=mkScene();const o=criarQuarto(THREE);M.n=o.n;M.s.add(o.g);const a=criarAparicao(THREE);M.ap=a;M.s.add(a.g);a.g.position.set(0,0,-2.7);a.g.rotation.y=Math.PI;
@@ -62,8 +69,8 @@ function pos(o){ // névoa fraca, vinheta e grão
   let s=(parseInt(o.gr||o.n)||3)*977+5;const R=()=>{s=(s*16807)%2147483647;return s/2147483647};
   {const gm=ctx.createLinearGradient(0,H*.4,0,H);gm.addColorStop(0,'rgba(150,175,205,0)');gm.addColorStop(1,'rgba(150,175,205,.08)');ctx.fillStyle=gm;ctx.fillRect(0,0,W,H);for(let i=0;i<7;i++){const x=R()*W,y=H*(.25+R()*.6),r=W*(.5+R()*.6),g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba(165,185,210,.045)');g.addColorStop(1,'rgba(165,185,210,0)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}}
   for(let i=0;i<W*H/40;i++){ctx.fillStyle=`rgba(${R()<.5?255:0},${R()<.5?255:0},${R()<.5?255:0},${R()*.09})`;ctx.fillRect(R()*W,R()*H,1.4,1.4)}
-  if(o.chuvaJanela){ctx.strokeStyle='rgba(170,195,230,.35)';ctx.lineWidth=Math.max(1,W/540);for(let i=0;i<220;i++){const x=R()*W,y=R()*H,l=H*.03+R()*H*.12;ctx.globalAlpha=.15+R()*.4;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+l*.04,y+l);ctx.stroke()}
-    for(let i=0;i<70;i++){const x=R()*W,y=R()*H,r=W*(.004+R()*.01);ctx.globalAlpha=.3;ctx.fillStyle='rgba(190,210,240,.35)';ctx.beginPath();ctx.ellipse(x,y,r,r*1.5,0,0,7);ctx.fill();ctx.fillStyle='rgba(255,255,255,.4)';ctx.fillRect(x-r*.3,y-r*.6,r*.4,r*.4)}ctx.globalAlpha=1}
+  if(o.chuvaJanela>0||o.chuvaJanela===true){const CA=typeof o.chuvaJanela==='number'?o.chuvaJanela:1;ctx.strokeStyle='rgba(170,195,230,.35)';ctx.lineWidth=Math.max(1,W/540);for(let i=0;i<220;i++){const x=R()*W,y=R()*H,l=H*.03+R()*H*.12;ctx.globalAlpha=(.15+R()*.4)*CA;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+l*.04,y+l);ctx.stroke()}
+    for(let i=0;i<70;i++){const x=R()*W,y=R()*H,r=W*(.004+R()*.01);ctx.globalAlpha=.3*CA;ctx.fillStyle='rgba(190,210,240,.35)';ctx.beginPath();ctx.ellipse(x,y,r,r*1.5,0,0,7);ctx.fill();ctx.fillStyle='rgba(255,255,255,.4)';ctx.fillRect(x-r*.3,y-r*.6,r*.4,r*.4)}ctx.globalAlpha=1}
 }
 // anéis na água (goteira)
 function aneis(M,cx,cz,t){M.aneis.clear();M.aneis.visible=true;
@@ -82,6 +89,7 @@ window.render=function(d){
   if(M.dogs)M.dogs.visible=false;
   const t=d.t||1.3;
   if(d.setup)d.setup(M,{THREE,camera,mE,mD,mTel,aneis,textura,t});
+  if(M.chuvaV){const a=d.chuvaJan||0;M.chuvaV.forEach((m,i)=>{m.visible=a>0;m.material.opacity=Math.min(1,a);m.material.map.offset.y=(d.t||0)*(i?.03:.28)})}
   if(M.sil&&M.n.janela)M.sil.visible=!!d.sil&&M.n.janela.visible;
   if(M.n&&M.n.upd)M.n.upd(t,true);
   if(M.car&&M.car.n.upd)M.car.n.upd(t,true);
