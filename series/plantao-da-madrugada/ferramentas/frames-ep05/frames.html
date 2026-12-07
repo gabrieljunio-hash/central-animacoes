@@ -1,8 +1,9 @@
 <!doctype html><html><head><meta charset="utf-8">
 <style>html,body{margin:0;background:#05070a}canvas{display:block}</style>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script></head><body>
+</head><body>
 <script type="module">
-import * as THREE from 'three';
+// Three.js: tenta a copia local (/three-local ou /node_modules) e, se nao houver, o CDN
+const THREE=await (async()=>{for(const u of ['/three-local/build/three.module.js','/node_modules/three/build/three.module.js','https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js']){try{return await import(u)}catch(e){}}throw new Error('three.js nao encontrado: veja ferramentas/frames-ep05/LEIA-ME.md')})();
 import { criarEstilo } from '../../estilo/estilo.js';
 import { criarRecepcao } from '../../cenario/recepcao/recepcao.js';
 import { criarCorredor } from '../../cenario/corredor/corredor.js';
@@ -72,7 +73,7 @@ function pos(o){ // névoa fraca, vinheta e grão
   if(o.chuvaJanela>0||o.chuvaJanela===true){const CA=typeof o.chuvaJanela==='number'?o.chuvaJanela:1;ctx.strokeStyle='rgba(170,195,230,.35)';ctx.lineWidth=Math.max(1,W/540);for(let i=0;i<220;i++){const x=R()*W,y=R()*H,l=H*.03+R()*H*.12;ctx.globalAlpha=(.15+R()*.4)*CA;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+l*.04,y+l);ctx.stroke()}
     for(let i=0;i<70;i++){const x=R()*W,y=R()*H,r=W*(.004+R()*.01);ctx.globalAlpha=.3*CA;ctx.fillStyle='rgba(190,210,240,.35)';ctx.beginPath();ctx.ellipse(x,y,r,r*1.5,0,0,7);ctx.fill();ctx.fillStyle='rgba(255,255,255,.4)';ctx.fillRect(x-r*.3,y-r*.6,r*.4,r*.4)}ctx.globalAlpha=1}
 }
-// anéis na água (goteira)
+// anéis na água (goteira) — não usados nos frames aprovados do EP5
 function aneis(M,cx,cz,t){M.aneis.clear();M.aneis.visible=true;
   const tx=textura(512,512,(g,w,h)=>{g.clearRect(0,0,w,h);const gr=g.createRadialGradient(w/2,h/2,10,w/2,h/2,w/2);gr.addColorStop(0,'rgba(4,8,14,.55)');gr.addColorStop(.6,'rgba(4,8,14,.35)');gr.addColorStop(1,'rgba(4,8,14,0)');g.fillStyle=gr;g.fillRect(0,0,w,h);
     [38,78,122,170,215].forEach((r,i)=>{g.strokeStyle=`rgba(140,160,185,${.38-i*.07})`;g.lineWidth=2-i*.2;g.beginPath();g.ellipse(w/2,h/2,r,r*.98,0,0,7);g.stroke()});
