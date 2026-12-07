@@ -1,7 +1,17 @@
 // EP5 · planos mesclados com movimentos e transições de câmera. Página 1 = cenas 1–15, página 2 = cenas 16–30 (escolhida por ?p=).
 // Curvas = presets do "Editor de Curvas": cubic-bezier(x1,y1,x2,y2) da curva de valor.
-export const CURVAS={pico:[.825,0,.15,1],pico_suave:[.695,0,.29,1],arranque:[1,0,.75,1],freio:[.35,0,0,1],geo:[.37,0,.33,.98],easy:[1/3,0,2/3,1],suave:[.4,0,.2,1],in:[.42,0,1,1],out:[0,0,.58,1],linear:[1/3,1/3,2/3,2/3]};
-export function ease(nome,u){const c=CURVAS[nome]||CURVAS.easy;if(u<=0)return 0;if(u>=1)return 1;const [x1,y1,x2,y2]=c;let lo=0,hi=1;const X=s=>3*(1-s)*(1-s)*s*x1+3*(1-s)*s*s*x2+s*s*s;for(let i=0;i<40;i++){const m=(lo+hi)/2;if(X(m)<u)lo=m;else hi=m}const s=(lo+hi)/2;return 3*(1-s)*(1-s)*s*y1+3*(1-s)*s*s*y2+s*s*s}
+export const CURVAS={pico:[.825,0,.15,1],pico_suave:[.695,0,.29,1],arranque:[1,0,.75,1],freio:[.35,0,0,1],geo:[.37,0,.33,.98],easy:[1/3,0,2/3,1],suave:[.4,0,.2,1],in:[.42,0,1,1],out:[0,0,.58,1],estalo:[.16,1,.3,1],passa:[.34,1.56,.64,1],linear:[1/3,1/3,2/3,2/3],
+ // presets de varias chaves do editor: D = duracao do editor (s); chaves [t,v,velEntrada,influEntrada,velSaida,influSaida], v de 0 a 100
+ tres:{D:6,K:[[0,0,0,0,0,.4],[3,55,12.5,.4,12.5,.4],[6,100,0,.6,0,0]]},
+ p2:{D:7,K:[[0,0,0,0,0,.825],[3.5,50,0,.85,0,.825],[7,100,0,.85,0,0]]},
+ p3:{D:10,K:[[0,0,0,0,0,.825],[10/3,100/3,0,.85,0,.825],[20/3,200/3,0,.85,0,.825],[10,100,0,.85,0,0]]},
+ segura:{D:6,K:[[0,0,0,0,0,.825],[2.5,50,0,.85,0,.4],[3.5,50,0,.4,0,.825],[6,100,0,.85,0,0]]},
+ deriva:{D:5,K:[[0,0,0,0,0,.7],[2.2,80,8,.5,8,.5],[5,100,0,.45,0,0]]}};
+export function ease(nome,u){const c=CURVAS[nome]||CURVAS.easy;if(u<=0)return 0;if(u>=1)return 1;
+  if(!Array.isArray(c)){const t=u*c.D,K=c.K;let i=0;while(i<K.length-2&&t>K[i+1][0])i++;const a=K[i],b=K[i+1],w=b[0]-a[0];
+    const P=[[a[0],a[1]],[a[0]+a[5]*w,a[1]+a[4]*a[5]*w],[b[0]-b[3]*w,b[1]-b[2]*b[3]*w],[b[0],b[1]]];const bz=(s,k)=>{const v=1-s;return v*v*v*P[0][k]+3*v*v*s*P[1][k]+3*v*s*s*P[2][k]+s*s*s*P[3][k]};
+    let lo=0,hi=1;for(let j=0;j<40;j++){const m=(lo+hi)/2;if(bz(m,0)<t)lo=m;else hi=m}return bz((lo+hi)/2,1)/100}
+  const [x1,y1,x2,y2]=c;let lo=0,hi=1;const X=s=>3*(1-s)*(1-s)*s*x1+3*(1-s)*s*s*x2+s*s*s;for(let i=0;i<40;i++){const m=(lo+hi)/2;if(X(m)<u)lo=m;else hi=m}const s=(lo+hi)/2;return 3*(1-s)*(1-s)*s*y1+3*(1-s)*s*s*y2+s*s*s}
 const R=(a,b,x)=>Math.min(1,Math.max(0,(x-a)/(b-a)));
 const lerp=(a,b,t)=>a+(b-a)*t, lv=(A,B,t)=>A.map((x,i)=>lerp(x,B[i],t));
 const quad=(A,C,B,e)=>A.map((x,i)=>(1-e)*(1-e)*x+2*(1-e)*e*C[i]+e*e*B[i]);
@@ -107,5 +117,5 @@ export function quadro(T,f){
   return {w:p.w,n:String(i+1),gr:f,poSeed:(i+1)*13,poT:T,semPo:!!p.semPo,p:pp,l:ll,fov:ps.fov,roll:Math.sin(T*.8)*.0025,t:T+.001,exp:ps.ex,lant:lantI>.01,lantI,fade,chuvaJan:p.chuva?p.chuva(lt):0,setup:(M,H)=>{if(p.setup)p.setup(M,H,lt,T)}};
 }
 // segmentos de movimento de câmera (para o som de "whoosh" sincronizado)
-export function segmentos(){const o=[];PLANOS.forEach(p=>{for(let i=0;i<p.K.length-1;i++){const a=p.K[i],b=p.K[i+1];const d=Math.hypot(...b.A.p.map((x,j)=>x-a.A.p[j]))+Math.abs(b.A.fov-a.A.fov)*.05;if(d>.3&&b.curva&&b.curva!=='easy')o.push({t0:p.t0+a.t,t1:p.t1===undefined?p.t0+b.t:p.t1,curva:b.curva,d,zoom:!!b.W})}});return o}
+export function segmentos(){const o=[];PLANOS.forEach(p=>{for(let i=0;i<p.K.length-1;i++){const a=p.K[i],b=p.K[i+1];const d=Math.hypot(...b.A.p.map((x,j)=>x-a.A.p[j]))+Math.abs(b.A.fov-a.A.fov)*.05;if(d>.3&&b.curva&&b.curva!=='easy')o.push({t0:p.t0+a.t,t1:p.t0+b.t,curva:b.curva,d,zoom:!!b.W})}});return o}
 export const PLANOS_INFO=()=>PLANOS.map(p=>({id:p.id,cenas:p.cenas,t0:p.t0,dur:p.dur}));
