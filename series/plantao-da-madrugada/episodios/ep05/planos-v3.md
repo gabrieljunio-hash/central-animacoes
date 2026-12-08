@@ -109,3 +109,46 @@ Câmera: 100 mm nos olhos, hold de 3 s e push de 2%.
 Atuação/física: o filhote para de comer, e a mãe levanta devagar com as orelhas para trás e o corpo imóvel.
 VFX: nenhum.
 Áudio: a mastigação para, com 1,5 s de silêncio total; só a respiração dele e um rosnado baixíssimo.
+
+## Ato 3 — cenas 18–26 (44–66 s) · APROVADO 2026-12-07 (cenas 23–25 seguem removidas)
+Plano 15 (44–47 s) · cena 18 · emoção: alívio vazio
+Ação única: a recepção vazia, com o banco no canto.
+Câmera: corte seco para 24 mm (a solidão do espaço), tripé, push de 2% e hold.
+Atuação/física: parada; só a lâmpada pisca uma vez.
+VFX: nenhum.
+Áudio: o rosnado corta e entra chuva distante e um tique-taque baixo.
+
+Plano 16 (47–50 s) · cena 19 · emoção: rotina
+Ação única: ele puxa o banco para sentar.
+Câmera: 35 mm, olhando para baixo, com hold.
+Atuação/física: a mão puxa o banco, que desliza e para com um tranco.
+VFX: nenhum.
+Áudio: arrasto do banco ecoando no vazio, depois silêncio.
+
+Plano 17 (50–54 s) · cena 20 · emoção: tédio
+Ação única: ele olha o relógio, 8h.
+Câmera: tilt para cima em 35 mm, depois 50 mm no relógio com hold.
+Atuação/física: só o ponteiro dos segundos se mexe.
+VFX: nenhum.
+Áudio: tique-taque no centro.
+
+Plano 18 (54–57 s) · cena 21 · emoção: melancolia
+Ação única: a chuva escorre no vidro da janela.
+Câmera: 50 mm, tripé, hold.
+Atuação/física: gotas escorrendo, só no vidro.
+VFX: chuva no vidro.
+Áudio: chuva e o tique-taque mais baixo.
+
+Plano 19 (57–60 s) · cena 22 · emoção: inquietação leve
+Ação única: o relógio marca 9h.
+Câmera: 85 mm, push de 2%, com hold.
+Atuação/física: o ponteiro dos minutos salta; a lâmpada pisca um pouco mais que antes.
+VFX: flicker leve da lâmpada.
+Áudio: tique-taque.
+
+Plano 20 (60–66 s) · cena 26 · emoção: tensão crescente
+Ação única: o tempo corre até a meia-noite.
+Câmera: 35 mm para 100 mm em push forte de 5 s, depois hold no relógio.
+Atuação/física: os ponteiros aceleram, e os segundos pulam mais rápido até parar em 12h.
+VFX: a lâmpada pisca cada vez mais rápido.
+Áudio: tique-taque acelerando, sem grave; ao parar, 1 s de silêncio total antes da batida do Ato 4.
