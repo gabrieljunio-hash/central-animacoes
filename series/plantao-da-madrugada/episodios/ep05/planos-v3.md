@@ -280,3 +280,39 @@ Câmera: 35 mm, push de 3 s e hold.
 Atuação/física: poeira flutuando e a luz do corredor ao fundo.
 VFX: nenhum.
 Áudio: 1 s de silêncio total antes do corte seco do próximo ato.
+
+## Ato 6 — cenas 49–53 (133–150 s) · APROVADO 2026-12-07 (sem cadeira de rodas no apagão)
+Plano 39 (133–137 s) · cena 49 · emoção: pavor contido
+Ação única: ela está parada na frente da porta, onde ele ia sair.
+Câmera: corte seco depois do silêncio; 35 mm na altura dos olhos, push de 3% em 4 s, com hold.
+Atuação/física: imóvel, o peso nos dois pés; só o vestido pende; cabeça inclinada 4°; o feixe mostra o corpo e corta o rosto.
+VFX: poeira no feixe e névoa baixa.
+Áudio: o silêncio de 1 s continua por 0,8 s, depois chuva abafada e a respiração dele.
+
+Plano 40 (137–140 s) · cenas 49→50 · emoção: expectativa
+Ação única: o feixe sobe até o rosto dela.
+Câmera: tilt lento de 1,5 s e hold de 1,5 s no rosto, 50 mm.
+Atuação/física: ela não se mexe; só o olho branco brilha.
+VFX: a lanterna falha uma vez.
+Áudio: a respiração dele para.
+
+Plano 41 (140–141,5 s) · cena 50 · emoção: choque
+Ação única: ela grita "OLHA PRA MIM".
+Câmera: corte seco, 24 mm, push-in de 0,4 s com tremor de 6 quadros, depois congela.
+Atuação/física: a boca abre de uma vez; o resto do corpo não se mexe.
+VFX: nenhum.
+Áudio: 1 s de silêncio antes; o grito e o grave pesado só aqui, seguidos de um zumbido agudo de 2 s.
+
+Plano 42 (141,5–145 s) · cena 51 · emoção: horror lento
+Ação única: a boca vira um sorriso.
+Câmera: 100 mm, quase parada, push de 2%.
+Atuação/física: a boca vai de aberta para sorriso devagar, sem piscar.
+VFX: nenhum.
+Áudio: o zumbido corta seco; sobra só a respiração dele tremendo.
+
+Plano 43 (145–150 s) · cenas 52+53 · emoção: falso alívio
+Ação única: estrondo e apagão, e ela não está mais lá.
+Câmera: 28 mm, fixa.
+Atuação/física: ela some no estrondo; 1,5 s de quase preto só com o luar azul; a cortina é o único movimento.
+VFX: a lanterna volta com flicker e mostra o quarto vazio.
+Áudio: estrondo, depois silêncio e respiração.
