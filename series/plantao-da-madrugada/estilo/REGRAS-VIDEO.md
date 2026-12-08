@@ -7,6 +7,9 @@
 ## Planos de cena (obrigatório)
 Todo plano é escrito no formato **Plano / Ação única / Câmera / Atuação-física / VFX / Áudio**, com foco em emoção e suspense (segurar, esconder, silêncio antes da revelação). Ler `estilo/PROMPT-PLANOS.md` antes de criar planos de qualquer episódio. Isso tem prioridade sobre as durações e transições da seção Ritmo/Transições abaixo quando houver conflito.
 
+## Gerar o vídeo em outra conversa
+Usar `estilo/PROMPT-GERAR-VIDEO.md` (EP5 pronto em `episodios/ep05/PROMPT-GERAR-EP05.md`). Falas de cada episódio em `episodios/epXX/falas.md`.
+
 ## Processo
 1. Aprovar a lista de cenas.
 2. Criar 1 frame por cena para aprovação.
