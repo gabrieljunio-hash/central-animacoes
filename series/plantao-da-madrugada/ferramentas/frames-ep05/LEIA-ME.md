@@ -11,7 +11,8 @@ Retomar em outra conversa: ler este arquivo, `estilo/REGRAS-VIDEO.md`, `episodio
 - Rede liberada, `node` com `playwright` (chromium), `python3` com `numpy` e `scipy`, `ffmpeg`. Se o `require('playwright')` falhar, rodar com `NODE_PATH=<pasta do node_modules>`.
 - Three.js: o `frames.html` procura `/three-local`, depois `/node_modules/three` e por fim o CDN jsdelivr, que pode estar bloqueado. Se estiver: `npm pack three@0.160.0`, extrair e colocar a pasta `package` como `series/plantao-da-madrugada/three-local` (não commitar).
 
-## Fluxo (na pasta `series/plantao-da-madrugada`)
+## Fluxo (na pasta `series/plantao-da-madrugada`) — resumo atual em `ENGINE.md`; renderizar com `render.sh` (prévia + motion blur); `lote.sh` é o antigo.
+
 1. `PAG=n node ferramentas/frames-ep05/info.js` (com `python3 -m http.server 8765` rodando) gera `info.json` (pág. 1) ou `infoN.json`.
 2. `PAG=n ferramentas/frames-ep05/lote.sh 432 0 <quadros> vid 40`: renderiza em lotes de 40 quadros (30 fps) e pula os prontos. Usar lotes porque o navegador trava por falta de memória; a renderização leva de 1 a 5 s por quadro (quarto e cachorros são os mais lentos).
 3. Som: copiar `som_ep05_p2.py` como `som_ep05_pN.py`, trocar os eventos e tempos de acordo com `infoN.json` e rodar (gera `sfx_ep05_pN.wav`).

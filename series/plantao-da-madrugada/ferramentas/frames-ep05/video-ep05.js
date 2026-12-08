@@ -111,14 +111,23 @@ function pose(p,lt){const K=p.K;if(lt<=K[0].t)return {...K[0].A,e:0,ex:K[0].ex,l
     else o={p:lv(a.A.p,b.A.p,e),l:lv(a.A.l,b.A.l,e),fov:lerp(a.A.fov,b.A.fov,e)};
     return {...o,e,ex:lerp(a.ex,b.ex,e),li:lerp(a.li,b.li,e)}}}
   const z=K[K.length-1];return {...z.A,e:1,ex:z.ex,li:z.li}}
+// ruído suave 1D em [-1,1] (soma de senos com frequências irracionais)
+const nz=(t,s)=>Math.sin(t*1.7+s)*.5+Math.sin(t*2.9+s*2.3)*.3+Math.sin(t*5.3+s*.7)*.2;
 export function quadro(T,f){
   let i=PLANOS.length-1;for(let j=0;j<PLANOS.length;j++)if(T<PLANOS[j].t0+PLANOS[j].dur){i=j;break}
   const p=PLANOS[i],lt=Math.min(p.dur,T-p.t0),ps=pose(p,lt),sh=p.shake?p.shake(lt):0;
-  const pp=[ps.p[0]+Math.sin(T*1.3)*.004,ps.p[1]+Math.sin(T*2.1+.5)*.004+sh,ps.p[2]],ll=[ps.l[0],ps.l[1]+sh*.6,ps.l[2]];
+  // handheld por ruído suave (p.mao = amplitude em m, padrão .004; 0 = tripé) e respiração; p.roll = inclinação máx. (rad)
+  const hm=p.mao??.004,hr=p.roll??.0025,hx=nz(T*1.1,1),hy=nz(T*1.3,7)+Math.sin(T*1.15)*.5,hz=nz(T*.9,13);
+  const pp=[ps.p[0]+hx*hm,ps.p[1]+hy*hm+sh,ps.p[2]],ll=[ps.l[0]+nz(T*1.6,3)*hm*2.5,ps.l[1]+nz(T*1.4,5)*hm*2.5+sh*.6,ps.l[2]];
   let lantI=0;if(p.lant){lantI=typeof p.lant==='function'?p.lant(lt):ps.li}
+  // flicker da lanterna por ruído (p.flick 0–1): oscila e cai de vez em quando
+  if(p.flick&&lantI>.01){const f=nz(T*9,3)*.5+.5,q=Math.sin(T*37)*Math.sin(T*11.3)>.82?.85:0;lantI*=Math.max(.05,1-p.flick*(.35*f+q))}
+  // velocidade da câmera (para motion blur só quando o movimento é rápido)
+  const dt=.0167,pa=pose(p,Math.max(0,lt-dt)),pb=pose(p,Math.min(p.dur,lt+dt));
+  const vel=(Math.hypot(...pb.p.map((x,j)=>x-pa.p[j]))+.5*Math.hypot(...pb.l.map((x,j)=>x-pa.l[j]))+.02*Math.abs(pb.fov-pa.fov))/(2*dt);
   let fade=0;if(p.fadeOut)fade=R(p.fadeOut[0],p.fadeOut[1],lt);if(p.fadeIn)fade=Math.max(fade,1-R(0,p.fadeIn,lt));
   // sil: silhueta na janela (folha 5); chuvaJanela: chuva no vidro do carro (folha 5); chaveV é escondida fora do plano da chave
-  return {w:p.w,n:String(i+1),gr:f,poSeed:(i+1)*13,poT:T,semPo:!!p.semPo,p:pp,l:ll,fov:ps.fov,roll:Math.sin(T*.8)*.0025,t:T+.001,exp:ps.ex,lant:lantI>.01,lantI,fade,chuvaJan:p.chuva?p.chuva(lt):0,sil:!!p.sil,chuvaJanela:p.cj?1:0,setup:(M,H)=>{if(M.chaveV)M.chaveV.visible=false;if(p.setup)p.setup(M,H,lt,T)}};
+  return {w:p.w,n:String(i+1),gr:f,poSeed:(i+1)*13,poT:T,semPo:!!p.semPo,p:pp,l:ll,fov:ps.fov,roll:nz(T*.8,9)*hr,vel,t:T+.001,exp:ps.ex,lant:lantI>.01,lantI,fade,chuvaJan:p.chuva?p.chuva(lt):0,sil:!!p.sil,chuvaJanela:p.cj?1:0,setup:(M,H)=>{if(M.chaveV)M.chaveV.visible=false;if(p.setup)p.setup(M,H,lt,T)}};
 }
 // segmentos de movimento de câmera (para o som de "whoosh" sincronizado)
 export function segmentos(){const o=[];PLANOS.forEach(p=>{for(let i=0;i<p.K.length-1;i++){const a=p.K[i],b=p.K[i+1];const d=Math.hypot(...b.A.p.map((x,j)=>x-a.A.p[j]))+Math.abs(b.A.fov-a.A.fov)*.05;if(d>.3&&b.curva&&b.curva!=='easy')o.push({t0:p.t0+a.t,t1:p.t0+b.t,curva:b.curva,d,zoom:!!b.W})}});return o}
