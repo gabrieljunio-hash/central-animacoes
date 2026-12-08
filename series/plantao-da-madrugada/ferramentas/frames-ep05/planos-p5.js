@@ -54,7 +54,7 @@ export function criarPlanos5(h) {
   const silhueta = (M, T) => { M.n.janela.visible = true; if (M.sil) M.sil.rotation.y = .12 + .04 * sin(T * 1.3); };
   const tremor = (d, a, k) => d > 0 ? a * Math.exp(-d * 9) * sin(d * k) : 0;
 
-  return [
+  const arr = [
     // 49 · corte seco: a aparição na porta (3 s)
     { id: 'aparicao-porta', cenas: '49', dur: 3, w: 'qua', exp: 1.15, lant: () => 38,
       keys: [K(0, P.q49), K(3, push(P.q49, .07), { curva: 'easy' })],
@@ -105,4 +105,6 @@ export function criarPlanos5(h) {
       keys: [K(1.0, P.c60, { curva: CUR }), K(4, push(P.c60, .05), { curva: 'easy' })],
       setup: (M, H, lt, T) => { M.car.g.visible = true; silhueta(M, T); FONE(M, H); } },
   ];
+  arr.helpers = { AP, TERCO, CHAVE, FONE, silhueta, tremor };
+  return arr;
 }

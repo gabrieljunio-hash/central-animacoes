@@ -15,5 +15,5 @@ wait $PIDS
 kill $SP 2>/dev/null
 if [ "$PASSO" -gt 1 ]; then
   N=$(ls "$D"/f*.jpg | wc -l); C=11; R=$(( (N+C-1)/C ))
-  ffmpeg -loglevel error -y -pattern_type glob -i "$D/f*.jpg" -vf "scale=-2:200,tile=${C}x${R}" -frames:v 1 "$D.jpg" && echo "folha de contato: $D.jpg (ordem = tempo; cada quadro = $PASSO/30 s)"
+  ffmpeg -loglevel error -y -pattern_type glob -i "$D/f*.jpg" -vf "scale=-2:${ESC:-200},tile=${C}x${R}" -frames:v 1 "$D.jpg" && echo "folha de contato: $D.jpg (ordem = tempo; cada quadro = $PASSO/30 s)"
 fi

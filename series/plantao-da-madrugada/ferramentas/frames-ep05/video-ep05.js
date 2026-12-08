@@ -1,6 +1,8 @@
 // EP5 · planos mesclados com movimentos e transições de câmera. Página 1 = cenas 1–15, página 2 = cenas 16–30, folha 5 = cenas 49–60 (escolhida por ?p=).
 // Curvas = presets do "Editor de Curvas": cubic-bezier(x1,y1,x2,y2) da curva de valor.
 import { criarPlanos5 } from './planos-p5.js';
+import { criarPlanosEp } from './planos-ep.js';
+import { DEF } from './cenas.js';
 export const CURVAS={pico:[.825,0,.15,1],pico_suave:[.695,0,.29,1],arranque:[1,0,.75,1],freio:[.35,0,0,1],geo:[.37,0,.33,.98],easy:[1/3,0,2/3,1],suave:[.4,0,.2,1],in:[.42,0,1,1],out:[0,0,.58,1],estalo:[.16,1,.3,1],passa:[.34,1.56,.64,1],linear:[1/3,1/3,2/3,2/3],
  // presets de varias chaves do editor: D = duracao do editor (s); chaves [t,v,velEntrada,influEntrada,velSaida,influSaida], v de 0 a 100
  tres:{D:6,K:[[0,0,0,0,0,.4],[3,55,12.5,.4,12.5,.4],[6,100,0,.6,0,0]]},
@@ -95,9 +97,9 @@ const PLANOS2=[
    keys:[K(0,P2.c30),K(3,P2.c30f,{curva:'easy'})],
    setup:(M,H,lt)=>{M.n.bater(-1);HE(H,-.12,-.18,-.4,.35)}},
 ];
-const PG=+(new URLSearchParams(location.search).get('p'))||1;
+const PGS=new URLSearchParams(location.search).get('p');const PG=+PGS||1;
 // folha 5 (cenas 49–60) vem de planos-p5.js
-export const PLANOS=PG===5?criarPlanos5({K,A,push,ease,R,CUR,HD}):PG===2?PLANOS2:PLANOS1;
+export const PLANOS=PGS==='ep'?criarPlanosEp({K,A,push,ease,R,CUR,HD,HE,DOGS,DEF,criarPlanos5}):PG===5?criarPlanos5({K,A,push,ease,R,CUR,HD}):PG===2?PLANOS2:PLANOS1;
 // monta chaves absolutas: quando o plano continua no mesmo cenário (desde:true) a câmera sai da pose final do plano anterior
 let t0=0;PLANOS.forEach((p,i)=>{p.t0=t0;t0+=p.dur;const prev=i?PLANOS[i-1]:null;p.mesmo=!!(p.desde&&prev&&prev.w===p.w);
   p.K=p.keys.map(k=>({...k}));
@@ -127,7 +129,7 @@ export function quadro(T,f){
   const vel=(Math.hypot(...pb.p.map((x,j)=>x-pa.p[j]))+.5*Math.hypot(...pb.l.map((x,j)=>x-pa.l[j]))+.02*Math.abs(pb.fov-pa.fov))/(2*dt);
   let fade=0;if(p.fadeOut)fade=R(p.fadeOut[0],p.fadeOut[1],lt);if(p.fadeIn)fade=Math.max(fade,1-R(0,p.fadeIn,lt));
   // sil: silhueta na janela (folha 5); chuvaJanela: chuva no vidro do carro (folha 5); chaveV é escondida fora do plano da chave
-  return {w:p.w,n:String(i+1),gr:f,poSeed:(i+1)*13,poT:T,semPo:!!p.semPo,p:pp,l:ll,fov:ps.fov,roll:nz(T*.8,9)*hr,vel,t:T+.001,exp:ps.ex,lant:lantI>.01,lantI,fade,chuvaJan:p.chuva?p.chuva(lt):0,sil:!!p.sil,chuvaJanela:p.cj?1:0,setup:(M,H)=>{if(M.chaveV)M.chaveV.visible=false;if(p.setup)p.setup(M,H,lt,T)}};
+  return {w:p.w,n:String(i+1),gr:f,poSeed:(i+1)*13,poT:T,semPo:!!p.semPo,p:pp,l:ll,fov:ps.fov,roll:nz(T*.8,9)*hr,vel,t:T+.001,exp:ps.ex*(p.expF?p.expF(lt,T):1),flash:p.flash?p.flash(lt):0,lant:lantI>.01,lantI,fade,chuvaJan:p.chuva?p.chuva(lt):0,sil:!!p.sil,chuvaJanela:p.cj?1:0,setup:(M,H)=>{if(M.chaveV)M.chaveV.visible=false;if(p.setup)p.setup(M,H,lt,T)}};
 }
 // segmentos de movimento de câmera (para o som de "whoosh" sincronizado)
 export function segmentos(){const o=[];PLANOS.forEach(p=>{for(let i=0;i<p.K.length-1;i++){const a=p.K[i],b=p.K[i+1];const d=Math.hypot(...b.A.p.map((x,j)=>x-a.A.p[j]))+Math.abs(b.A.fov-a.A.fov)*.05;if(d>.3&&b.curva&&b.curva!=='easy')o.push({t0:p.t0+a.t,t1:p.t0+b.t,curva:b.curva,d,zoom:!!b.W})}});return o}

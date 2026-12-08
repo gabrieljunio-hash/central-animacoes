@@ -296,3 +296,10 @@ Câmera: 50 mm, push de 3%.
 Atuação/física: a silhueta continua na janela.
 VFX: chuva.
 Áudio: tudo corta seco para o preto (loop com o flash do Plano 1).
+
+## Notas de implementação (2026-12-08) — `ferramentas/frames-ep05/planos-ep.js`, `PAG=ep`
+- Plano 17 (Ato 4) virou 17a (recepção, ele vira) e 17b (corredor, a lanterna ilumina), e o plano 36 (Ato 7) virou 36a (porta do quarto) e 36b (porta do carro), porque cada plano do motor tem um cenário só. Tempos e ordem não mudam.
+- Plano 6 (Ato 1): sem lanterna na entrada (ela só aparece no Plano 7).
+- Lâmpada piscando = oscilação de exposição (`expF`). A luz azul da porta do corredor usa a do cenário, sem pulso próprio. O soro do quarto ainda não balança.
+- Ainda sem som: falta `som_ep05_ep.py` com os eventos de áudio (silêncios, grave só nos impactos).
+- Prévia: `ESC=170 PAG=ep ferramentas/frames-ep05/render.sh previa_ep 270 30` (~1 min). Render final: `PAG=ep ferramentas/frames-ep05/render.sh vid_ep 432` (3.930 quadros, ~1 h).

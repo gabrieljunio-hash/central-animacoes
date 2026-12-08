@@ -104,7 +104,7 @@ export function criarCorredor(THREE, opcoes = {}) {
   caixa(grupo(g, 1.47, 2.3, 2.5, -Math.PI / 2), .9, .28, .025, mat(tAla));
   const mCol = mat(E.tecido('#a9a38a'), { roughness: .95 }), mBor = liso(0x101113);
   [[-1.05, -5, .08], [1.05, 3.8, -.08]].forEach(([x, z, ry]) => { const m = grupo(g, x, 0, z, ry); caixa(m, .62, .03, 1.8, mFer, 0, .59, 0); caixa(m, .6, .12, 1.76, mCol, 0, .665, 0); caixa(m, .45, .1, .3, mCol, 0, .77, -.66); [-.3, .3].forEach(a => { cil(m, .018, .018, 1.84, mFer, a, .57, 0).rotation.x = Math.PI / 2; [-.8, .8].forEach(b => { cil(m, .02, .02, .46, mFer, a, .33, b); cil(m, .075, .075, .045, mBor, a, .075, b).rotation.z = Math.PI / 2; }); }); });
-  const wc = criarCadeiraDeRodas(THREE); wc.position.set(.85, 0, -7); wc.rotation.y = -.7; g.add(wc);
+  const wc = criarCadeiraDeRodas(THREE); wc.position.set(.85, 0, -7); wc.rotation.y = -.7; g.add(wc); n.wc = wc;
   const mFolha = mat(E.papel(), { color: 0xa39c8a });
   for (let i = 0; i < 34; i++) plano(g, .21, .29, mFolha, entre(-1.3, 1.3), .008 + i * .0002, entre(-11, 11), R() * 6, -Math.PI / 2);
 

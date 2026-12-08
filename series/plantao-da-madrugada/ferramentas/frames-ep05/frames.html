@@ -97,7 +97,7 @@ window.render=function(d){
   po.visible=!d.semPo;poeira(parseInt(d.poSeed||d.n)||1);if(d.poT!=null){const a=poG.attributes.position;for(let i=0;i<poN;i++)a.setXYZ(i,a.getX(i)+Math.sin(d.poT*.9+i)*.06,a.getY(i)+Math.sin(d.poT*.6+i*1.7)*.05-((d.poT*.03+i*.07)%1.6)+.4,a.getZ(i));a.needsUpdate=true}
   renderer.toneMappingExposure=d.exp||1.15;
   renderer.render(M.s,camera);
-  ctx.drawImage(renderer.domElement,0,0);pos(d);if(d.fade>0){ctx.fillStyle='rgba(0,0,0,'+Math.min(1,d.fade)+')';ctx.fillRect(0,0,W,H)}
+  ctx.drawImage(renderer.domElement,0,0);pos(d);if(d.fade>0){ctx.fillStyle='rgba(0,0,0,'+Math.min(1,d.fade)+')';ctx.fillRect(0,0,W,H)}if(d.flash>0){ctx.fillStyle='rgba(255,255,255,'+Math.min(1,d.flash)+')';ctx.fillRect(0,0,W,H)}
   return true};
 import { DEF } from './cenas.js';window.DEF=DEF;import { quadro,TOTAL,segmentos,PLANOS_INFO } from './video-ep05.js';window.quadro=quadro;window.TOTAL=TOTAL;window.segmentos=segmentos;window.PLANOS_INFO=PLANOS_INFO;window.pronto=true;
 </script></body></html>
