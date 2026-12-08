@@ -59,3 +59,53 @@ Câmera: 35 mm, push-in lento de 3,5 s, com hold no fim.
 Atuação/física: a poeira flutua na luz que vem da rua.
 VFX: nenhum.
 Áudio: a chuva abafa quando entra, o silêncio do prédio e um estalo distante.
+
+## Ato 2 — cenas 10–17 (20–44 s) · APROVADO 2026-12-07
+Plano 8 (20–23 s) · cena 10 · emoção: praticidade
+Ação única: a gaveta abre e mostra a lanterna.
+Câmera: 35 mm, tilt para baixo, com hold.
+Atuação/física: a mão puxa a gaveta com peso e ela para no limite.
+VFX: nenhum.
+Áudio: trilho da gaveta e respiração; sem chuva.
+
+Plano 9 (23–26 s) · cena 11 · emoção: segurança
+Ação única: a lanterna acende.
+Câmera: 50 mm, push-in de 4%.
+Atuação/física: a mão ajusta e aperta o botão.
+VFX: o feixe aparece, com uma falha leve (flicker).
+Áudio: clique, 0,5 s de silêncio e o feixe entra.
+
+Plano 10 (26–29 s) · cena 12 · emoção: surpresa
+Ação única: o feixe encontra os cachorros.
+Câmera: 35 mm, pan lateral lento que para quando o feixe pega os olhos.
+Atuação/física: os cachorros ficam imóveis e os olhos refletem a luz.
+VFX: feixe.
+Áudio: respiração dele e uma respiração canina baixinha.
+
+Plano 11 (29–31,5 s) · cena 13 · emoção: leveza
+Ação única: a ração rola da tigela.
+Câmera: 50 mm, parada, com hold.
+Atuação/física: a ração rola e para.
+VFX: nenhum.
+Áudio: grãos no chão.
+
+Plano 12 (31,5–36 s) · cenas 14+15 · emoção: ternura ("oi")
+Ação única: a mãe e os filhotes olham para ele.
+Câmera: 85 mm, push-in lento até o close na mãe.
+Atuação/física: rabos batendo e uma orelha da mãe que se mexe.
+VFX: nenhum.
+Áudio: a fala "oi" e rabos batendo no chão.
+
+Plano 13 (36–39 s) · cena 16 · emoção: calma (falso alívio)
+Ação única: o filhote come.
+Câmera: 50 mm, tripé, hold de 3 s.
+Atuação/física: só a cabeça do filhote se mexe.
+VFX: nenhum.
+Áudio: mastigação e mais nada.
+
+Plano 14 (39–44 s) · cena 17 · emoção: suspense (gancho)
+Ação única: a mãe levanta a cabeça e olha para o corredor.
+Câmera: 100 mm nos olhos, hold de 3 s e push de 2%.
+Atuação/física: o filhote para de comer, e a mãe levanta devagar com as orelhas para trás e o corpo imóvel.
+VFX: nenhum.
+Áudio: a mastigação para, com 1,5 s de silêncio total; só a respiração dele e um rosnado baixíssimo.
