@@ -209,3 +209,74 @@ Câmera: 35 mm, push lento de 5 s pela fresta enquanto abre.
 Atuação/física: a porta cede com peso, e a dobradiça range.
 VFX: a luz azul cresce até tomar o quadro.
 Áudio: dobradiça longa e, quando abre, 1 s de silêncio total.
+
+## Ato 5 — cenas 35–48 (95–133 s) · APROVADO 2026-12-07 (cena 36 vem antes da 35)
+Plano 29 (95–98,5 s) · cena 36 · emoção: falso alívio
+Ação única: a cama vazia no quarto azul.
+Câmera: 35 mm, hold.
+Atuação/física: só o soro balança.
+VFX: nenhum.
+Áudio: pingo do soro e a respiração dele.
+
+Plano 30 (98,5–103,5 s) · cena 35 · emoção: pavor
+Ação única: o pan revela a aparição de costas na janela.
+Câmera: 28 mm, pan lateral lento de 3,5 s e hold.
+Atuação/física: ela imóvel; só a cortina e o cabelo se mexem.
+VFX: luar.
+Áudio: 0,8 s de silêncio total na revelação, depois vento fino.
+
+Plano 31 (103,5–107,5 s) · cenas 37+38 · emoção: tensão (ele acha que é um ladrão)
+Ação única: o feixe encontra as costas dela.
+Câmera: 50 mm, push de 4% em 4 s e hold.
+Atuação/física: ela imóvel; a mão dele treme.
+VFX: flicker leve.
+Áudio: a fala sussurrada dele, sem música.
+
+Plano 32 (107,5–111 s) · cena 39 · emoção: horror
+Ação única: ela começa a virar.
+Câmera: 85 mm, hold.
+Atuação/física: só a cabeça gira devagar; o corpo e o vestido ficam imóveis.
+VFX: nenhum.
+Áudio: um estalo seco de pescoço e silêncio.
+
+Plano 33 (111–113,5 s) · cena 40 · emoção: pavor
+Ação única: meio rosto e um olho branco.
+Câmera: 100 mm, hold de 2 s.
+Atuação/física: o rosto deformado fica quase todo escondido pelo cabelo.
+VFX: a luz falha uma vez.
+Áudio: a respiração dele para; sem grave.
+
+Plano 34 (113,5–117,5 s) · cenas 41+42 · emoção: evitar o olhar
+Ação única: ele baixa os olhos para os pés dela.
+Câmera: tilt rápido de 0,5 s para baixo, depois 50 mm nos pés com hold.
+Atuação/física: os pés ficam imóveis, e a água pinga.
+VFX: nenhum.
+Áudio: pingos de água.
+
+Plano 35 (117,5–122 s) · cenas 43+44 · emoção: pânico
+Ação única: ela diz "olha pra mim" e ele não olha.
+Câmera: 85 mm na mão com a lanterna, depois corte mais fechado nos pés.
+Atuação/física: a mão treme e o feixe balança nos pés.
+VFX: nenhum.
+Áudio: a voz dela, processada ("olha pra mim"), e ele sussurrando "não olha, não olha".
+
+Plano 36 (122–126 s) · cenas 45+46 · emoção: ameaça
+Ação única: a sombra dela cresce sobre os pés dele.
+Câmera: 35 mm, tilt no chão molhado, hold.
+Atuação/física: a sombra cresce devagar durante 1,5 s.
+VFX: sombra.
+Áudio: a segunda fala "olha pra mim", mais perto; os pingos param.
+
+Plano 37 (126–129,5 s) · cena 47 · emoção: decisão
+Ação única: ele vira de uma vez para a porta.
+Câmera: whip pan de 0,4 s com blur, 28 mm, depois hold.
+Atuação/física: a respiração dele acelera.
+VFX: nenhum.
+Áudio: whoosh curto e respiração.
+
+Plano 38 (129,5–133 s) · cena 48 · emoção: esperança falsa
+Ação única: a porta aberta, a saída livre.
+Câmera: 35 mm, push de 3 s e hold.
+Atuação/física: poeira flutuando e a luz do corredor ao fundo.
+VFX: nenhum.
+Áudio: 1 s de silêncio total antes do corte seco do próximo ato.
