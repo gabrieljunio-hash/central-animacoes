@@ -15,6 +15,7 @@ export function criarPlanosEp(h) {
   // close do sorriso: mira nos olhos (PO(51) cortava o olho fora do quadro)
   const ROSTO = A([0, 1.62, 1.05], [0, 1.64, 1.9], 28);
   const MEIO = A([0, 1.63, -1.3], [.02, 1.62, -2.7], 20);
+  const MAO = A(D(43).p, [0, .35, -2.7], 24);
   const f54 = A([0, 1.65, -5.4], [0, 6.4, -25], 58);
 
   // ===== ATO 1 · cenas 1–9 (0–15 s)
@@ -115,16 +116,17 @@ export function criarPlanosEp(h) {
     lant: lt => 38 * (lt > 1.0 && lt < 1.08 ? .1 : 1),
     setup: (M, H, lt) => { M.ap.n.cabeca.rotation.y = -.9 - 1.5 * ease('easy', R(0, .6, lt)); } });
   add({ id: 'pes-dela', cenas: '41+42', dur: 4, w: 'qua', lant: () => 38,
-    keys: [K(0, A([0, 1.5, .3], [0, 1.6, -2.7], 50)), K(.5, PO(41), { curva: 'arranque' }), K(1.3, PO(42), { curva: CUR }), K(4, push(PO(42), .04), { curva: 'easy' })] });
+    keys: [K(0, push(MEIO, .04)), K(.5, PO(42), { curva: 'arranque' }), K(4, push(PO(42), .04), { curva: 'easy' })],
+    setup: (M) => { M.ap.n.cabeca.rotation.y = -2.4; } });
   add({ id: 'olha-pra-mim-1', cenas: '43+44', dur: 4.5, w: 'qua', lant: () => 38, mao: .012,
-    keys: [K(0, PO(43)), K(2.0, push(PO(43), .03), { curva: 'easy' }), K(2.01, PO(44), { curva: 'linear' }), K(4.5, push(PO(44), .04), { curva: 'easy' })],
-    setup: (M, H, lt, T) => { if (lt < 2) HE(H, -.03 + .006 * sin(T * 50), -.12, -.32, .35); else M.ap.g.rotation.y = 0; } });
+    keys: [K(0, MAO), K(2.0, push(MAO, .03), { curva: 'easy' }), K(2.01, PO(44), { curva: 'linear' }), K(4.5, push(PO(44), .04), { curva: 'easy' })],
+    setup: (M, H, lt, T) => { M.ap.n.cabeca.rotation.y = -2.4; if (lt < 2) HE(H, -.01 + .003 * sin(T * 50), -.09, -.95, .35); else M.ap.g.rotation.y = 0; } });
   add({ id: 'sombra-cresce', cenas: '45+46', dur: 4, w: 'qua', lant: () => 38,
     keys: [K(0, PO(45)), K(1.5, PO(46), { curva: 'easy' }), K(4, push(PO(46), .05), { curva: 'easy' })],
     setup: (M, H, lt) => { SU(46)(M, H); const e = ease('easy', R(0, 2.5, lt)); M.sombra.scale.set(1, .3 + .7 * e, 1); M.sombra.position.z = -1.9 + 1.2 * e; } });
   add({ id: 'vira-porta', cenas: '47', dur: 3.5, w: 'qua', lant: () => 38,
-    keys: [K(0, A([-.4, 1.5, -.8], [0, 1.5, -2.7], 70)), K(.4, PO(47), { curva: 'arranque' }), K(3.5, push(PO(47), .02), { curva: 'easy' })],
-    setup: (M, H, lt) => { M.n.porta(1); M.ap.g.visible = lt < .4; } });
+    keys: [K(0, push(PO(46), .05)), K(.4, PO(47), { curva: 'arranque' }), K(3.5, push(PO(47), .02), { curva: 'easy' })],
+    setup: (M, H, lt) => { M.n.porta(1); M.ap.g.visible = false; } });
   add({ id: 'porta-livre', cenas: '48', dur: 3.5, w: 'qua', exp: 1.4, lant: () => 60,
     keys: [K(0, PO(48)), K(3.5, push(PO(48), .05), { curva: 'easy' })],
     setup: (M) => { M.ap.g.visible = false; M.n.porta(1); } });
@@ -134,7 +136,7 @@ export function criarPlanosEp(h) {
   add({ id: 'aparicao-porta', cenas: '49', dur: 4, w: 'qua', lant: () => 38,
     keys: [K(0, PO(49)), K(4, push(PO(49), .03), { curva: 'easy' })], setup: AP49 });
   add({ id: 'feixe-rosto', cenas: '49→50', dur: 3, w: 'qua',
-    keys: [K(0, A([0, 1.5, -.4], [0, .9, 1.9], 50)), K(1.5, A([0, 1.58, -.2], [0, 1.62, 1.9], 44), { curva: 'easy' }), K(3, A([0, 1.58, -.2], [0, 1.62, 1.9], 43), { curva: 'easy' })],
+    keys: [K(0, push(PO(49), .03)), K(1.5, A([0, 1.58, -.2], [0, 1.62, 1.9], 44), { curva: 'easy' }), K(3, A([0, 1.58, -.2], [0, 1.62, 1.9], 43), { curva: 'easy' })],
     lant: lt => 38 * (lt > 1.4 && lt < 1.5 ? .15 : 1), setup: AP49 });
   add({ id: 'grito', cenas: '50', dur: 1.5, w: 'qua', lant: () => 38, mao: 0,
     keys: [K(0, A([0, 1.6, .5], [0, 1.58, 1.9], 52)), K(.4, PO(50), { curva: 'arranque' }), K(1.5, push(PO(50), .05), { curva: 'easy' })],
