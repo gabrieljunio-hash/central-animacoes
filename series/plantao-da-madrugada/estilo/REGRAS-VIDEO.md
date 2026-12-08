@@ -4,6 +4,17 @@
 - **Respostas curtas e resumidas**: diga o que foi feito, o que falta e a pergunta necessária, sem relatório longo nem repetir o que já foi dito.
 - Ao reportar erro, dizer a causa em uma frase e o que será feito.
 
+## Roteiro: gancho (obrigatório; primeiros 10 s)
+Fórmula: **ação estranha ou proibida + consequência imediata + "só que…"**.
+1. **0–3 s:** algo concreto que não faz sentido (ação estranha, contradição, regra quebrada). A frase começa no quadro 1, na voz e na tela, antes dos 2 s.
+2. **3–7 s:** aumenta a aposta (consequência, reação, ameaça).
+3. **7–10 s:** começa a explicar, sem entregar a resposta.
+
+- Falar com "você" ou usar um medo/memória comum ajuda, mas não é obrigatório.
+- Imagem muda a cada 1–2 s durante o gancho.
+- Evitar: abrir com clima ou conversa fiada; voltar ao começo da história depois da abertura; lista que só repete o que já foi dito; depender de ter visto a parte anterior.
+- Exemplo: "Nunca olhe nos olhos dela. / Eu olhei. E ela sorriu."
+
 ## Planos de cena (obrigatório)
 Todo plano é escrito no formato **Plano / Ação única / Câmera / Atuação-física / VFX / Áudio**, com foco em emoção e suspense (segurar, esconder, silêncio antes da revelação). Ler `estilo/PROMPT-PLANOS.md` antes de criar planos de qualquer episódio. Isso tem prioridade sobre as durações e transições da seção Ritmo/Transições abaixo quando houver conflito.
 
