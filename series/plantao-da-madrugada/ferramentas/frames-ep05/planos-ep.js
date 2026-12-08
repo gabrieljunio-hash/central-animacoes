@@ -1,4 +1,4 @@
-// EP5 · episódio completo (planos v3, ~131 s). Usado por video-ep05.js quando ?p=ep (PAG=ep).
+// EP5 · episódio completo (planos v3, 118 s). Usado por video-ep05.js quando ?p=ep (PAG=ep).
 // Fonte: episodios/ep05/planos-v3.md. Poses = frames aprovados (cenas.js, via PO(n)); Ato 6 e 7 reaproveitam planos-p5.js.
 // Opções novas por plano: mao (handheld, m), flick, expF (lt,T)=>fator de exposição (lâmpada piscando), flash (lt)=>0..1 (branco).
 export function criarPlanosEp(h) {
@@ -14,7 +14,7 @@ export function criarPlanosEp(h) {
   const add = o => P.push({ exp: 1.15, ...o });
   const f54 = A([0, 1.65, -5.4], [0, 6.4, -25], 58);
 
-  // ===== ATO 1 · cenas 1–9 (0–15 s)
+  // ===== ATO 1 · cenas 1–9 (0–11 s)
   add({ id: 'isca-sorriso', cenas: '51', dur: 1.2, w: 'qua', lant: () => 38,
     keys: [K(0, PO(51)), K(1.2, push(PO(51), .05), { curva: 'easy' })],
     shake: lt => .01 * sin(lt * 90) * (lt < .1 ? 1 : .3), flash: lt => lt < .07 ? 1 : lt < .13 ? .5 : 0,
@@ -39,7 +39,7 @@ export function criarPlanosEp(h) {
       if (y > -.68) HD(H, .05, y, -.5, .1);
     } });
 
-  // ===== ATO 2 · cenas 10–17 (15–29 s)
+  // ===== ATO 2 · cenas 10–17 (11–22 s)
   add({ id: 'gaveta-lanterna', cenas: '10+11', dur: 2.5, w: 'rec', exp: 1.3,
     keys: [K(0, PO(10), { ex: 1.3 }), K(1.0, push(PO(10), .05), { curva: 'easy' }), K(1.5, PO(11), { curva: CUR, ex: 1.15 }), K(2.5, push(PO(11), .04), { curva: 'easy' })],
     lant: lt => lt < 1.9 ? 0 : 38 * (lt < 1.95 ? 1 : lt < 2.0 ? .2 : lt < 2.1 ? 1 : lt < 2.15 ? .4 : 1),
@@ -55,7 +55,7 @@ export function criarPlanosEp(h) {
     keys: [K(0, PO(17)), K(3, push(PO(17), .04), { curva: 'easy' })],
     setup: (M, H, lt, T) => { DOGS(M, T, lt < 1.0 ? 'sentado' : 'pe'); if (lt > .5) M.f2.n.pose('sentado', T); } });
 
-  // ===== ATO 3 · cenas 18–26 (29–39 s)
+  // ===== ATO 3 · cenas 18–26 (22–28 s)
   add({ id: 'banco', cenas: '18+19', dur: 2.5, w: 'rec', exp: 1.3, mao: .01,
     keys: [K(0, PO(18)), K(1.2, push(PO(18), .02), { curva: 'easy' }), K(1.21, PO(19), { curva: 'linear' }), K(2.5, push(PO(19), .03), { curva: 'easy' })],
     expF: lt => pisca(lt, [.6], .08) ? .45 : 1,
@@ -68,7 +68,7 @@ export function criarPlanosEp(h) {
     expF: lt => sin(lt * lt * 18) > .75 ? .5 : 1,
     setup: (M, H, lt) => { M.n.hora(20 + 4 * ease('in', R(0, 3.8, lt))); M.n.puxar(1); } });
 
-  // ===== ATO 4 · cenas 27–34 (39–60 s)
+  // ===== ATO 4 · cenas 27–34 (28–49 s)
   add({ id: 'porta-entreaberta', cenas: '27', dur: 3.5, w: 'cor',
     keys: [K(0, PO(27)), K(3.5, push(PO(27), .03), { curva: 'easy' })], setup: (M) => M.n.bater(-1) });
   add({ id: 'porta-bate', cenas: '28', dur: 1.5, w: 'cor', mao: 0,
@@ -94,7 +94,7 @@ export function criarPlanosEp(h) {
   // abertura gradual da porta (substitui o setup acima, depende do tempo)
   P[P.length - 1].setup = (M, H, lt) => M.n.fim(.25 + .75 * ease('easy', R(0, 4, lt)));
 
-  // ===== ATO 5 · cenas 35–48 (60–98 s)
+  // ===== ATO 5 · cenas 35–48 (49–87 s)
   add({ id: 'cama-vazia', cenas: '36', dur: 3.5, w: 'qua',
     keys: [K(0, PO(36)), K(3.5, push(PO(36), .03), { curva: 'easy' })], setup: (M) => { M.ap.g.visible = false; } });
   add({ id: 'pan-aparicao', cenas: '35', dur: 5, w: 'qua',
@@ -126,7 +126,7 @@ export function criarPlanosEp(h) {
     keys: [K(0, PO(48)), K(3.5, push(PO(48), .05), { curva: 'easy' })],
     setup: (M) => { M.ap.g.visible = false; M.n.porta(1); } });
 
-  // ===== ATO 6 · cenas 49–53 (98–115 s)
+  // ===== ATO 6 · cenas 49–53 (87–104 s)
   const AP49 = B['aparicao-porta'].setup, G = B['grito'].setup, AG = B['apagao'];
   add({ id: 'aparicao-porta', cenas: '49', dur: 4, w: 'qua', lant: () => 38,
     keys: [K(0, PO(49)), K(4, push(PO(49), .03), { curva: 'easy' })], setup: AP49 });
@@ -144,7 +144,7 @@ export function criarPlanosEp(h) {
       K(2.01, A([0, 1.5, 1.2], [.3, 1.0, -2.6], 62), { curva: 'linear', ex: 1.15 }), K(5, A([0, 1.5, 1.2], [.3, 1.0, -2.6], 61), { curva: 'easy' })],
     shake: AG.shake, lant: AG.lant, setup: AG.setup });
 
-  // ===== ATO 7 · cenas 54–60 (115–131 s)
+  // ===== ATO 7 · cenas 54–60 (104–118 s)
   add({ id: 'porta-quarto-empurra', cenas: '56a', dur: 1, w: 'qua', lant: () => 38,
     keys: [K(0, A([0, 1.35, .2], [.3, 1.2, 3.3], 62)), K(1, A([0, 1.35, .5], [.3, 1.2, 3.3], 56), { curva: 'easy' })],
     setup: (M, H, lt) => { M.ap.g.visible = false; M.n.apagao(false); M.n.porta(.25 + .75 * ease('in', R(0, 1, lt))); HD(H, .1 + .1 * lt, -.26, -.5 - .2 * lt, .2); } });
@@ -165,5 +165,26 @@ export function criarPlanosEp(h) {
   add({ id: 'celular', cenas: '60', dur: 3, w: 'fac', cj: 1, sil: 1, fadeOut: [2.9, 3.0],
     keys: [K(0, A([0, 1.4, 0], [0, 1.3, -3], 62)), K(3, push(A([0, 1.4, 0], [0, 1.3, -3], 62), .03), { curva: 'easy' })],
     setup: (M, H, lt, T) => { M.car.g.visible = true; silhueta(M, T); FONE(M, H); } });
+  // ===== Roteiro 118 s (gancho novo): novas durações; o movimento de cada plano é comprimido ou esticado junto
+  const DUR = { 'costas-janela': 2, 'janela-azul': 2.2, 'porta-escuridao': 1.8, 'cachorros-feixe': 2, 'oi-mae': 3.7,
+    'mae-olha-corredor': 2.6, 'banco': 1.4, 'relogio-8h': 1.1, 'meia-noite': 3.5,
+    'terco-chave': 4, 'parabrisa': 3, 'celular': 2, 'carro-olha-janela': 3 };
+  const porId = id => P.find(p => p.id === id);
+  P.splice(P.indexOf(porId('filhote-come')), 1);
+  // a janela vazia fecha o episódio
+  const fim = porId('carro-olha-janela'); P.splice(P.indexOf(fim), 1); P.push(fim);
+  delete fim.sil; fim.setup = (M) => { M.car.g.visible = true; M.n.janela.visible = true; };
+  fim.fadeOut = [3.9, 4.0]; delete porId('celular').fadeOut;
+  for (const p of P) {
+    const d = DUR[p.id]; if (!d) continue;
+    const k = p.dur / d;
+    p.keys = p.keys.map(x => ({ ...x, t: x.t / k }));
+    for (const n of ['setup', 'lant', 'expF', 'shake', 'flash', 'chuva']) {
+      const f = p[n]; if (!f) continue;
+      p[n] = n === 'setup' ? (M, H, lt, T) => f(M, H, lt * k, T) : (lt, T) => f(lt * k, T);
+    }
+    if (p.fadeOut) p.fadeOut = p.fadeOut.map(t => t / k);
+    p.dur = d;
+  }
   return P;
 }
