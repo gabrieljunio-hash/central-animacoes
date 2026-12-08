@@ -152,3 +152,60 @@ Câmera: 35 mm para 100 mm em push forte de 5 s, depois hold no relógio.
 Atuação/física: os ponteiros aceleram, e os segundos pulam mais rápido até parar em 12h.
 VFX: a lâmpada pisca cada vez mais rápido.
 Áudio: tique-taque acelerando, sem grave; ao parar, 1 s de silêncio total antes da batida do Ato 4.
+
+## Ato 4 — cenas 27–34 (66–95 s) · APROVADO 2026-12-07
+Plano 21 (66–70 s) · cena 27 · emoção: pavor
+Ação única: a porta entreaberta no fim do corredor.
+Câmera: corte seco, 50 mm (a lente comprime e o corredor parece mais longo), push de 3% e hold.
+Atuação/física: a porta fica imóvel; só a luz vermelha pisca devagar.
+VFX: luz vermelha.
+Áudio: o silêncio de 1 s do plano anterior continua, depois um zumbido baixo.
+
+Plano 22 (70–71,5 s) · cena 28 · emoção: susto
+Ação única: a porta bate com força.
+Câmera: o mesmo enquadramento, sem aviso; tremor de 6 quadros e depois congela.
+Atuação/física: a porta bate e cai de volta; poeira cai do teto.
+VFX: tremor.
+Áudio: batida seca com o grave pesado só aqui; 1,2 s de silêncio depois.
+
+Plano 23 (71,5–74,5 s) · cena 29 · emoção: alerta
+Ação única: ele vira do relógio para o corredor.
+Câmera: 35 mm, pan rápido de 0,6 s e hold.
+Atuação/física: o banco range ao levantar, e a respiração acelera.
+VFX: a lanterna acende piscando.
+Áudio: respiração e o rangido do banco.
+
+Plano 24 (74,5–79 s) · cena 30 · emoção: medo contido
+Ação única: a lanterna ilumina o corredor.
+Câmera: 35 mm, push lento de 4 s e hold; handheld mais nervoso.
+Atuação/física: o feixe não alcança o fim do corredor (o fundo fica escondido).
+VFX: poeira no feixe e flicker leve.
+Áudio: passos lentos, só o som; sem grave.
+
+Plano 25 (79–82,5 s) · cena 31 · emoção: inquietação
+Ação única: a roda da cadeira de rodas gira sozinha.
+Câmera: 50 mm, hold.
+Atuação/física: a roda gira devagar e para.
+VFX: nenhum.
+Áudio: rangido fino da roda; ao parar, 0,5 s de silêncio.
+
+Plano 26 (82,5–86 s) · cena 32 · emoção: expectativa
+Ação única: a porta mais perto, com luz azul na fresta.
+Câmera: 35 mm, push de 4% e hold.
+Atuação/física: a porta parada; a luz azul pulsa devagar.
+VFX: luz azul na fresta.
+Áudio: respiração dele e um fio de vento pela fresta.
+
+Plano 27 (86–90 s) · cena 33 · emoção: tensão
+Ação única: a mão encosta na maçaneta.
+Câmera: 85 mm, close, hold de 3 s.
+Atuação/física: a mão treme, toca o metal e recua um milímetro.
+VFX: nenhum.
+Áudio: a respiração para e o metal estala de frio.
+
+Plano 28 (90–95 s) · cena 34 · emoção: entrega
+Ação única: a porta se abre devagar.
+Câmera: 35 mm, push lento de 5 s pela fresta enquanto abre.
+Atuação/física: a porta cede com peso, e a dobradiça range.
+VFX: a luz azul cresce até tomar o quadro.
+Áudio: dobradiça longa e, quando abre, 1 s de silêncio total.
