@@ -1,4 +1,4 @@
-# EP5 (118 s): efeitos sintéticos + posiciona as falas do Davi (tempos das palavras do Scribe) e a aparição processada. Entradas em au/: davi.wav, ap1..ap4.wav. Gera mix.wav.
+# EP5 (118 s): mixagem com efeitos e trilha do ElevenLabs (sfx/*.mp3, music.mp3), falas do Davi alinhadas por palavras (Scribe) e aparição processada. Efeitos e trilha abaixam sob a fala.
 import numpy as np, wave, subprocess, json
 SR=44100; DUR=119.8; N=int(SR*DUR); rng=np.random.default_rng(5)
 def rd(p):
@@ -24,68 +24,26 @@ def gate(buf,t0,t1,fade=0.05):  # silêncio (duck) em [t0,t1]
 def span(buf,t0,t1,x,g=1.0,fi=.1,fo=.1):
     n=int((t1-t0)*SR); y=x[:n].copy(); f=min(int(fi*SR),n//2); o=min(int(fo*SR),n//2)
     y[:f]*=np.linspace(0,1,f); y[n-o:]*=np.linspace(1,0,o); put(buf,y,t0,g)
-# ---------- efeitos
-sfx=np.zeros(N,dtype=np.float32)
-room=lp(noise(N),180)*0.12; sfx+=room  # ambiente contínuo baixíssimo (nunca >2 s sem som)
-def rain(t0,t1,g=.25,muff=False):
-    n=int((t1-t0)*SR); x=noise(n); x=bp(x,800,6000) if not muff else lp(x,900)
-    x*=1+0.25*lp(noise(n),6)*10; span(sfx,t0,t1,x,g,.4,.4)
-def thump(t,g=.5,f=110,d=.15,nz=.5):
-    n=int(.8*SR); tt=np.arange(n)/SR; x=np.sin(2*np.pi*f*tt*np.exp(-tt*8))*env(n,.002,d)+nz*bp(noise(n),200,3000)*env(n,.001,d*.6); put(sfx,x.astype(np.float32),t,g)
-def click(t,g=.4): n=int(.03*SR); put(sfx,hp(noise(n),2500)*env(n,.0005,.006),t,g)
-def tick(t,g=.3): n=int(.05*SR); put(sfx,bp(noise(n),1500,5000)*env(n,.0004,.01),t,g)
-def drip(t,g=.35): n=int(.25*SR); tt=np.arange(n)/SR; put(sfx,(np.sin(2*np.pi*(1800+900*np.exp(-tt*30))*tt)*env(n,.001,.04)).astype(np.float32),t,g)
-def creak(t0,t1,g=.3):
-    n=int((t1-t0)*SR); tt=np.arange(n)/SR; f=300+120*np.sin(tt*2.2)+60*np.sin(tt*9.1); ph=2*np.pi*np.cumsum(f)/SR
-    x=(np.sign(np.sin(ph))*0.5+np.sin(ph*2)*.3)*(0.6+0.4*np.sin(tt*17)); span(sfx,t0,t1,bp(x.astype(np.float32),250,2500),g,.2,.3)
-def growl(t0,t1,g=.2):
-    n=int((t1-t0)*SR); tt=np.arange(n)/SR; x=np.sign(np.sin(2*np.pi*70*tt+3*np.sin(2*np.pi*28*tt)))*0.5*(0.5+0.5*np.sin(2*np.pi*25*tt)); x=lp(x.astype(np.float32)+.4*noise(n),700); span(sfx,t0,t1,x,g,.25,.2)
-def whoosh(t,g=.35,d=.35): n=int(d*SR); x=bp(noise(n),300,4000)*np.sin(np.pi*np.arange(n)/n)**2; put(sfx,x,t,g)
-def buzz(t0,t1,g=.1,f=3400): n=int((t1-t0)*SR); tt=np.arange(n)/SR; span(sfx,t0,t1,(np.sin(2*np.pi*f*tt)+.4*np.sin(2*np.pi*f*1.5*tt)).astype(np.float32),g,.05,.15)
-def breath(t,g=.14,d=1.2): n=int(d*SR); x=bp(noise(n),300,2500)*np.sin(np.pi*np.arange(n)/n)**2; put(sfx,x,t,g)
-def step(t,g=.3): thump(t,g,70,.09,.35)
-def wind(t0,t1,g=.1): n=int((t1-t0)*SR); x=bp(noise(n),400,1800)*(0.6+0.4*np.sin(np.arange(n)/SR*1.3)); span(sfx,t0,t1,x,g,.5,.5)
-def zap(t): n=int(.12*SR); put(sfx,hp(noise(n),1500)*env(n,.001,.03)*np.sign(np.sin(np.arange(n)*.9)),t,.25)
-# ATO 1
-buzz(0,1.2,.06); wind(2.2,4.2,.08); thump(1.2,.45,150,.12,.7)
-rain(4.2,9.4,.22); rain(9.4,11.2,.12,True); zap(7.5); zap(7.9); thump(10.6,.2,90,.1,.4)
-creak(9.5,11.0,.18)
-# ATO 2
-thump(11.3,.15,120,.1,.5); creak(11.2,11.9,.14); click(12.4,.5); click(12.95,.6)
-breath(13.7,.1); growl(14.5,14.9,.05)
-for t in (16.0,16.6,17.3,18.1,18.9): thump(t,.1,90,.06,.2)   # rabos
-growl(21.4,22.0,.16)
-# ATO 3
-thump(23.0,.25,100,.1,.5); 
-t=23.4; k=0
-while t<27.2:
-    tick(t,.3); t+=max(.16,1.0-0.0*k-(t-23.4)*.2); k+=1
-# ATO 4
-buzz(28.0,31.6,.025,2100)
-thump(31.8,.9,55,.35,.8)   # único grave pesado (porta)
-for t in (34.6,35.7,36.8): step(t,.2)
-creak(38.2,39.4,.12); creak(44.6,48.2,.3)
-breath(33.6,.1)
-# ATO 5
-for t in (49.5,50.6,51.7): drip(t,.3)
-wind(53.3,60,.08); thump(62.55,.5,200,.04,.9)  # estalo
-for t in (68,69.1,70.2,71.1): drip(t,.3)
-growl(76.8,77.6,.05); whoosh(80.1,.4,.4); breath(80.6,.2,1.0)
-# ATO 6
-rain(87.8,94.0,.12,True); breath(88.6,.14,1.0)
-buzz(94.6,96.6,.18,3600); thump(94.6,1.0,50,.4,.9)  # grito + grave
-breath(97.0,.16,1.2); thump(99.2,.7,60,.45,.8)
-breath(100.2,.1,1.2)
-# ATO 7
-rain(105.0,117.9,.2); thump(105.0,.55,120,.1,.7)
-click(108.5,.5)
-for t in (110.0,111.8,113.6): whoosh(t,.22,.5)
-breath(106.5,.1); breath(118.4,.0)
-# silêncios planejados (ambiente também cai)
-sil=[(12.35,12.9),(20.6,21.4),(27.3,28.15),(32.2,32.95),(39.5,40.0),(48.0,49.0),(52.5,53.3),(62.7,63.4),(86.0,87.0),(93.3,94.5),(96.6,97.1),(117.95,118.05)]
-for a,b in sil: sfx=gate(sfx,a,b,.04)
-# corta tudo no preto final
-sfx[int(117.95*SR):]=0
+
+def sf(n): return rd(f"sfx/{n}.mp3")
+def db(x): return 10**(x/20)
+def seg(x,a=0,b=None,fi=.005,fo=.05):
+    y=x[int(a*SR):int((b if b else len(x)/SR)*SR)].copy(); f=min(int(fi*SR),len(y)//2); o=min(int(fo*SR),len(y)//2)
+    if f: y[:f]*=np.linspace(0,1,f)
+    if o: y[-o:]*=np.linspace(1,0,o)
+    return y
+def pitch(x,r):  # reamostra (muda tom e duração)
+    idx=np.arange(0,len(x)-1,r); return np.interp(idx,np.arange(len(x)),x).astype(np.float32)
+def loopx(x,total,xf=1.0):
+    n=int(total*SR); out=np.zeros(n,dtype=np.float32); f=int(xf*SR); pos=0; first=True
+    while pos<n:
+        y=x.copy()
+        if not first: y[:f]*=np.linspace(0,1,f)
+        y[-f:]*=np.linspace(1,0,f)
+        j=min(n,pos+len(y)); out[pos:j]+=y[:j-pos]; pos+=len(y)-f; first=False
+    return out
+def envdb(pts):
+    t=np.arange(N)/SR; xs=[p[0] for p in pts]; ys=[p[1] for p in pts]; return (10**(np.interp(t,xs,ys)/20)).astype(np.float32)
 # ---------- voz do Davi
 d=rd("au/davi.wav")
 W=[(0.08,1.52),(2.08,3.8),(4.54,7.52),(8.12,10.1),(10.58,12.6),(13.16,14.62),(15.14,16.02),(16.54,19.0),(19.62,22.08),(22.5,24.64),(25.14,27.5),(28.18,28.76),(29.32,30.34),(30.8,31.62),(32.2,34.4),(34.82,36.56),(36.92,38.52),(39.06,40.84),(41.26,42.38),(42.88,44.62),(45.02,46.26),(46.62,47.74),(48.12,50.0),(50.38,51.94),(52.38,54.46),(54.8,56.22),(56.62,57.92),(58.38,59.7),(60.08,61.1),(61.4,62.54),(62.96,63.64),(64.0,65.78),(66.12,67.74),(68.08,69.22),(69.54,70.92)]
@@ -106,11 +64,62 @@ def proc(wav,name,shout=False):
 ap=np.zeros(N,dtype=np.float32)
 for f,t,sh in (("ap1",71.8,0),("ap2",76.5,0),("ap3",94.55,1),("ap4",118.2,0)):
     x=proc(f"au/{f}.wav",f,sh); put(ap,x,t,1.0 if not sh else .9)
-# ---------- mix
-def norm(x,peak): m=np.abs(x).max(); return x/m*peak if m>0 else x
-mix=norm(voz,.85)+norm(ap,.8)*.9+sfx*.55
-# duck sfx sob a voz
-vv=lp(np.abs(voz+ap),6); duck=1-.45*np.clip(vv*12,0,1); mix=norm(voz,.85)+norm(ap,.8)*.9+sfx*.55*duck
+
+act=lp(np.abs(voz+ap),8); act=np.clip(act/ (act.max()*0.08),0,1)   # máscara de fala
+# ---------- camas
+rainL=loopx(sf("rain"),125,1.5)[:N]
+rain_out=rainL*envdb([(0,-90),(4.1,-90),(4.5,-19),(6.8,-19),(7.0,-60),(7.3,-19),(9.3,-19),(9.5,-90),(104.4,-90),(104.8,-21),(117.8,-21),(117.95,-90)])
+rainM=lp(rainL,700)
+rain_in=rainM*envdb([(0,-90),(9.3,-90),(9.7,-26),(28,-30),(87,-33),(87.6,-27),(94,-27),(94.5,-33),(104,-33),(104.4,-90)])
+bed=(rain_out+rain_in)*1.0
+bed*=(1-.55*act)
+# música ~14 dB abaixo da voz
+m=rd("sfx/music.wav") if False else rd("sfx/music.mp3")
+m=np.pad(m,(0,max(0,N-len(m))))[:N]
+ve=np.sqrt(np.mean((voz[act>.3])**2)); me=np.sqrt(np.mean(m**2))
+m*= ve/me*db(-14)
+m*=envdb([(0,-90),(0.2,-6),(3,0),(108,0),(116.5,-4),(117.8,-40),(118,-90)])
+m*=(1-.5*act)
+# ---------- efeitos pontuais
+fx=np.zeros(N,dtype=np.float32)
+def add(name,t,g,a=0,b=None,fo=.05,r=None,lpf=None):
+    x=seg(sf(name),a,b,fo=fo)
+    if r: x=pitch(x,r)
+    if lpf: x=lp(x,lpf)
+    put(fx,x,t,db(g))
+add("flicker",0.0,-20,0,1.0,fo=.3)
+add("door_dry",1.2,-10)
+add("flicker",7.45,-16,0.3,0.7); add("flicker",7.95,-16,1.2,1.5)
+add("creak",9.5,-20,0,1.7,fo=.4)
+add("click",13.45,-8)
+add("growl",14.7,-22,0,0.9,fo=.3)
+add("growl",21.95,-14,0,1.0,fo=.45)
+add("door_dry",23.35,-16,r=.85)
+# relógio: normal até 26, depois acelerado
+ck=sf("clock"); add("clock",23.6,-17,0,2.6,fo=.05)
+fast=seg(ck,3,6.5,fo=.05); fast=np.interp(np.arange(0,len(fast)-1,1.6),np.arange(len(fast)),fast).astype(np.float32); put(fx,fast,26.2,db(-16))
+add("door_heavy",31.8,-4)
+add("steps",36.9,-21,0,4.0,fo=.5)
+add("creak",44.6,-19,0,4.4,fo=.6)
+add("drops",49.5,-21,0,3.0,fo=.3)
+add("neck",63.5,-4)
+add("drops",69.6,-24,0,6.4,fo=.6)
+add("whoosh",79.85,-12)
+add("boom",94.55,-5,0,3.0,fo=.5)
+add("door_heavy",99.2,-9,r=.8)
+add("car",105.0,-9)
+add("click",108.6,-14)
+for t in (110.0,111.8,113.6): add("whoosh",t,-26,lpf=1800)
+# ---------- silêncios planejados em tudo que não é fala
+sil=[(12.35,12.9),(20.6,21.4),(27.3,28.15),(32.2,32.95),(39.5,40.0),(48.0,49.0),(52.5,53.3),(62.7,63.4),(86.0,87.0),(93.3,94.5),(96.6,97.1),(117.95,118.05)]
+sd=1-.88*act
+ambient=bed+m
+for a,b in sil: ambient=gate(ambient,a,b,.05); fx=gate(fx,a,b,.02)
+ambient[int(117.95*SR):]=0; fx[int(117.95*SR):]=0
+def norm(x,peak): mm=np.abs(x).max(); return x/mm*peak if mm>0 else x
+mix=norm(voz,.85)+norm(ap,.8)*.9+ambient*.8+fx*0.8*sd
 mix=np.tanh(mix*1.1)/np.tanh(1.1)
 pcm=(np.clip(mix,-1,1)*32767).astype(np.int16)
-w=wave.open("mix.wav","wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes()); w.close()
+w=wave.open("mix2.wav","wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes()); w.close()
+# relatório: nível de efeito/ambiente sob a fala
+sob=np.sqrt(np.mean(((ambient*.8+fx*.8*sd)[act>.3])**2)); print("voz rms dB",20*np.log10(ve+1e-9),"efeitos+trilha sob a fala dB",20*np.log10(sob+1e-9))
