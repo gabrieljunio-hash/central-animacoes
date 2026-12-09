@@ -116,4 +116,62 @@ Movimento: o 18 cai pesado, o 5 entra pequeno; push-in lento
 Som: batida grave; silêncio de 1 s
 ```
 
+## Ato 3 — Rua, quarta à noite · ~29,5–44 s · APROVADO
+
+```
+Plano 19 (29,5–31,0) · emoção: ansiedade
+Fala/legenda: MÃE (áudio): "Amor, conseguiu?" · CONSEGUIU?
+Imagem: close no pai na rua, celular no rosto; poste e lâmpada piscando
+Movimento: a lâmpada pisca; o pai olha para o chão
+Som: ambiente noturno; voz da mãe filtrada, de telefone
+
+Plano 20 (31,0–32,5) · emoção: mentira
+Fala/legenda: PAI: "Consegui. Já tá tudo pago." · TUDO PAGO
+Imagem: close no pai, sorriso forçado, olhos desviando
+Movimento: o sorriso treme
+Som: ambiente
+
+Plano 21 (32,5–33,5) · emoção: culpa
+Fala/legenda: MÃE (áudio): "Graças a Deus!" · GRAÇAS A DEUS
+Imagem: o pai afasta o celular do ouvido, rosto desabando
+Movimento: ombros caem; luz do celular no queixo
+Som: voz da mãe, aliviada
+
+Plano 22 (33,5–35,5) · emoção: alarme
+Fala/legenda: MÃE (áudio): "Chamei o dono pra trazer o recibo." · RECIBO
+Imagem: close no pai, sorriso some, olhos arregalam
+Movimento: push-in; a lâmpada pisca mais rápido
+Som: música tensa entra
+
+Plano 23 (35,5–37,0) · emoção: medo (virada)
+Fala/legenda: (sem fala)
+Imagem: o pai levanta a cabeça, olhando para a rua fora de quadro
+Movimento: respiração curta; lâmpada pisca
+Som: silêncio de 1 s; passos do usuário ao longe, se aproximando
+
+Plano 24 (37,0–38,5) · emoção: constrangimento
+Fala/legenda: (sem fala)
+Imagem: Carlos entra na luz do poste, desenho na mão, e para diante do pai
+Movimento: caminhada até parar; olhar baixo
+Som: passos; param
+
+Plano 25 (38,5–40,0) · emoção: choque
+Fala/legenda: (sem fala)
+Imagem: close no desenho: a casa com um X
+Movimento: push-in no X
+Som: batida grave
+
+Plano 26 (40,0–41,5) · emoção: peso
+Fala/legenda: CARLOS: "Ele mandou te devolver." · DEVOLVER
+Imagem: close em Carlos, estende o desenho, olha para o pai
+Movimento: a mão com o desenho entra em quadro
+Som: música sustentada
+
+Plano 27 (41,5–44,0) · emoção: ameaça (final)
+Fala/legenda: PAI: "Ele quem?" · ELE QUEM?
+Imagem: close no pai, olhos arregalados, lâmpada piscando
+Movimento: push-in rápido; corte seco para preto na pergunta; cartão CONTINUA...
+Som: corte seco, silêncio
+```
+
 Tempos estimados; o `prep_ep01.py` fecha pelas vozes.
