@@ -58,4 +58,62 @@ Movimento: push-in lento; olhar baixa e volta ao filho
 Som: música tensa entra
 ```
 
+## Ato 2 — Obra, quarta de manhã · ~16–29,5 s · APROVADO
+
+```
+Plano 10 (16,0–18,0) · emoção: pressão
+Fala/legenda: CARLOS: "Tem trinta querendo essa vaga." · TRINTA
+Imagem: Carlos de capacete branco, plano médio, frente ao pai; tapume e guindaste ao fundo
+Movimento: Carlos aponta para a fila de candidatos atrás do tapume
+Som: ambiente de obra, guindaste
+
+Plano 11 (18,0–19,5) · emoção: tensão
+Fala/legenda: CARLOS: "Agora ou nunca." · AGORA OU NUNCA
+Imagem: close em Carlos, olhar duro
+Movimento: push-in curto
+Som: obra abafada
+
+Plano 12 (19,5–20,5) · emoção: decisão
+Fala/legenda: PAI: "Agora." · AGORA
+Imagem: close no pai, aperta a pasta de currículos
+Movimento: engole seco; respiração
+Som: silêncio de 0,5 s
+
+Plano 13 (20,5–21,5) · emoção: esforço (montagem)
+Fala/legenda: (sem fala)
+Imagem: pai carrega saco de cimento no ombro
+Movimento: câmera acompanha a caminhada, sem escorregar
+Som: música rítmica + passos do usuário
+
+Plano 14 (21,5–22,5) · emoção: esforço (montagem)
+Fala/legenda: (sem fala)
+Imagem: pai joga uma pá de areia na betoneira girando
+Movimento: betoneira gira; poeira
+Som: música + betoneira baixa
+
+Plano 15 (22,5–23,5) · emoção: cansaço (montagem)
+Fala/legenda: (sem fala)
+Imagem: close no rosto suado e sujo
+Movimento: luz passa de manhã para entardecer
+Som: música; corte seco ao fim
+
+Plano 16 (23,5–25,0) · emoção: esperança
+Fala/legenda: PAI: "Quando sai o pagamento?" · QUANDO SAI?
+Imagem: pai de capacete sujo, plano médio, olha para Carlos
+Movimento: tira o capacete e enxuga a testa
+Som: ambiente de fim de dia
+
+Plano 17 (25,0–26,5) · emoção: desconforto
+Fala/legenda: CARLOS: "Dia cinco." · DIA CINCO
+Imagem: close em Carlos, desvia o olhar
+Movimento: coça a nuca
+Som: silêncio
+
+Plano 18 (26,5–29,5) · emoção: choque (virada)
+Fala/legenda: (sem fala) · cartela: DESPEJO DIA 18 x PAGAMENTO DIA 5
+Imagem: close no pai, entendendo; a cartela sobre o rosto
+Movimento: o 18 cai pesado, o 5 entra pequeno; push-in lento
+Som: batida grave; silêncio de 1 s
+```
+
 Tempos estimados; o `prep_ep01.py` fecha pelas vozes.
